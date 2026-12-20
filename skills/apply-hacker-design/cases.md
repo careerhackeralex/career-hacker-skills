@@ -16,7 +16,7 @@
 <details>
 <summary><strong>예시 답안 보기</strong></summary>
 
-[두 테마를 직접 바꿔 보고 지침 복사하기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/design.html)
+[두 테마를 직접 바꿔 보고 지침 복사하기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.2/design.html)
 
 **+30%**가 먼저 읽히고, 비교할 기준과 두 달의 원자료를 한 화면에서 확인할 수 있습니다.
 

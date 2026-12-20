@@ -1,5 +1,10 @@
 # 변경 기록
 
+## [0.4.2](https://github.com/careerhackeralex/career-hacker-skills/releases/tag/v0.4.2) · 2026-12-20
+
+- [무료배송 발표](slides.md)는 커피 상자, 배송 트럭, 폭포 차트, 양팔저울, 분기 철로로 이어집니다. 네 번째 장에서 주문이 55건 줄 때와 56건 줄 때 저울의 기울기가 바뀝니다.
+- 발표와 디자인 스킬에 장마다 물체를 고르는 방법을 넣었습니다. 중심 사물의 윤곽을 비교하는 검사도 추가했습니다. [업데이트 방법](maintaining.md)을 참고하세요.
+
 ## [0.4.1](https://github.com/careerhackeralex/career-hacker-skills/releases/tag/v0.4.1) · 2026-12-20
 
 - 발표 제목과 설명을 합쳐 60자 안에 쓰는 기준과 예외를 추가했습니다. 회의록과 보고서, 비서 안내에서는 다음 행동과 판단 근거를 먼저 읽을 수 있게 했습니다.

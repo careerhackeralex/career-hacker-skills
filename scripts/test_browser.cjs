@@ -4,6 +4,45 @@ const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright-core');
 
+// Ignore colour and labels. Measure the painted outline after normalising position and size.
+async function silhouette(page) {
+  const filter = await page.addStyleTag({content:`
+    body {background:#000!important}
+    #setting, main > :not(.stage-window) {visibility:hidden!important}
+    #stage::before, #stage::after {display:none!important}
+    #stage [data-model] :is(.face,.skin,.tire,.marble,.waybill,.pivot) {
+      background:#fff!important; color:#fff!important; box-shadow:none!important
+    }
+    #stage [data-model] :is(.face,.waybill) * {visibility:hidden!important}
+  `});
+  try {
+    const frame = await page.screenshot();
+    return await page.evaluate(async raw => {
+      const image = new Image();
+      image.src = 'data:image/png;base64,'+raw;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      const w = canvas.width = image.width, h = canvas.height = image.height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(image,0,0);
+      const pixels = ctx.getImageData(0,0,w,h).data;
+      let l=w, r=0, t=h, b=0;
+      for (let y=0; y<h; y++) for(let x=0; x<w; x++) {
+        if(pixels[4*(w*y+x)] < 128) continue;
+        l=Math.min(l,x); r=Math.max(r,x); t=Math.min(t,y); b=Math.max(b,y);
+      }
+      if(r-l<48 || b-t<48) throw Error('Missing or tiny model');
+      const size = Math.max(r-l,b-t) + 1;
+      ctx.fillStyle='black';
+      ctx.fillRect(0,0,48,48);
+      ctx.drawImage(image,(l+r-size)/2,(t+b-size)/2,size,size,0,0,48,48);
+      return Array.from(ctx.getImageData(0,0,48,48).data.filter((_,i)=>i%4===0),n=>n>127);
+    }, frame.toString('base64'));
+  } finally {
+    await filter.evaluate(el=>el.remove());
+  }
+}
+
 async function test(browser, folder) {
   const page = await browser.newPage({offline:true, reducedMotion:'reduce', viewport:{width:1440,height:900}});
   const errors = [];
@@ -104,14 +143,21 @@ async function test(browser, folder) {
   await settle();
   assert.equal(await page.locator('.flow .step:visible').count(),5);
   await page.keyboard.press('ArrowRight');
+  await settle();
+  const tilts = [];
   for(const [n,expected] of [[6444,'4,000원 적'],[6445,'5,000원 많'],[6500,'500,000원 많']]) {
     await page.click('[data-n="'+n+'"]');
     assert.ok((await page.innerText('#delta')).includes(expected));
     assert.equal(await page.locator('.edge .selected').count(),Number(n!==6500));
+    await settle();
+    tilts.push(await page.locator('.beam').evaluate(el=>new DOMMatrixReadOnly(getComputedStyle(el).transform).m12));
   }
+  assert.ok(tilts[0]*tilts[1]<0, 'The balance should reverse when one order changes the decision');
   await page.selectOption('select',{index:4});
   assert.equal(await page.locator('.fork:visible .route').count(),4);
   await page.emulateMedia({reducedMotion:'reduce'});
+  const models = ['coffee','truck','','balance','switch'];
+  const outlines = new Map();
   for (const [width,height] of [[390,844],[1280,720],[1440,900]]) {
     await page.setViewportSize({width,height});
     for(const index of [0,1,2,3,4]) {
@@ -131,20 +177,31 @@ async function test(browser, folder) {
       });
       assert.ok(copy.reason || (copy.title<=26 && copy.body<=42 && copy.title+copy.body<=60),
         'Slide '+(index+1)+' exceeds the copy limit '+JSON.stringify(copy));
+      const key = models[index];
+      const visible = page.locator('#stage [data-model]:not([hidden])');
+      assert.deepEqual(await visible.evaluateAll(els=>els.map(el=>el.dataset.model)),key?[key]:[]);
+      if (width===1440 && key) {
+        const mask = await silhouette(page);
+        for(const [prev, other] of outlines) {
+          const changed = mask.filter((on,j)=>on!==other[j]).length / mask.length;
+          assert.ok(changed>.10,prev+' and '+key+' outlines are too alike: '+changed);
+        }
+        outlines.set(key,mask);
+      }
       const view = await page.evaluate(() => {
         const active = document.querySelector('section:not([hidden])');
         const setting = document.querySelector('#setting .ridge');
         const stage = document.querySelector('#stage');
         const slot = active.querySelector('[data-pose]');
-        // The centre plane may be edge-on. Check the silhouette of the entire package.
-        const faces = Array.from(document.querySelectorAll('.solid .face'),el=>el.getBoundingClientRect());
+        // Bound the active geometry, including edges and moving parts.
+        const faces = Array.from(stage.querySelectorAll('[data-model]:not([hidden]) :is(.face,.skin,.tire,.marble,.waybill,.pivot)'),el=>el.getBoundingClientRect());
         const min = key=>Math.min(...faces.map(box=>box[key]));
         const max = key=>Math.max(...faces.map(box=>box[key]));
         const width = max('right')-min('left'), height = max('bottom')-min('top');
         return {
           scenery: setting.getBoundingClientRect().width >= innerWidth &&
             setting.getBoundingClientRect().height >= innerHeight && +getComputedStyle(setting).opacity > .15,
-          model: !!slot && getComputedStyle(stage).visibility==='visible' &&
+          model: !!slot && stage.dataset.active===slot.dataset.object && getComputedStyle(stage).visibility==='visible' &&
             +getComputedStyle(stage).opacity===1 && Math.min(width,height)>32 &&
             min('left')>=0 && max('right')<=innerWidth && min('top')>=0 && max('bottom')<=innerHeight,
           chartOnly: !!active.dataset.chartOnly && active.querySelectorAll('.flow .step').length===5
@@ -201,7 +258,7 @@ async function test(browser, folder) {
     }), 'Narrow layout at ' + i);
   }
   assert.deepEqual(errors, []);
-  console.log('OK · offline examples, A4, thresholds, 3D continuity, copy limits, embedded textures, scene depth, chart states, diagrams, notes, theme import and 9 mobile views');
+  console.log('OK · offline examples, A4, thresholds, four distinct silhouettes, balance reversal, 3D continuity, copy limits, embedded textures, scene depth, chart states, diagrams, notes, theme import and 9 mobile views');
 }
 
 (async () => {

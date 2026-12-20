@@ -92,7 +92,7 @@ section.bridge{gap:9vw}.flow{height:39vw}.step strong{font-size:3.45vw}.step spa
 }
 @media(prefers-reduced-motion:reduce), print{.step b{animation:none}}
 
-/* One camera, one persistent mesh. Each slide reserves a destination with data-pose. */
+/* One camera moves between docks. Each dock names a model and a pose. */
 main{position:relative}
 .stage-window{position:absolute;inset:0;pointer-events:none;overflow:hidden;overflow:clip}
 .dock{height:31cqw;position:relative}
@@ -110,6 +110,37 @@ main{position:relative}
 #stage:before,#stage:after{content:"";position:absolute;left:-290px;top:-270px;width:580px;height:540px;background:radial-gradient(ellipse,#eab88b20,transparent 69%)}
 #stage:after{top:178px;left:-172px;width:360px;height:44px;background:radial-gradient(closest-side,#0009,transparent);filter:blur(7px)}
 .paper{display:none}
+/* Every dock selects its own silhouette. Shared materials keep the cuts related. */
+.mesh>[data-model]:not(.solid){position:absolute;inset:0;transform-style:preserve-3d}
+.piece{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.skin{background:var(--finish);backface-visibility:hidden;box-shadow:inset 0 1px #fff8,inset 0 -1px #0006}
+.skin.roof{background:var(--roof)}
+.skin.end{background:var(--end)}
+.forest{--finish:linear-gradient(145deg,#497063,#1c3931 50%,#102a26);--roof:#5f8773;--end:#162925}
+.ivory{--finish:linear-gradient(120deg,#ede3c9,#fff6e3 38%,#d8c7a8);--roof:#fff8e8;--end:#b5a185}
+.brass{--finish:linear-gradient(104deg,#916035,#ffecb3 22%,#c0904b 43%,#9b6230 65%,#f7d48b 88%,#714122);--roof:#ffe9ad;--end:#905620}
+.steel{--finish:linear-gradient(112deg,#839193,#fbfaf2 25%,#778785 53%,#dbe3de 85%,#626d70);--roof:#f7fffe;--end:#677274}
+.ink{--finish:linear-gradient(#434743,#111917 73%,#252a29);--roof:#545854;--end:#131815}
+.glass{--finish:linear-gradient(130deg,#0b151b 4%,#4a7b84 54%,#c1dcd8 55%,#466468 64%,#172f34 90%);--roof:#98c5cd;--end:linear-gradient(28deg,#17282c,#3e5f65 60%,#8ca7a7 61%,#142024)}
+.tire{background:radial-gradient(circle,#f7deb0 0 9%,#4e5556 11% 22%,#c1c8bd 23% 37%,#64645c 39% 42%,#121412 45%,#292e30 63%,#0c0f10 66%);border-radius:50%;box-shadow:inset 1px 2px 2px #fff3}
+.waybill{display:grid;place-content:center;justify-items:center;background:#fffae9;color:#162f28;border-radius:5px;box-shadow:0 3px 8px #0005;letter-spacing:-1px;font:600 25px/1 var(--font-sans)}
+.waybill strong{font-size:47px;letter-spacing:-2.8px;margin-block:5px}
+.waybill:after{content:"";width:100%;height:12px;background:repeating-linear-gradient(90deg,#182e2a 0 2px,transparent 2px 5px,#182e2a 5px 9px,transparent 9px 11px)}
+.lens{background:#fff5c9;box-shadow:0 0 10px #ffbf65;border-radius:4px}
+.beam{transform:rotateZ(var(--tilt))}
+.hanger{transform:rotateZ(calc(-1 * var(--tilt)))}
+.pivot{background:radial-gradient(circle at 37% 33%,#fffad6,#d7a04d 38%,#69360b 75%);border:3px solid #e8c279;border-radius:50%}
+.marble{border-radius:50%;background:radial-gradient(circle at 34% 26%,white,#ffe6ac 10%,#bb8238 37%,#603614 64%,#ebb556 83%,#ffe29a);box-shadow:0 8px 8px #0006}
+.marble.silver{background:radial-gradient(circle at 34% 26%,white,#e6fffd 10%,#88a3a5 38%,#29373a 65%,#d8e1d8 85%,#fff)}
+@media(prefers-reduced-motion:no-preference){
+ .beam,.hanger{transition:transform .55s cubic-bezier(.22,.9,.3,1.2)}
+ #stage[data-active]:not([data-active="coffee"]) .mesh>[data-model]:not([hidden]){animation:assemble .68s var(--ease-out) both}
+ @keyframes assemble{0%{transform:scale(.25) rotateY(40deg)}to{transform:scale(1) rotateY(0)}}
+}
+#stage[data-active="truck"]:after{top:109px}
+#stage[data-active="balance"]:after{top:122px}
+#stage[data-active="switch"]:after{top:135px}
+
 /* Product artwork */
 .face{color:#25332f;background:#c4b297;font:500 12px/1.15 var(--font-sans);letter-spacing:.02em}
 .front{background:linear-gradient(90deg,#c1a986,#f4e9d4 2%,#fff8e7 10%,#ebddbf 98%,#b5a484)}
@@ -158,6 +189,7 @@ main{position:relative}
  .fork:not(.compact-flow){display:block}
  *{animation:none!important;transition:none!important}
 }
+.junction{position:relative}
 @media print{#stage{display:none}.dock{display:none}.ledger .split{display:block}}
 
 .edge{width:100%;max-height:15cqw;overflow:visible;margin:.65em auto;display:block}
@@ -180,20 +212,23 @@ main{position:relative}
  #stage,#stage .mesh{transition:none!important}
 }
 @media screen{
- .trial .dock{height:13cqw;width:14cqw}
+ .trial .dock{height:15.4cqw;width:22cqw}
  .trial .left{gap:1cqw}
  .trial h1{font-size:4.1cqw}
  .trial .left p{font-size:1.52cqw}
  .experiment{position:relative;gap:2.7cqw}
  .experiment h1{font-size:3.7cqw}
- .experiment .dock{position:absolute;right:0;top:1cqw;height:15cqw;width:15cqw}
+ .junction .dock{position:absolute;left:9%;top:0;width:25%;height:86%}
+ .print-split{display:none}
 }
 @media screen and (max-aspect-ratio:1/1){
 
- .trial .dock,.experiment .dock{height:27vw;width:28vw;position:relative;inset:auto}
- .trial .left,.experiment .question{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2vw}
+ .trial .dock{height:27vw;width:28vw;position:relative;inset:auto}
+ .trial .left{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2vw}
  .trial .left p{font-size:15px;grid-column:1/-1}
  .trial h1,.experiment h1{font-size:5.5vw}
+ .junction .dock{left:30%;top:8%;width:40%;height:38%}
+ #stage[data-active="switch"] .camera{transform:scaleX(-1)}
  .trial .dock{order:1}.trial p{order:2}
 }
 @media screen and (min-aspect-ratio:1/1) and (max-height:520px){
@@ -208,7 +243,7 @@ main{position:relative}
 <main>
 <header><strong>온기 로스터스</strong><span>온라인몰 월간 리뷰</span><span style="margin:0">가상 사례</span></header>
 <div class="stage-window" aria-hidden="true"><div id="stage">
- <div class="camera"><div class="mesh"><div class="solid">
+ <div class="camera"><div class="mesh"><div class="solid" data-model="coffee">
   <div class="face back"></div><div class="face lid"></div><div class="face lid base"></div>
   <div class="face side west"><strong>반반 배송</strong><hr>한 건당
    <div class="sticker">고객 부담<b>1,000원</b><hr>회사 부담<b>1,000원</b></div></div>
@@ -236,7 +271,11 @@ main{position:relative}
     <path stroke="#d3ab72" d="M85 293h54"/></g>
    </svg>
   </div>
- </div></div></div>
+ </div>
+ <div data-model="truck" hidden></div>
+ <div data-model="balance" style="--tilt:13deg" hidden></div>
+ <div data-model="switch" hidden></div>
+ </div></div>
 </div></div>
 
 <section aria-label="매출과 손익" class="cover">
@@ -245,12 +284,12 @@ main{position:relative}
 <h1>매출은 늘었는데<br>왜 <em>600만 원</em>이<br>덜 남았죠?</h1>
 <p>4월 매출은 30% 늘고 배송비는 회사가 냈습니다.</p>
 </div>
-<div class="dock" data-pose="-14 -24 9"></div>
+<div class="dock" data-object="coffee" data-pose="-14 -24 9"></div>
 <template>전 주문을 무료로 배송한 첫 달에 매출이 30% 늘었습니다. 그런데 상품·포장비와 회사가 낸 배송비, 광고비를 빼고 나면 전달보다 600만 원이 덜 남습니다.</template>
 </section>
 <section class="ledger" hidden aria-label="두 달의 거래 내역">
 <h1>회사가 건당 배송비 <em>2,000원</em>을 냈습니다</h1>
-<div class="split"><div class="dock" data-pose="-7 -71 -4"></div>
+<div class="split"><div class="dock" data-object="truck" data-pose="-14 -30 -5"></div>
 <table><thead><tr><th>항목</th><th>3월 · 고객 부담</th><th>4월 · 무료배송</th></tr></thead>
 <tbody>
 <tr><th>주문 수</th><td>5,000건</td><td>6,500건</td></tr>
@@ -280,7 +319,7 @@ main{position:relative}
 <section hidden class="trial" aria-label="배송비 시나리오">
 <div class="split">
 <div class="left">
-<div class="dock" data-pose="-8 65 -6"></div>
+<div class="dock" data-object="balance" data-pose="-10 9 0"></div>
 <h1>배송비를 반씩 내면<br>주문이 <em>55건</em> 줄어도 됩니다</h1>
 <p>4월 광고비를 유지하고 3월만큼 남기는 조건입니다.</p>
 </div>
@@ -303,32 +342,34 @@ main{position:relative}
 <section hidden class="experiment" aria-label="비교 실험 제안">
 <div class="question">
 <h1><em>무료배송과 1,000원 배송</em>을 비교합시다</h1>
-<div class="dock" data-pose="-6 16 4"></div></div>
-<svg class="fork" role="img" viewBox="0 0 1200 208" aria-label="일부 방문자를 두 그룹에 무작위 배정합니다. 상품, 가격, 광고와 실험 기간을 같게 두고 고객 배송비만 바꿔 방문자당 남는 금액과 구매 전환율을 비교합니다.">
+</div>
+<figure class="junction">
+<div class="dock" data-object="switch" data-pose="-63 0 90" data-portrait="-63 0 180"></div>
+<svg class="fork" role="img" viewBox="0 0 1200 320" aria-label="일부 방문자를 두 그룹에 무작위 배정합니다. 상품, 가격, 광고와 실험 기간을 같게 두고 고객 배송비만 바꿔 방문자당 남는 금액과 구매 전환율을 비교합니다.">
  <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" stroke="var(--fg-3)" stroke-width="1.6" fill="none"/></marker></defs>
  <g stroke="var(--fg-3)" stroke-width="2.5" fill="none" marker-end="url(#tip)">
-  <path class="route" d="M188 84H252V28H352" pathLength="1"/><path class="route" d="M188 84H252V140H352" pathLength="1"/>
-  <path class="route" d="M624 28H736V84H824" pathLength="1"/><path class="route" d="M624 140H736V84H824" pathLength="1"/>
+  <path class="route" d="M355 50H412" pathLength="1"/><path class="route" d="M355 224H412" pathLength="1"/>
+  <path class="route" d="M648 50H746V137H824" pathLength="1"/><path class="route" d="M648 224H746V137H824" pathLength="1"/>
+  <path class="print-split" d="M154 137H254V50H355M254 137V224H355" marker-end="none"/>
  </g>
- <circle cx="252" cy="84" r="6" fill="var(--fg)"/>
- <text y="78">일부 방문자</text><text class="sub" y="110">무작위 배정</text>
- <text x="384" y="36">무료배송</text><text class="lit" x="384" y="148">고객 1,000원 부담</text>
- <g class="target"><text x="856" y="76">방문자당 남는 금액</text><text x="856" y="112">구매 전환율</text></g>
- <text class="sub" y="202">상품·가격·광고·기간 동일</text>
+ <text y="133">일부 방문자</text><text class="sub" y="165">무작위 배정</text>
+ <text x="432" y="58">무료배송</text><text class="lit" x="432" y="232">고객 1,000원 부담</text>
+ <g class="target"><text x="856" y="129">방문자당 남는 금액</text><text x="856" y="165">구매 전환율</text></g>
+ <text class="sub" y="310">상품·가격·광고·기간 동일</text>
 </svg>
-<svg class="compact-flow fork" viewBox="0 0 360 270" role="img" aria-label="방문자를 무작위 배정해 배송비 조건별로 남는 금액과 구매 전환율을 비교합니다.">
+<svg class="compact-flow fork" viewBox="0 0 360 380" role="img" aria-label="방문자를 무작위 배정해 배송비 조건별로 남는 금액과 구매 전환율을 비교합니다.">
  <g fill="none" stroke="var(--fg-3)" stroke-width="2">
-  <path class="route" pathLength="1" d="M180 36V58H80V83l-5-6m5 6 5-6M180 58H280V83l-5-6m5 6 5-6"/>
-  <path class="route" pathLength="1" d="M80 128V154H280V128M180 154V176l-5-6m5 6 5-6"/>
+  <path class="route" pathLength="1" d="M125 148H80V174l-5-6m5 6 5-6M235 148H280V174l-5-6m5 6 5-6"/>
+  <path class="route" pathLength="1" d="M80 219V245H280V219M180 245V267l-5-6m5 6 5-6"/>
  </g>
  <g text-anchor="middle">
   <text x="180" y="24">일부 방문자 무작위 배정</text>
-  <text x="80" y="112">무료배송</text>
-  <text x="280" y="112" class="lit">고객 1,000원 부담</text>
-  <text class="target" x="180" y="206">방문자당 남는 금액 · 구매 전환율</text>
-  <text x="180" class="sub" y="251">상품·가격·광고·기간 동일</text>
+  <text x="80" y="203">무료배송</text><text class="lit" x="280" y="203">고객 1,000원 부담</text>
+  <text class="target" x="180" y="297">방문자당 남는 금액 · 구매 전환율</text>
+  <text x="180" class="sub" y="342">상품·가격·광고·기간 동일</text>
  </g>
 </svg>
+</figure>
 <p>광고비도 늘어 무료배송 효과는 불확실합니다.</p>
 <template>배송비를 받으면 주문 한 건마다 더 남지만 구매를 포기하는 사람도 생길 수 있습니다. 결제하지 않은 방문자까지 포함해 비교하는 소규모 실험부터 제안합니다.</template>
 </section>
@@ -342,6 +383,96 @@ main{position:relative}
 <dialog aria-labelledby="note-title"><h2 id="note-title">발표자 노트</h2><p></p><form method="dialog"><button autofocus>닫기</button></form></dialog>
 <script>
 const one = selector => document.querySelector(selector);
+// Measurements are in local pixels around the model centre. Positive Z faces the viewer.
+function part(parent, name, x, y, z, width=0, height=0, spin="") {
+  const el=document.createElement("div");
+  el.className="piece "+name;
+  Object.assign(el.style,{
+    marginLeft:x-width/2+"px", marginTop:y-height/2+"px",
+    width:width+"px",height:height+"px"
+  });
+  if(z || spin) el.style.transform="translateZ("+z+"px) "+spin;
+  parent.append(el);
+  return el;
+}
+function block(parent, finish, x, y, z, w,h,d, spin=""){
+  const body=part(parent,finish,x,y,z,w,h,spin);
+  for(const sign of [-1,1]){
+    part(body,"skin",0,0,sign*d/2,w,h,sign<0?"rotateY(180deg)":"");
+    part(body,"skin end",sign*w/2,0,0,d,h,"rotateY("+sign*90+"deg)");
+    part(body,"skin roof",0,sign*h/2,0,w,d,"rotateX("+(-sign*90)+"deg)");
+  }
+}
+function truck(model){
+  block(model,"ink",0,48,0,360,28,106);
+  block(model,"forest",-58,-28,0,250,146,122);
+  block(model,"ivory",126,16,0,102,82,112);
+  block(model,"forest",114,-48,0,78,66,110);
+  block(model,"glass",115,-51,0,80,51,112);
+  block(model,"brass",113,-81,0,88,8,118);
+  block(model,"steel",179,48,0,12,15,122);
+  for(let row=0;row<5;row++)block(model,"ink",178,6+row*6,0,4,4,62);
+  for(const sign of [-1,1]){
+    block(model,"steel",82,-48,sign*57,8,57,5);
+    block(model,"ink",96,-10,sign*57,21,5,5);
+    part(model,"lens",179,19,sign*45,17,19,"rotateY(90deg)");
+    for(const x of [-120,126]){
+      for(let j=0;j<6;j++)part(model,"tire",x,67,sign*(46+j*4),78,78);
+    }
+  }
+  for(const y of [-100,43])block(model,"brass",-58,y,0,254,6,128);
+  for(const x of [-179,63])block(model,"steel",x,-28,0,7,142,126);
+  const label=part(model,"waybill",-58,-28,63,208,117);
+  label.innerHTML="건당<strong>2,000원</strong>";
+}
+function balance(model){
+  block(model,"forest",0,123,0,180,30,102);
+  block(model,"brass",0,106,0,152,8,91);
+  block(model,"brass",0,-5,0,23,220,25);
+  block(model,"forest",0,74,0,42,58,38);
+  block(model,"brass",0,48,0,52,11,48);
+  block(model,"brass",0,-128,0,9,67,9);
+  part(model,"pivot",0,-165,0,23,23);
+  const pivot=part(model,"",0,-82,24);
+  const beam=part(pivot,"beam",0,0,0);
+  block(beam,"brass",0,0,0,296,15,14);
+  part(beam,"pivot",0,0,12,43,43);
+  for(const side of [-1,1]){
+    const hanger=part(beam,"hanger",138*side,0,0);
+    part(hanger,"pivot",0,0,11,24,24);
+    for(const sign of [-1,1]){
+      block(hanger,"steel",sign*28,71,39,4,151,4,"rotateZ("+(-sign*22)+"deg)");
+    }
+    block(hanger,"brass",0,145,0,131,10,89);
+    block(hanger,"forest",0,157,0,108,15,72);
+    // A fixed steel weight and the selected scenario's brass counterweight.
+    const finish=side<0?"steel":"brass";
+    block(hanger,finish,0,118,0,58,41,47);
+    block(hanger,finish,0,94,0,17,14,16);
+    block(hanger,finish,0,84,0,34,9,27);
+  }
+}
+function railway(model){
+  // Branches share a throat. Their two runners match the two arms of the diagram.
+  function track(x,z,length,turn,finish){
+    const rail=part(model,"",x,0,z,0,0,"rotateY("+turn+"deg)");
+    for(let pos=-length/2+16;pos<length/2;pos+=37)
+      block(rail,"forest",0,17,pos,117,15,21);
+    for(const side of [-1,1])block(rail,finish,side*35,0,0,13,22,length);
+  }
+  track(0,112,156,0,"steel");
+  for(const side of [-1,1]){
+    track(69*side,-70,252,-side*33,side<0?"steel":"brass");
+    // Camera-facing spheres keep their round profile above the angled tracks.
+    part(model,"marble"+(side<0?" silver":""),102*side,-44,-119,75,75,"rotateX(63deg)");
+  }
+  block(model,"brass",0,-6,40,12,21,97,"rotateY(-16deg)");
+  part(model,"pivot",0,-18,80,37,37,"rotateX(90deg)");
+}
+truck(one('[data-model="truck"]'));
+balance(one('[data-model="balance"]'));
+railway(one('[data-model="switch"]'));
+
 const pages = Array.from(document.querySelectorAll("section"));
 const notes = one("dialog");
 const picker = one("select");
@@ -353,6 +484,7 @@ for (const button of document.querySelectorAll("[data-n]")) {
     document.querySelectorAll("[data-edge]").forEach(pt=>pt.classList.toggle("selected",Number(pt.dataset.edge)===n));
     const amount = n*9000 - 28000000;
     const delta = amount - 30000000;
+    one('[data-model="balance"]').style.setProperty("--tilt",delta<0?"-9deg":delta>5000?"13deg":"9deg");
     one("output").textContent=format(amount)+"원";
     one("#delta").textContent="3월보다 "+format(Math.abs(delta))+"원 "+(delta>0?"많습니다.":"적습니다.");
     one("#calc").textContent=format(n)+"건 × 9,000원 − 2,800만 원";
@@ -364,6 +496,11 @@ const stage = one("#stage"), mesh = one(".mesh");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 function frame(animate) {
   const dock = pages[index].querySelector("[data-pose]");
+  const key = dock?.dataset.object || "";
+  if(stage.dataset.active !== key){
+    stage.dataset.active=key;
+    for(const shape of mesh.querySelectorAll("[data-model]"))shape.hidden=shape.dataset.model!==key;
+  }
   const r = dock?.getBoundingClientRect();
   const visible = r && r.width && r.height;
   const duration = animate && !reduced.matches ? 840 : 0;
@@ -377,8 +514,10 @@ function frame(animate) {
   const origin = one("main").getBoundingClientRect();
   const x = r.left - origin.left + r.width / 2;
   const y = r.top - origin.top + r.height / 2;
-  const scale = Math.min(r.width/365,r.height/420);
-  const [pitch,yaw,roll] = dock.dataset.pose.split(" ").map(Number);
+  const [w,h] = {coffee:[365,420], truck:[430,300], balance:[460,374], switch:[460,400]}[key];
+  const scale = Math.min(r.width/w,r.height/h);
+  const pose = dock.dataset.portrait && matchMedia("(max-aspect-ratio:1/1)").matches ? dock.dataset.portrait : dock.dataset.pose;
+  const [pitch,yaw,roll] = pose.split(" ").map(Number);
   stage.style.transform = "translate("+x+"px,"+y+"px) scale("+scale+")";
   mesh.style.transform = "rotateZ("+roll+"deg) rotateX("+pitch+"deg) rotateY("+yaw+"deg)";
 }

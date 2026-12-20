@@ -1,127 +1,149 @@
-![Career Hacker Skills — 업무 메모 하나로 발표 자료와 보고서까지](docs/images/cover.png)
+![커리어해커 실습실 — 업무 메모에서 발표와 보고서까지](docs/images/cover.png)
 
 <p align="center">
-  <a href="#slides"><b>발표 자료 만들기</b></a>　 ·　 <a href="#report"><b>한 장 보고서 쓰기</b></a>　 ·　 <a href="#more">다른 업무 4가지</a>　 ·　 <a href="https://github.com/careerhackeralex/career-hacker-skills/releases/tag/v0.1.0">파일 받기 ↗</a>
+<a href="https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.2.0/start.html"><b>실습실 내려받기 ↗</b></a>　 ·　 <a href="#slides">발표</a>　 ·　 <a href="#report">보고서</a>　 ·　 <a href="#market">시장 조사</a>　 ·　 <a href="#tools">스킬 8종</a>
 </p>
 
-# 같은 메모로 발표도 하고 보고서도 써야 한다면
+# 매출은 30% 늘었는데, 왜 600만 원이 덜 남았을까요?
 
-신입 사원 **48명**이 교육을 신청했습니다. 자리는 **30석**뿐입니다. 교육장을 하루 더 빌리려면 팀장에게 **18만 원**을 승인받아야 합니다.
+가상의 커피 쇼핑몰이 4월부터 배송비를 전부 부담했습니다. 한 달 사이 주문이 1,500건 늘었습니다. 대표가 묻습니다. **“다음 달에도 무료배송을 계속할까요?”**
 
-발표할 때는 자리가 얼마나 부족한지 먼저 보여 주세요. 결재를 받을 때는 얼마를 왜 승인해야 하는지부터 씁니다. 아래 두 예시로 차이를 확인해 보세요.
+[**실습실 받기 · start.html**](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.2.0/start.html)　한 파일에 실습 9개를 담았습니다. 내려받은 파일을 브라우저로 열고 상단에서 업무를 고르세요. **요청 문장 보기 → 문장 복사**를 누르고 ChatGPT 새 대화에 붙여 넣으세요. 먼저 결과를 직접 보려면 **예시 저장**으로 원하는 자료만 따로 받을 수 있습니다.
 
-**설치 없이 시작하세요.** 회색 상자 오른쪽 위의 복사 버튼을 누르고 ChatGPT의 새 대화에 붙여 넣으세요. 예제는 모두 가상입니다. 회사 자료를 올릴 필요가 없습니다.
+파일을 열고 계산하는 데는 인터넷이 필요 없습니다. 직접 AI에게 요청하거나 출처를 방문할 때는 연결이 필요합니다. AI가 만드는 결과의 디자인과 기능은 사용하는 도구에 따라 달라집니다.
 
 <a id="slides"></a>
 
-## 01　팀 회의에서 보여 줄 슬라이드 3장
+## 01　다섯 장으로 회의를 시작하세요
 
-| 1 · 몇 자리가 부족한가요? | 2 · 어떤 방법이 있나요? | 3 · 무엇을 결정해야 하나요? |
-|:---:|:---:|:---:|
-| [![48명 중 18명은 자리가 없습니다](docs/images/slides-1.png)](docs/images/slides-1.png) | [![18만 원으로 한 회차를 더 여는 안](docs/images/slides-2.png)](docs/images/slides-2.png) | [![강사 일정을 확인한 뒤 신청하는 조건](docs/images/slides-3.png)](docs/images/slides-3.png) |
+[![온기 로스터스 발표 첫 장](docs/images/slides-1.png)](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.2.0/slides.html)
 
-**[PowerPoint 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.1.0/slides.pptx)**　·　[PDF 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.1.0/slides.pdf)　·　[발표 멘트와 예시 답안](skills/create-work-slides/cases.md)
+| 어디에서 차이가 났을까요? | 주문이 딱 한 건 더 줄면요? |
+|:---:|:---:|
+| ![주문 증가와 비용 증가를 분해한 폭포 차트](docs/images/slides-3.png) | ![배송비를 반씩 부담할 때 주문 변화를 시험하는 화면](docs/images/slides-4.png) |
+
+[**발표 HTML 받기**](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.2.0/slides.html)　·　[발표 스킬과 예시 답안](skills/create-work-slides/cases.md)
+
+[전체 다섯 장 미리 보기](docs/slides.md)　·　방향키로 넘기고 **N**을 눌러 발표자 노트를 여세요. 네 번째 장에서 ‘55건 감소’와 ‘56건 감소’를 번갈아 누르면 3월보다 얼마가 더 남거나 모자라는지 보입니다.
+
+<details><summary><strong>발표 요청 문장 복사하기</strong></summary>
 
 ```text
-팀장에게 추가 대관비 승인을 요청할 발표 자료를 3장으로 만들어 줘.
-각 장에 결론이 담긴 제목과 짧은 본문, 발표자 노트 두 문장을 써 줘.
-첫 장엔 자리가 몇 명분 부족한지, 둘째 장엔 대안과 비용,
-마지막 장엔 승인받을 일과 신청 전 확인할 조건을 보여 줘.
-가능하면 편집할 수 있는 PowerPoint 파일로 만들어 줘.
+온라인몰 대표에게 다음 달 배송 정책을 제안할 발표 자료 5장을 만들어 줘.
+매출과 남는 금액이 왜 반대로 움직였는지 질문으로 시작해.
+두 달의 원자료를 보여 주고 금액이 달라진 과정을 폭포 차트로 그려 줘.
+고객이 배송비 1,000원을 내고 4월 6,500건에서 주문이 55건, 56건 줄 때
+각각 얼마가 남는지 3월의 3,000만 원과 비교해 줘. 고정비는 반영하지 마.
+마지막에는 무료배송과 고객 1,000원 부담을 비교하는 실험을 제안해 줘.
+자료로 확인할 수 없는 인과관계는 단정하지 마. 발표자 노트는 장마다 두 문장씩 써 줘.
+검은 배경에 가장 중요한 숫자만 라임색으로 강조하고, 주문 조건을 눌러 바꿀 수 있게 해 줘.
+방향키로 넘길 수 있는 오프라인 HTML 파일 하나로 만들어 줘.
 
-신입 사원 교육 신청 48명. 교육장 정원은 회당 30명.
-4월 8일 오전은 예약 완료. 4월 9일 오전을 추가로 빌리면 18만 원.
-추가 대관 신청 마감은 4월 3일 오후 3시. 강사가 9일에 올 수 있는지는 아직 모름.
+가상 온라인몰 온기 로스터스의 자료야. 주문 한 건은 한 번 배송해.
+두 달 모두 건당 상품 매출 25,000원, 상품·포장비 15,000원, 배송비 2,000원이야.
+배송비는 상품 매출과 별도야. 고정비는 자료에 없어.
+3월은 5,000건, 고객이 배송비 전액 부담, 광고비 2,000만 원.
+4월은 6,500건, 전부 무료배송, 광고비 2,800만 원.
+고객이 배송비 1,000원을 내는 안은 4월 광고비가 유지된다고 가정해.
 ```
 
-**결과를 확인하세요.** 첫 장에 48명 − 30명 = 18명이 보이나요? 마지막 장에서 강사가 9일에 온다고 확정했다면 그 부분은 고쳐야 합니다.
+</details>
 
 <a id="report"></a>
 
-## 02　결재를 요청할 보고서 한 쪽
+## 02　대표가 직접 조건을 바꿔 보는 한 장 보고서
 
-<table>
-<tr><td width="46%">
-<a href="docs/images/report.png"><img src="docs/images/report.png" alt="교육장 추가 대관비 18만 원 조건부 승인 요청 보고서" width="100%"></a>
-</td><td valign="top">
+주문 한 건에서 더 남겨도, 결제하는 사람이 줄면 어떨까요? 배송비와 주문 수를 조절해 보세요. **3월에 남긴 3,000만 원을 회복하는 기준**과 **4월의 2,400만 원을 유지하는 기준**이 다릅니다.
 
-### 첫 문장에 결정을 담습니다
+[![고객 부담 배송비와 주문 수를 바꾸는 계산기](docs/images/report.png)](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.2.0/report.html)
 
-“강사가 4월 9일 오전에 올 수 있다면 교육장 추가 대관료 18만 원을 승인해 주시기 바랍니다.”
+[**한 장 보고서 HTML 받기**](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.2.0/report.html)　·　[보고서 스킬과 예시 답안](skills/write-one-page-report/cases.md)
 
-### 표는 두 줄이면 충분합니다
-
-- **8일만 진행**　18명이 교육을 받지 못합니다.
-- **9일 추가 제안**　30명과 18명으로 나눠 진행합니다.
-
-4월 3일 오후 3시는 대관 신청 마감입니다. 강사 일정 확인과 팀장 승인이 그보다 먼저입니다.
-
-**[Word 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.1.0/report.docx)**　·　[PDF 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.1.0/report.pdf)
-
-[예시 답안과 확인할 점](skills/write-one-page-report/cases.md)
-
-</td></tr>
-</table>
+<details><summary><strong>보고서 요청 문장 복사하기</strong></summary>
 
 ```text
-아래 메모를 팀장이 읽을 A4 한 쪽짜리 보고서로 써 줘.
-첫 문장에 무엇을 얼마까지 승인해 달라는지 써 줘.
-그대로 진행할 때와 한 회차를 추가할 때를 비교해 줘.
-확정된 사실과 내 제안, 아직 확인할 일을 구분해 줘.
-가능하면 수정할 수 있는 Word 파일로 만들어 줘.
+배송비를 고객에게 1,000원씩 받는 안을 대표가 판단하도록 보고서를 써 줘.
+첫 두 문장에 추천과 이유를 쓰고 3월 금액 회복과 4월 금액 유지 기준을 구분해.
+고정비 자료가 없다는 점을 밝히고, 주문 증가의 원인은 확인할 수 없다고 밝혀 줘.
+고객 부담액과 주문 수를 직접 바꾸면 계산 결과와 판단이 같이 달라지게 해 줘.
+따뜻한 종이색 배경과 짙은 올리브색 강조를 써 줘.
+A4 한 쪽에 인쇄할 수 있게 오프라인 HTML 파일 하나로 만들어 줘.
 
-신입 사원 교육 신청 48명. 교육장 정원은 회당 30명.
-4월 8일 오전은 예약 완료. 4월 9일 오전을 추가로 빌리면 18만 원.
-추가 대관 신청 마감은 4월 3일 오후 3시. 강사가 9일에 올 수 있는지는 아직 모름.
+가상 온라인몰 온기 로스터스의 자료야. 주문 한 건은 한 번 배송해.
+두 달 모두 건당 상품 매출 25,000원, 상품·포장비 15,000원, 배송비 2,000원이야.
+배송비는 상품 매출과 별도야. 고정비는 자료에 없어.
+3월은 5,000건, 고객이 배송비 전액 부담, 광고비 2,000만 원.
+4월은 6,500건, 전부 무료배송, 광고비 2,800만 원.
+고객이 배송비 1,000원을 내는 안은 4월 광고비가 유지된다고 가정해.
 ```
 
-파일을 만들 수 없는 환경이라면 “여기서 바로 복사할 수 있게 본문을 보여 줘”라고 덧붙이세요. 위의 완성본은 편집용 예시입니다. AI가 만드는 문장과 디자인은 달라질 수 있습니다.
+</details>
 
-## 다음에는 내 일에 써 보세요
+<a id="market"></a>
 
-요청 문장에서 **누가 읽는지**, **무엇을 결정하는지**를 바꾸고, 마지막에 붙인 가상 메모를 바꿔 보세요. 민감한 내용은 빼고 회사에서 허용한 자료만 쓰세요.
+## 03　한국이 생두를 덜 샀는데 수입액은 왜 늘었을까요?
 
-```text
-아래 메모로 [누가] 볼 [발표 자료 3장 / 보고서 한 쪽]을 만들어 줘.
-읽고 나서 [결정할 일]을 판단할 수 있어야 해.
-그대로 둔 경우와 제안한 경우를 비교해 줘.
-메모에 없는 숫자나 날짜는 지어내지 말고 확인할 일로 남겨 줘.
+[![한국 생두 수입액과 수입량의 7년 추이](docs/images/market.png)](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.2.0/market.html)
 
-[여기에 메모 붙이기]
-```
+여기부터는 실제 통계입니다. 세계은행 WITS의 [2024년](https://wits.worldbank.org/trade/comtrade/en/country/KOR/year/2024/tradeflow/Imports/partner/ALL/product/090111)과 [2025년](https://wits.worldbank.org/trade/comtrade/en/country/KOR/year/2025/tradeflow/Imports/partner/ALL/product/090111) 한국 수입 통계를 비교했습니다. 대상은 볶지 않은 커피 중 디카페인을 제외한 품목입니다.
 
-<a id="more"></a>
+- 7개 연도 중 하나를 골라 수입액과 수입량, kg당 평균 단가를 읽어 보세요.
+- 상위 5개 공급국에서 금액과 물량의 순위가 왜 다른지 비교하세요.
+- 구매량과 환율을 바꿔 예산이 얼마나 달라지는지 확인하세요. 보고서 맨 아래 **원자료와 계산 방법**에서 CSV 17행과 [7개 연도의 원문](docs/market.md)을 확인하세요.
 
-## 03　다른 업무도 연습해 보세요
+[**시장 조사 HTML 받기**](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.2.0/market.html)　·　[같은 자료로 직접 조사하기](docs/market.md)
 
-업무 이름을 누르면 복사할 문장과 가상 자료가 나옵니다. 먼저 직접 해 보고 **예시 답안 보기**를 펼쳐 보세요.
+## 04　문장과 디자인도 함께 고칩니다
 
-| 이런 일이 있다면 | 놓치기 쉬운 점 | AI가 따를 지침 |
+> **초안**　무료배송 도입에 힘입어 주문이 30% 성장하는 쾌거를 달성했습니다.
+
+> **수정**　4월 주문은 3월보다 30% 늘었습니다. 같은 기간 광고비도 800만 원 늘어 무료배송의 효과만 따로 계산할 수는 없습니다.
+
+[글쓰기 실습](skills/edit-work-writing/cases.md)에서는 근거보다 앞서가는 문장을 찾아 고칩니다. [디자인 견본](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.2.0/design.html)에서는 어두운 화면과 밝은 종이를 바꾸고 **디자인 지침 복사**를 눌러 다른 업무에도 같은 스타일을 쓸 수 있습니다.
+
+[![커리어해커 디자인 시스템의 색과 활자](docs/images/design.png)](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.2.0/design.html)
+
+<a id="tools"></a>
+
+## 업무에 맞는 스킬 고르기
+
+스킬은 매번 설명하던 업무 순서와 확인 기준을 저장한 글입니다. **실습**에는 가상 자료, 복사할 문장, 예시 답안이 있습니다. **지침**에서는 AI가 어떤 기준으로 일하는지 읽을 수 있습니다.
+
+| 업무 | 실습 | 지침 |
 |---|---|---|
-| [발표 자료 만들기](skills/create-work-slides/cases.md) | 신청자가 딱 30명이라면 추가 대관이 필요할까요? | [발표 지침](skills/create-work-slides/SKILL.md) |
-| [한 장 보고서 쓰기](skills/write-one-page-report/cases.md) | 비용을 모를 때 어떻게 보고할까요? | [보고 지침](skills/write-one-page-report/SKILL.md) |
-| [회의 후 할 일 나누기](skills/create-meeting-actions/cases.md) | “보낼까요?”를 “보내기로 했다”로 기록했나요? | [회의 지침](skills/create-meeting-actions/SKILL.md) |
-| [어제 메일과 일정으로 오늘 할 일 정하기](skills/create-morning-plan/cases.md) | 회의 전 30분 동안 40분짜리 일을 할 수 있을까요? | [일정 지침](skills/create-morning-plan/SKILL.md) |
-| [견적 후속 연락 준비하기](skills/write-quote-followup/cases.md) | 발송 후 7일이 지난 날은 ‘7일 초과’일까요? | [견적 지침](skills/write-quote-followup/SKILL.md) |
-| [입금 내역 맞춰 보기](skills/check-invoice-payments/cases.md) | 같은 금액이 두 번 보이면 중복일까요, 나눠 낸 걸까요? | [입금 지침](skills/check-invoice-payments/SKILL.md) |
+| 발표 슬라이드 | [실습](skills/create-work-slides/cases.md) | [지침](skills/create-work-slides/SKILL.md) |
+| 보고서와 시장 조사 | [실습](skills/write-one-page-report/cases.md) | [지침](skills/write-one-page-report/SKILL.md) |
+| 글 다듬기 | [실습](skills/edit-work-writing/cases.md) | [지침](skills/edit-work-writing/SKILL.md) |
+| 디자인 시스템 | [실습](skills/apply-hacker-design/cases.md) | [지침](skills/apply-hacker-design/SKILL.md) |
+| 회의 후속 업무 | [실습](skills/create-meeting-actions/cases.md) | [지침](skills/create-meeting-actions/SKILL.md) |
+| 어제 메일과 오늘 일정 | [실습](skills/create-morning-plan/cases.md) | [지침](skills/create-morning-plan/SKILL.md) |
+| 견적 후속 연락 | [실습](skills/write-quote-followup/cases.md) | [지침](skills/write-quote-followup/SKILL.md) |
+| 입금 대조 | [실습](skills/check-invoice-payments/cases.md) | [지침](skills/check-invoice-payments/SKILL.md) |
 
-## 스킬이 뭔가요?
+## 자주 묻는 질문
 
-매번 AI에게 설명하던 업무 순서와 확인 기준을 글로 저장한 것입니다. 위 표의 **지침**을 열면 실제 내용을 읽을 수 있습니다. ChatGPT에서는 필요한 지침을 복사하고 메모를 이어 붙이면 됩니다. 이 실습은 메일함이나 일정에 접속하지 않습니다.
+<details><summary>ChatGPT만 쓰는데 설치해야 하나요?</summary>
 
-<details>
-<summary><b>Codex나 Claude Code에서 반복해서 쓰려면</b></summary>
+설치할 필요가 없습니다. 실습 문장부터 복사해 보세요. 두 번째에는 가상 메모만 바꿔 봅니다. 사용하는 도구가 HTML을 첨부할 수 없다면 “처음부터 끝까지 복사해 저장할 수 있는 HTML 코드를 줘”라고 요청하세요. 파일 이름 끝에 `.html`을 붙이고 UTF-8 일반 텍스트로 저장합니다.
 
-[Codex용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.1.0/codex.zip)　·　[Claude Code용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.1.0/claude-code.zip)　·　[설치 및 업데이트 방법](docs/maintaining.md)
+</details>
 
-각 폴더에 지침인 `SKILL.md`와 연습 문제인 `cases.md`가 한 쌍씩 들어 있습니다. 두 도구 중 사용하는 쪽의 파일만 받으세요.
+<details><summary>회사 파일을 써도 되나요?</summary>
+
+먼저 회사에서 사용을 허용한 도구와 자료 범위를 확인하세요. 실습에는 고객명, 사내 링크, 메일 원본을 넣을 필요가 없습니다. 외부에 공유할 때는 HTML에 포함된 노트, 숨겨진 표와 원자료도 확인하세요.
+
+</details>
+
+<details><summary>Codex나 Claude Code에서 반복해서 쓰려면요?</summary>
+
+[Codex용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.2.0/codex.zip)　·　[Claude Code용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.2.0/claude-code.zip)　·　[설치와 업데이트](docs/maintaining.md)
+
+발표·보고서, 글쓰기, 디자인 스킬을 함께 넣으면 문장 교정과 HTML 제작을 이어서 할 수 있습니다. 메일 발송이나 일정 변경은 하지 않습니다.
 
 </details>
 
 ## 함께 개선하기
 
-“여기서 막혔어요”도 좋은 피드백입니다. 실제 업무 자료는 빼고 어떤 예제에서 무엇이 달랐는지 알려 주세요.
-
 [의견 남기기](https://github.com/careerhackeralex/career-hacker-skills/issues/new)　·　[기여 방법](CONTRIBUTING.md)　·　[안전한 제보](SECURITY.md)　·　[변경 기록](docs/changes.md)　·　[검사 기준](docs/spec.md)
 
-**라이선스**는 아직 정하지 않았습니다.
+저장소의 라이선스는 아직 정하지 않았습니다. 포함된 글꼴에는 각각 [Geist](skills/apply-hacker-design/assets/fonts/OFL-Geist.txt)와 [Pretendard](skills/apply-hacker-design/assets/fonts/OFL-Pretendard.txt)의 기존 이용 조건이 적용됩니다.

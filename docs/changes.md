@@ -1,5 +1,13 @@
 # 변경 기록
 
+## [0.2.0](https://github.com/careerhackeralex/career-hacker-skills/releases/tag/v0.2.0) · 2026-12-20
+
+- 발표와 보고서의 기본 형식을 오프라인 HTML로 바꿨습니다. 0.1.0 파일은 이전 버전에서 계속 받을 수 있습니다.
+- 커피 쇼핑몰 가상 실적을 발표 다섯 장과 한 장 보고서로 구성했습니다.
+- [실제 생두 수입 통계 실습](market.md)과 지침을 복사할 수 있는 디자인 견본을 추가했습니다.
+- 글쓰기와 커리어해커 디자인 스킬을 추가했습니다. 여덟 스킬과 아홉 실습을 제공합니다.
+- start.html에서 전체 실습을 둘러보고 필요한 예시만 저장할 수 있습니다.
+
 ## [0.1.0](https://github.com/careerhackeralex/career-hacker-skills/releases/tag/v0.1.0) · 2026-12-20
 
 - 같은 메모로 발표 세 장과 한 장 보고서를 만드는 실습을 넣었습니다. PowerPoint에는 장마다 발표자 노트가 있습니다. Word 보고서에서는 표와 문장을 고칠 수 있습니다.

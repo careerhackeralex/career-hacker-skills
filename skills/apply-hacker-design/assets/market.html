@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국 생두 수입 시장 분석 · 2019–2025</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.65 var(--font-sans);font-variant-numeric:tabular-nums;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere}
+main,header,footer{width:min(1120px,91%);margin:auto}
+header,nav,.between,.inline,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{padding:22px 0;border-bottom:1px solid var(--fg-7);font-size:15px}
+footer{padding:26px 0 46px;border-top:1px solid var(--border-3)}
+a{color:inherit;text-underline-offset:5px}
+nav a,footer a{text-decoration:none}
+a:hover,button:hover,summary:hover{color:var(--accent-text)}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3,b,strong,th{font-weight:600}
+h1{font-size:clamp(34px,3.75vw,47px);line-height:1.15;letter-spacing:-.056em;margin:22px 0}
+h2{font-size:clamp(28px,3.1vw,39px);line-height:1.26;letter-spacing:-.045em;text-wrap:balance;margin:14px 0}
+h3{font-size:21px;letter-spacing:-.025em;line-height:1.4}
+p{color:var(--fg-2);max-width:48em}
+p+p{margin-top:12px}
+small,.small,dt,figcaption,footer,nav,.meta{font-size:14px;color:var(--fg-3)}
+.meta,dt{font-weight:500}
+em,.hot{color:var(--accent-text);font-style:normal}
+code,.num,.index{font:500 14px var(--font-mono);letter-spacing:-.035em}
+.index{display:inline-block;margin-right:12px;padding-right:14px;border-right:1px solid var(--fg-7)}
+section{padding:56px 0;border-bottom:1px solid var(--border-3)}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:6%;align-items:center}
+.split>*{min-width:0}
+#trend{padding-top:60px}
+#trend .split{grid-template-columns:.96fr 1.04fr;gap:4%}
+#trend .lead{font-size:19px}
+#trend h3{font-size:17px}
+#chart svg{display:block;width:100%;height:232px}
+#chart text{font:500 13px var(--font-sans);fill:var(--fg-3)}
+#chart .focus{fill:var(--accent-text)}
+#chart .endpoint{font-weight:600;fill:var(--fg)}
+#years{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;margin:0 48px 12px 12px}
+button,input,select{font:500 15px var(--font-sans);background:var(--surface-2);color:var(--fg);border:1px solid var(--border-3);padding:10px 15px;border-radius:var(--r-full);cursor:pointer}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+#years button{padding:8px 0;border-radius:var(--r-xs);font-size:13px;border:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;border-top:1px solid var(--border-3);padding-top:22px}
+.stats div+div{border-left:1px solid var(--border-3);padding-left:10%}
+.stats dd{font-size:clamp(28px,3.6vw,46px);line-height:1.35;letter-spacing:-.055em;font-weight:500}
+.stats dd span{font-size:.48em;letter-spacing:-.025em;margin-left:6px}
+#bridge .split{grid-template-columns:1.25fr .75fr;gap:5%;margin-top:32px}
+.waterfall{height:236px;display:grid;grid-template-columns:repeat(4,1fr);column-gap:5%;border-bottom:1px solid var(--fg-7);padding:26px 4px 0;background:repeating-linear-gradient(to top,var(--border-1) 0 1px,transparent 1px 25%)}
+.step{position:relative}
+.step i{position:absolute;left:0;right:0;background:var(--fg-5);min-height:2px}
+.step i:after{content:"";position:absolute;top:0;left:100%;width:24%;border-top:1px dashed var(--fg-6)}
+.step:nth-child(2) i:after{top:100%}
+.step:last-child i:after{display:none}
+.step:last-child i{background:var(--fg-2)}
+.step:nth-child(2) i{background:var(--fg)}
+.step:nth-child(3) i{background:var(--accent-text)}
+.step b{position:absolute;width:100%;text-align:center;transform:translateY(-105%);font-size:16px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:5%;text-align:center;font-size:14px;padding-top:8px}
+.big{font-size:50px;font-weight:500;line-height:1.2;letter-spacing:-.055em;margin:6px 0 14px}
+.panel{padding:26px 28px;background:var(--surface-1);border:1px solid var(--border-2);border-radius:var(--r-lg)}
+figcaption{margin-top:12px}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin-top:34px}
+.twins figure{min-width:0}
+.twins .between{min-height:46px}
+.twins .small{margin:8px 0 16px}
+.switch{display:flex;gap:5px}
+.switch button{padding:7px 15px;font-size:14px}
+.row{display:grid;align-items:center;gap:12px;min-height:46px;border-top:1px solid var(--border-2);font-size:15px;grid-template-columns:5em 1fr 3.4em}
+.row .num{text-align:right}
+.track{height:11px;background:var(--surface-3);position:relative}
+.track i{display:block;height:100%;background:var(--fg-5)}
+#shares .row:first-child i{background:var(--accent-text)}
+.pair{grid-template-columns:5em 3em 1fr 3em 4em}
+.pair .track{height:2px}
+.pair .track i{position:absolute;background:var(--fg-3);height:2px}
+.pair .track i:before,.pair .track i:after{content:"";position:absolute;border:2px solid var(--fg-3);width:8px;height:8px;top:50%;left:0;transform:translate(-50%,-50%);background:var(--bg);border-radius:50%}
+.pair .track i:after{left:100%;background:var(--fg);border-color:var(--fg)}
+.pair:first-child .track i:after{background:var(--accent-text);border-color:var(--accent-text)}
+.insight{border-left:2px solid var(--fg-5);padding-left:20px;margin-top:28px}
+#budget{margin:0 calc((100% - 100vw)/2);padding:56px max(4.5vw,calc((100vw - 1120px)/2));background:var(--bg);color:var(--fg);overflow:hidden}
+body{overflow-x:clip}
+#budget .split{align-items:start;margin-top:28px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:block;font-size:15px;font-weight:500}
+input,select{display:block;border-radius:var(--r-md);width:100%;margin-top:6px;padding:12px;background-color:var(--bg)}
+select{padding-inline-end:34px}
+.controls .small{grid-column:1/-1}
+#cost{font-size:clamp(32px,4vw,52px);letter-spacing:-.055em;line-height:1.35;color:var(--accent-text);font-weight:600}
+#scenario{padding-left:6%;border-left:1px solid var(--border-3)}
+#sensitivity{margin-top:18px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px}
+th,td{padding:9px 6px;border-top:1px solid var(--border-2)}
+th:first-child{text-align:left}
+#sensitivity td{background-color:var(--accent-bg);border:2px solid var(--bg);text-align:center}
+#sensitivity .current{box-shadow:inset 0 0 0 2px var(--accent-text);font-weight:600}
+#sensitivity th{text-align:center;font-weight:500;font-size:14px}
+caption{text-align:left;color:var(--fg-3);font-size:14px;padding-bottom:8px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:28px}
+.actions article{border-top:1px solid var(--border-3);padding-top:20px}
+.actions h3{margin:8px 0}
+#sources{border:0}
+#links{display:flex;gap:15px;flex-wrap:wrap;margin:16px 0}
+details{margin-top:20px;border-top:1px solid var(--border-3)}
+summary{padding:16px 0;cursor:pointer;font-weight:500}
+.raw{overflow:auto}
+.raw table{white-space:nowrap}
+@media(max-width:850px){
+  .split,#trend .split,#bridge .split,.twins,.actions,#budget .split{grid-template-columns:1fr;gap:28px}
+  #scenario{padding:0;border:0}
+  #trend h1 br{display:none}
+  .stats{gap:10px}
+  .stats div+div{padding-left:7%}
+  .stats dd span{display:block;font-size:15px;margin:0}
+  .actions{gap:20px}
+  section,#trend,#budget{padding-block:38px}
+  #chart svg{height:210px}
+}
+@media(max-width:520px){
+  header{gap:12px;padding:16px 0}
+  nav{width:100%;gap:8px}
+  #trend .lead{font-size:17px}
+  h1{margin:14px 0;line-height:1.2}
+  .stats{margin-top:24px;padding-top:14px;gap:4px}
+  .stats dd{font-size:25px}
+  .stats dt,.stats small{font-size:12px}
+  .stats dd span{font-size:14px}
+  #years button{font-size:12px}
+  .keys,.step b,.row,.row .num,.small,figcaption{font-size:13px}
+  .row{gap:5px}
+  .panel{padding:18px}
+  .pair{grid-template-columns:4.6em 2.6em 1fr 2.6em 4em}
+  .controls{gap:12px}
+  input,select{font-size:16px;padding-left:8px}
+  select{padding-inline-end:24px}
+  #sensitivity td,#sensitivity th{font-size:13px;padding:8px 2px}
+  .big{font-size:40px}
+  #readout{min-height:44px}
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <strong>한국 생두 수입 시장 분석　<span class="num">2019–2025</span></strong>
+  <nav aria-label="보고서 목차"><a href="#bridge">변동 분석</a><a href="#partners">공급선</a><a href="#budget">구매 예산</a><a href="#sources">원자료 ↓</a></nav>
+</header>
+<main>
+<section id="trend">
+  <div class="split">
+    <div>
+      <div class="meta">한국 수입 통계　·　볶지 않은 커피 중 디카페인 제외</div>
+      <h1>들여온 생두는 줄었는데,<br> 수입액은 <em>48%</em> 늘었습니다</h1>
+      <p class="lead">2025년 한국이 수입한 생두는 전년보다 1,922톤 줄었습니다. 반면 1kg당 평균 수입단가는 4.83달러에서 7.24달러로 올랐습니다.</p>
+    </div>
+    <figure>
+      <div class="between"><h3>수입액과 물량의 격차</h3><span class="small">2019년 = 100</span></div>
+      <div id="chart"></div>
+      <div id="years" aria-label="조회할 연도"></div>
+      <p id="readout" aria-live="polite" class="small"></p>
+    </figure>
+  </div>
+  <dl class="stats">
+    <div><dt>2025년 수입액</dt><dd>12.12<span>억 달러</span></dd><small>전년 대비 +48.2%</small></div>
+    <div><dt>수입 물량</dt><dd>167,421<span>톤</span></dd><small>전년 대비 −1.1%</small></div>
+    <div><dt>평균 수입단가</dt><dd>7.24<span>달러/kg</span></dd><small>전년 대비 +49.9%</small></div>
+  </dl>
+</section>
+<section id="bridge">
+  <div class="meta"><span class="index">01</span>수입액 변동 분석</div>
+  <h2>물량 감소로 줄어든 금액은 929만 달러에 그쳤습니다</h2>
+  <p>2024년 단가로 2025년 물량을 샀다면 수입액은 약 8억 881만 달러입니다. 여기에 2025년 평균 단가를 적용하면 4억 달러 넘게 더 듭니다.</p>
+  <div class="split">
+    <figure>
+      <div class="between"><h3>두 해의 수입액 차이</h3><span class="small">단위　백만 달러</span></div>
+      <div class="waterfall" id="water" role="img" aria-label="2024년 818.1에서 물량 변화로 9.3 감소하고 단가 변화로 403.6 증가해 2025년 1,212.4"></div>
+      <div class="keys"><span>2024년</span><span>물량 변화</span><span>단가 변화</span><span>2025년</span></div>
+      <figcaption>첫 막대와 마지막 막대는 0부터 표시했습니다. 가운데 두 막대는 직전 단계에서 더하거나 뺀 금액입니다.</figcaption>
+    </figure>
+    <aside class="panel">
+      <div class="meta">1kg당 평균 단가 상승분</div>
+      <div class="big">+2.41달러</div>
+      <p>계약 단가가 똑같이 올랐다고 볼 수는 없습니다. 수입 상대국이나 품종, 등급별 비중이 달라져도 평균은 움직입니다.</p>
+      <p>구매 기록을 비교할 때는 같은 규격의 생두부터 따로 묶으세요.</p>
+    </aside>
+  </div>
+</section>
+<section id="partners">
+  <div class="meta"><span class="index">02</span>2025년 수입액 기준 상위 5개국</div>
+  <h2>브라질과 콜롬비아가 수입액 증가분의 59.9%를 차지했습니다</h2>
+  <p>두 나라에서 들여온 물량은 모두 줄었지만, 수입액은 합쳐서 약 2억 3,637만 달러 늘었습니다. 다섯 나라 중 물량이 늘어난 곳은 에티오피아뿐입니다. 전년보다 2,228톤(11.3%) 늘었습니다.</p>
+  <div class="twins">
+    <figure>
+      <div class="between"><h3>한국 전체 수입에서 차지하는 비중</h3><div class="switch"><button id="value" aria-pressed="true">금액</button><button id="weight" aria-pressed="false">물량</button></div></div>
+      <p class="small" id="shareTitle"></p>
+      <div id="shares"></div>
+      <figcaption id="shareNote"></figcaption>
+    </figure>
+    <figure>
+      <div class="between"><h3>평균 수입단가 변화</h3><span class="small">미 달러/kg</span></div>
+      <p class="small">빈 점은 2024년, 채운 점은 2025년입니다. 오른쪽은 단가 상승률입니다.</p>
+      <div id="pairs"></div>
+      <figcaption>모든 행에 같은 눈금(3~9달러)을 적용했습니다. 단가와 상승률은 각각 반올림했습니다.</figcaption>
+    </figure>
+  </div>
+  <p class="insight">베트남은 물량 기준으로 콜롬비아보다 169톤가량 많지만 수입액은 더 작습니다. 이 차이만으로 두 나라의 생두를 서로 대체할 수 있다고 판단하기는 어렵습니다.</p>
+</section>
+<section id="budget" data-theme="light">
+  <div class="between"><div class="meta"><span class="index">03</span>구매 예산 모의 계산 · 가정</div><button id="reset">기본값 복원</button></div>
+  <h2>같은 물량을 들여오면 얼마가 필요할까요?</h2>
+  <p>2025년 평균 수입단가를 출발점으로 삼았습니다. 구매량과 환율, 단가 변동률은 직접 바꿀 수 있는 가정입니다. 실제 견적을 받을 때 운송·보험 포함 범위와 세금, 국내 비용을 따로 확인하세요.</p>
+  <div class="split">
+    <div class="controls">
+      <label>기준 단가<select id="origin"><option value="all">한국 수입 평균</option></select></label>
+      <label>구매량(kg)<input type="number" id="kg" min="1" max="1000000" value="1000" required></label>
+      <label>환율(원/달러)<input type="number" id="rate" min="100" max="5000" value="1400" required></label>
+      <label>단가 변동률(%)<input type="number" id="shock" min="-90" max="200" step="1" value="0" required></label>
+      <p class="small" id="assume"></p>
+    </div>
+    <div id="scenario" aria-live="polite">
+      <div class="meta">가정에 따른 원화 구매액</div>
+      <output id="cost" for="kg rate origin shock"></output>
+      <p id="compare"></p>
+      <table id="sensitivity"></table>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="meta"><span class="index">04</span>발주 전 확인할 세 가지</div>
+  <h2>시장 평균과 우리 견적의 차이부터 좁혀 보세요</h2>
+  <div class="actions">
+    <article><span class="num">01 / 03</span><h3>같은 규격으로 견적 받기</h3><p>품종·등급·수확 시기와 인도 조건을 고정하고 복수 공급사에 견적을 요청합니다. 운임과 보험료를 누가 부담하는지도 적어 둡니다.</p></article>
+    <article><span class="num">02 / 03</span><h3>환율과 단가를 따로 바꾸기</h3><p>달러 단가만 올랐을 때와 환율까지 올랐을 때의 구매액을 비교합니다. 두 경우 모두 예산을 넘으면 수량을 나눠 발주할 때의 비용을 확인합니다.</p></article>
+    <article><span class="num">03 / 03</span><h3>샘플로 대체 가능성 확인하기</h3><p>후보 생두를 소량 볶아 맛과 수율을 비교합니다. 사용할 수 있는 원두 1kg당 비용으로 다시 계산한 뒤 거래처를 정합니다.</p></article>
+  </div>
+</section>
+<section id="sources">
+  <div class="between"><h2>원자료와 계산 방법</h2><button id="download">원자료 17행 내려받기 ↓</button></div>
+  <p>세계은행 WITS가 제공하는 유엔 무역통계(UN Comtrade)에서 한국의 수입 신고액과 중량을 사용했습니다. 품목 코드는 HS 090111입니다. 2026년 12월 20일에 확인했습니다. 아래 연도를 누르면 해당 연도의 원문이 열립니다.</p>
+  <div id="links"></div>
+  <p class="small">모든 금액은 명목 미 달러 기준이며, 원화 계산은 모의 계산에만 적용했습니다. 이 통계만으로 소매가격이나 국내 소비량, 단가가 오른 원인을 판단할 수 없습니다. 내려받는 파일은 보고서에 사용한 원자료를 모은 CSV입니다.</p>
+  <details><summary>세계 합계 7개 연도와 상위 5개국의 2개 연도 수치</summary><div class="raw"><table id="raw"></table></div></details>
+  <details><summary>지수와 기여액, 구매 예산 계산식</summary>
+    <p>수입액 지수와 물량 지수는 각각 해당 연도 값을 2019년 값으로 나누고 100을 곱했습니다. 평균 수입단가는 수입액(천 달러)에 1,000을 곱해 중량(kg)으로 나눈 값입니다.</p>
+    <p>물량 변화분은 2024년 단가에 물량 차이를 곱했습니다. 단가 변화분은 2025년 물량에 단가 차이를 곱했습니다. 순서를 바꾸면 두 항목의 배분은 달라지지만 합계는 같습니다.</p>
+    <p>상대국별 비중의 분모는 같은 해 한국의 세계 수입 합계입니다. 두 나라의 증가분 비중은 두 나라 수입액 증가분을 합산해 한국 전체 수입액 증가분으로 나눈 값입니다.</p>
+    <p>구매액은 2025년 기준 단가 × (1 + 변동률 ÷ 100) × 구매량 × 환율입니다. 비교 기준은 같은 상대국의 2024년 평균 단가에 입력한 구매량과 환율을 적용한 값입니다. 표시는 반올림하고 계산에는 원자료를 사용했습니다.</p>
+  </details>
+</section>
+</main>
+<footer><span>한국 생두 수입 시장 분석　·　2019–2025</span><a href="#top">맨 위로 ↑</a></footer>
+<script>
+const world = [
+  [2019,426632.57,150187000],[2020,454161.87,156942000],
+  [2021,542932.51,161396000],[2022,877358.51,176029000],
+  [2023,708431.63,161191000],[2024,818097.42,169343000],
+  [2025,1212437.45,167421000]
+];
+const countries = [
+  ['브라질',259840.10,58685300,420862.04,56191200],
+  ['콜롬비아',143741.89,27639400,219089.27,27020200],
+  ['에티오피아',116540.67,19699000,163756.48,21927000],
+  ['베트남',108355.14,27763400,145513.94,27188800],
+  ['과테말라',47342.39,8236900,59109.62,6875380]
+];
+const el = id => document.getElementById(id);
+const fmt = (n,digits=0) => n.toLocaleString('ko-KR',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+const signed = (n,digits=1) => (n<0?'−':n>0?'+':'')+fmt(Math.abs(n),digits);
+const price = ([,usd,kg]) => usd*1000/kg;
+const last = world[6], previous = world[5];
+
+let year = 2025;
+function drawTrend(){
+  const width = Math.max(260,el('chart').clientWidth);
+  const x = i => 12+(i+.5)*(width-60)/7;
+  const y = n => 189-(n-100)*.84;
+  let svg = '<svg role="img" aria-label="2019년과 비교한 2025년 수입액 지수 284, 물량 지수 111">';
+  for(const n of [100,150,200,250,300]){
+    svg += '<path d="M24 '+y(n)+' H'+(width-61)+'" stroke="var(--border-3)"/><text x="0" y="'+(y(n)+5)+'">'+n+'</text>';
+  }
+  svg += '<path d="M'+x(year-2019)+' 15 V202" stroke="var(--fg-6)" stroke-dasharray="3 4"/>';
+  for(const k of [2,1]){
+    const dots=world.map((r,i)=>[x(i),y(100*r[k]/world[0][k])]);
+    const color=k===1?'var(--accent-text)':'var(--fg-2)';
+    svg += '<polyline stroke="'+color+'" stroke-width="2.5" stroke-linejoin="round" fill="none" points="'+dots.join(' ')+'"/>';
+    dots.forEach(([cx,cy],i)=>{
+      svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(year===i+2019?5:3)+'" fill="'+color+'"/>';
+    });
+    svg+='<text class="'+(k===1?'focus':'endpoint')+'" x="'+(width-57)+'" y="'+(dots[6][1]+4)+'">'+(k===1?'금액 ':'물량 ')+fmt(100*last[k]/world[0][k])+'</text>';
+  }
+  el('chart').innerHTML=svg+'</svg>';
+}
+function chooseYear(n){
+  year=n;
+  document.querySelectorAll('[data-year]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.year)===n));
+  const row=world[n-2019];
+  el('readout').textContent=n+'년　'+fmt(row[1]/100000,2)+'억 달러　·　'+fmt(row[2]/1000)+'톤　·　'+fmt(price(row),2)+'달러/kg';
+  drawTrend();
+}
+for(const [n] of world){
+  const b=document.createElement('button');
+  b.dataset.year=n;
+  b.textContent=n;
+  b.onclick=()=>chooseYear(n);
+  el('years').append(b);
+  const a=document.createElement('a');
+  a.href='https://wits.worldbank.org/trade/comtrade/en/country/KOR/year/'+n+'/tradeflow/Imports/partner/ALL/product/090111';
+  a.target='_blank';
+  a.rel='noopener noreferrer';
+  a.textContent=n+'년 ↗';
+  el('links').append(a);
+}
+chooseYear(year);
+window.addEventListener('resize',drawTrend);
+const a=previous[1]/1000, b=price(previous)*last[2]/1e6, c=last[1]/1000;
+for(const [start,end,label] of [[0,a,fmt(a,1)],[b,a,signed(b-a)],[b,c,signed(c-b)],[0,c,fmt(c,1)]]){
+  const step=document.createElement('div');
+  step.className='step';
+  step.innerHTML='<i style="bottom:'+start/c*100+'%;height:'+(end-start)/c*100+'%"></i><b style="bottom:calc('+end/c*100+'% - 25px)">'+label+'</b>';
+  el('water').append(step);
+}
+function shares(weight){
+  const k=weight?4:3;
+  const rows=countries.map(r=>[r[0],r[k]/last[k-2]*100]);
+  const sum=rows.reduce((s,r)=>s+r[1],0);
+  el('value').setAttribute('aria-pressed',!weight);
+  el('weight').setAttribute('aria-pressed',weight);
+  el('shareTitle').textContent='상위 5개국 합계 '+fmt(sum,1)+'%　·　기타 '+fmt(100-sum,1)+'%';
+  el('shares').innerHTML=rows.map(([name,pct])=>'<div class="row"><span>'+name+'</span><div class="track"><i style="width:'+pct*2.5+'%"></i></div><span class="num">'+fmt(pct,1)+'%</span></div>').join('');
+  el('shareNote').textContent='막대 범위 0~40% · '+(weight?'전체 수입 물량 167,421톤':'전체 수입액 12.12억 달러')+' 기준입니다. 순서는 수입액 순입니다.';
+}
+el('value').onclick=()=>shares(false);
+el('weight').onclick=()=>shares(true);
+shares(false);
+for(const [name,v1,q1,v2,q2] of countries){
+  const p1=v1*1000/q1,p2=v2*1000/q2;
+  el('pairs').insertAdjacentHTML('beforeend','<div class="row pair"><span>'+name+'</span><span class="num">'+fmt(p1,2)+'</span><div class="track"><i style="left:'+(p1-3)/6*100+'%;width:'+(p2-p1)/6*100+'%"></i></div><span class="num">'+fmt(p2,2)+'</span><span class="num">'+signed((p2/p1-1)*100)+'%</span></div>');
+  el('origin').add(new Option(name,name));
+}
+const fields=['origin','kg','rate','shock'].map(el);
+function calculate(){
+  const [origin,kg,rate,shock]=fields;
+  const invalid=fields.find(input=>!input.validity.valid);
+  if(invalid){
+    el('assume').textContent='구매량 1~1,000,000kg, 환율 100~5,000원, 변동률 −90~200% 범위의 정수를 입력하세요.';
+    el('cost').textContent='입력을 확인하세요';
+    el('compare').textContent='';
+    el('sensitivity').innerHTML='';
+    return;
+  }
+  const r=countries.find(row=>row[0]===origin.value);
+  const base=r?r[3]*1000/r[4]:price(last);
+  const prior=r?r[1]*1000/r[2]:price(previous);
+  const q=kg.valueAsNumber, fx=rate.valueAsNumber, change=shock.valueAsNumber;
+  const total=(i,j)=>base*q*(1+(change+i)/100)*(fx+j);
+  const result=total(0,0),compare=prior*q*fx;
+  el('assume').textContent='2025년 기준 '+fmt(base,2)+'달러/kg → 가정 단가 '+fmt(base*(1+change/100),2)+'달러/kg. 표에서는 변동률을 5%포인트씩, 환율을 50원씩 바꿉니다.';
+  el('cost').textContent=fmt(result)+'원';
+  el('compare').textContent='같은 환율·물량에 2024년 평균 단가를 적용한 '+fmt(compare)+'원보다 '+fmt(Math.abs(result-compare))+'원 '+(result>=compare?'많습니다.':'적습니다.');
+  const divisor=result<500000?1:10000;
+  let html='<caption>환율과 단가에 따른 구매액 · '+(divisor===1?'원':'만 원')+'</caption><thead><tr><th scope="col">환율 ↓</th>';
+  for(const i of [-5,0,5]) html+='<th scope="col">'+signed(change+i,0)+'%</th>';
+  html+='</tr></thead><tbody>';
+  for(const j of [-50,0,50]){
+    html+='<tr><th scope="row">'+fmt(fx+j)+'원</th>';
+    for(const i of [-5,0,5]) html+='<td class="'+(!i&&!j?'current':'')+'" style="background-color:color-mix(in srgb,var(--accent-text) '+(5+20*(total(i,j)-total(-5,-50))/(total(5,50)-total(-5,-50)))+'%,transparent)">'+fmt(total(i,j)/divisor,divisor===1?0:1)+'</td>';
+    html+='</tr>';
+  }
+  el('sensitivity').innerHTML=html+'</tbody>';
+}
+fields.forEach(f=>f.addEventListener('input',calculate));
+el('reset').onclick=()=>{
+  fields.forEach(f=>f.value=f.id==='origin'?'all':f.defaultValue);
+  calculate();
+};
+calculate();
+const rows=[
+  ...world.map(([year,v,q])=>[year,'세계 합계',v,q]),
+  ...countries.flatMap(([name,v,q,v2,q2])=>[[2024,name,v,q],[2025,name,v2,q2]])
+];
+const labels=['연도','상대국','수입액(천 달러)','중량(kg)'];
+el('raw').innerHTML='<thead><tr>'+labels.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([n,name,v,q])=>'<tr><th scope="row">'+n+'</th><td>'+name+'</td><td>'+fmt(v,2)+'</td><td>'+fmt(q)+'</td></tr>').join('')+'</tbody>';
+el('download').onclick=()=>{
+  const csv=[labels,...rows.map(([n,name,v,q])=>[n,name,v.toFixed(2),q])].map(row=>row.join(',')).join('\r\n');
+  const url=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='한국-생두-수입-2019-2025.csv';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+</script>
+</body>
+</html>

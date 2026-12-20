@@ -5,11 +5,14 @@ from io import BytesIO
 from pathlib import Path
 import re
 import sys
+import runpy
+from practice import practice
 from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = ("create-work-slides", "write-one-page-report", "create-meeting-actions",
-         "create-morning-plan", "write-quote-followup", "check-invoice-payments")
+         "create-morning-plan", "write-quote-followup", "check-invoice-payments",
+         "edit-work-writing", "apply-hacker-design")
 HOSTS = {"codex": ".agents", "claude-code": ".claude"}
 
 
@@ -26,11 +29,26 @@ def read(path):
 def files():
     skills = ROOT / "skills"
     require(not skills.is_symlink() and {s.name for s in skills.iterdir()} == set(NAMES),
-            "Check the six skill directories")
+            "Check the public skill directories")
     out = {}
     for name in NAMES:
         folder = skills / name
-        require(not folder.is_symlink() and {f.name for f in folder.iterdir()} == {"SKILL.md", "cases.md"}, name)
+        design = name == "apply-hacker-design"
+        expected = {"SKILL.md", "cases.md"}
+        if design:
+            expected.update(("assets", "scripts"))
+        require(not folder.is_symlink() and {f.name for f in folder.iterdir()} == expected, name)
+        if design:
+            for path in ("assets/tokens.css", "assets/fonts.css", "scripts/standalone.py",
+                         "assets/fonts/Geist-Variable.woff2", "assets/fonts/GeistMono-Variable.woff2",
+                         "assets/fonts/PretendardVariable.woff2", "assets/fonts/OFL-Geist.txt",
+                         "assets/fonts/OFL-Pretendard.txt", "assets/report.html", "assets/design.html",
+                         "assets/slides.html", "assets/market.html"):
+                item = folder / path
+                require(item.is_file() and not item.is_symlink(), path)
+                require(not (folder / "assets/fonts").is_symlink() and
+                        not (folder / path.split("/")[0]).is_symlink(), path)
+                out[name + "/" + path] = item.read_bytes()
         skill = read(folder / "SKILL.md")
         cases = read(folder / "cases.md")
         require(skill.startswith(f"---\nname: {name}\ndescription: ") and "\n---\n" in skill, name)
@@ -55,7 +73,7 @@ def bundle(host, data):
             info.external_attr = 0o100644 << 16
             z.writestr(info, body)
     with ZipFile(buf) as z:
-        require(len(z.namelist()) == 12 and z.testzip() is None, host)
+        require(len(z.namelist()) == len(data) and z.testzip() is None, host)
         for path, body in data.items():
             require(z.read(f"{HOSTS[host]}/skills/{path}") == body, path)
     return buf.getvalue()
@@ -65,9 +83,12 @@ def examples(data):
     intro = read(ROOT / "README.md")
     for name in NAMES:
         require(f"skills/{name}/cases.md" in intro, name)
+    for title, skill in (("글 다듬기", "edit-work-writing"), ("디자인 시스템", "apply-hacker-design")):
+        row = next(line for line in intro.splitlines() if line.startswith("| " + title + " |"))
+        require(row.count("skills/" + skill + "/") == 2, title)
     for name in NAMES[:2]:
         prompt = data[name + "/cases.md"].decode().split("```text\n")[1].split("```")[0]
-        require(prompt in intro and "48명" in prompt and "30명" in prompt and "18만 원" in prompt, name)
+        require(prompt in intro and all(x in prompt for x in ("6,500건", "5,000건", "2,800만 원", "HTML")), name)
     case = data[NAMES[4] + "/cases.md"].decode()
     rows = re.findall(r"^([A-F]) / (\S+) / (\S+)$", case, re.M)
     result = {}
@@ -95,15 +116,28 @@ if __name__ == "__main__":
     require(len(sys.argv) <= 2, "Usage: python3 scripts/check.py [NEW_FOLDER]")
     data = files()
     examples(data)
-    builds = {}
+    require(5000 * 10000 - 20000000 == 30000000, "March")
+    require(6500 * 8000 - 28000000 == 24000000, "April")
+    for cost, target, n in [(9000, 30000000, 6445), (9000, 24000000, 5778)]:
+        require((n-1)*cost < target + 28000000 <= n*cost, "order threshold")
+    module = runpy.run_path(str(ROOT / "skills/apply-hacker-design/scripts/standalone.py"))
+    builds = {page + ".html": module["bundle"](page) for page in module["PAGES"]}
+    shared = "\n".join(re.findall(r'<style id="(?:fonts|tokens)">(.*?)</style>', builds["design.html"].decode(), re.S))
+    builds["start.html"] = practice(shared)
+    for name, content in builds.items():
+        require(content.count(b"data:font/woff2;base64,") == 3, name)
+        require(b'<link rel="stylesheet"' not in content and b'<script src=' not in content, name)
+        require(b"SIL OPEN FONT LICENSE" in content.upper(), name)
     for host in HOSTS:
         binary = bundle(host, data)
         require(bundle(host, data) == binary, host)
         builds[host + ".zip"] = binary
         print(host, sha256(binary).hexdigest())
+    builds["SHA256SUMS"] = "".join(f"{sha256(body).hexdigest()}  {name}\n"
+                                    for name, body in sorted(builds.items())).encode()
     if len(sys.argv) == 2:
         dest = Path(sys.argv[1])
         dest.mkdir(exist_ok=False)
         for filename, body in builds.items():
             (dest / filename).write_bytes(body)
-    print("OK · 6 skills, 6 exercises, 2 reproducible ZIPs")
+    print("OK · 8 skills, 9 exercises, 5 offline pages, 2 reproducible ZIPs")

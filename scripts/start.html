@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>커리어해커 실습실 · 발표와 보고서</title>
+<style id="shared">/* SHARED */</style>
+<style>
+*{box-sizing:border-box}body{margin:0;display:flex;flex-direction:column;height:100dvh;background:var(--bg);color:var(--fg);font:500 15px/1.55 var(--font-sans);letter-spacing:var(--ls-tight)}
+nav,header,footer,form{display:flex;align-items:center;gap:10px}
+nav{background:var(--surface-2);border-bottom:1px solid var(--border-3);padding:10px 2.5vw;flex-wrap:wrap}
+nav strong{font-weight:600;margin-right:auto;font-size:17px;letter-spacing:-.04em}
+button,select{color:var(--fg);font:inherit;letter-spacing:inherit;background-color:var(--surface-1);border-radius:40px;cursor:pointer;border:1px solid var(--border-3);padding:9px 14px}
+button:hover,select:hover{background-color:var(--surface-4)}select{--select-inset:16px;max-width:100%}
+.action{color:var(--accent-mark-ink);border:none;background:var(--accent-mark)}.action:hover{background:var(--accent-hover)}
+iframe{flex:1;min-height:0;border:0;width:100%}
+dialog{background:var(--surface-2);color:var(--fg);width:min(92vw,680px);border:1px solid var(--border-3);border-radius:var(--r-xl);padding:24px}
+dialog::backdrop{background:var(--overlay-scrim)}h2{margin:0}header,footer{justify-content:space-between}
+textarea{padding:16px;border:1px solid var(--border-3);border-radius:var(--r-md);background:var(--bg);width:100%;color:var(--fg);height:44dvh;font:400 17px/1.6 var(--font-sans);margin:0 0 14px}
+#hint{color:var(--fg-3)}#feedback{flex:1}
+@media(max-width:800px){nav strong{display:none}nav{gap:6px;padding:6px}nav button,nav select{font-size:13px;padding-block:9px}nav button{padding-inline:9px}nav select{flex:1;min-width:0;--select-inset:10px}dialog{padding:16px}}
+</style>
+</head>
+<body>
+<nav aria-label="실습 선택"><strong>Career Hacker Skills</strong><select aria-label="실습 고르기"></select><button id="save">예시 저장</button><button class="action" id="request">요청 문장 보기</button></nav>
+<iframe title="실습 예시" allow="fullscreen" allowfullscreen></iframe>
+<dialog><header><h2>새 대화에 붙여 넣으세요</h2><form method="dialog"><button>닫기</button></form></header><p id="hint"></p><textarea aria-label="복사할 요청 문장" readonly></textarea><footer><span role="status" id="feedback"></span><button class="action" id="copy">문장 복사</button></footer></dialog>
+<script id="data" type="application/json">PAYLOAD</script>
+<script>
+const examples=JSON.parse(document.getElementById("data").textContent);
+const find=q=>document.querySelector(q);
+const menu=find("select"),frame=find("iframe"),modal=find("dialog"),area=find("textarea");
+examples.forEach((item,i)=>menu.add(new Option((i+1)+"　"+item.title,i)));
+function choose(){
+  const item=examples[menu.selectedIndex];
+  frame.srcdoc=item.html.replace("/* COMMON */",()=>find("#shared").textContent);
+  frame.title=item.title;
+  area.value=item.prompt;
+  find("#hint").textContent=item.hint;
+  find("#feedback").textContent="";
+  document.title=item.title+" · 커리어해커 실습실";
+}
+menu.onchange=choose;
+find("#request").onclick=()=>{modal.showModal();area.focus();area.select();area.scrollTop=0};
+find("#copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(area.value);find("#feedback").textContent="복사했습니다."}
+  catch{area.focus();area.select();find("#feedback").textContent="선택한 글을 직접 복사해 주세요."}
+};
+find("#save").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([frame.srcdoc],{type:"text/html;charset=utf-8"}));
+  a.download=examples[menu.selectedIndex].file+".html";
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+choose();
+</script>
+</body>
+</html>

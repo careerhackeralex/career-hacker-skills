@@ -35,6 +35,13 @@ def files():
         folder = skills / name
         design = name == "apply-hacker-design"
         expected = {"SKILL.md", "cases.md"}
+        if name == "create-work-slides":
+            expected.add("visuals.md")
+            out[name + "/visuals.md"] = read(folder / "visuals.md").encode()
+        if name == "write-one-page-report":
+            expected.add("scripts")
+            require(not (folder / "scripts").is_symlink(), name)
+            out[name + "/scripts/bridge.py"] = read(folder / "scripts/bridge.py").encode()
         if name == "setup-chief-of-staff":
             expected.add("sources.md")
             out[name + "/sources.md"] = read(folder / "sources.md").encode()
@@ -105,10 +112,6 @@ if __name__ == "__main__":
     require(len(sys.argv) <= 2, "Usage: python3 scripts/check.py [NEW_FOLDER]")
     data = files()
     examples(data)
-    require(5000 * 10000 - 20000000 == 30000000, "March")
-    require(6500 * 8000 - 28000000 == 24000000, "April")
-    for cost, target, n in [(9000, 30000000, 6445), (9000, 24000000, 5778)]:
-        require((n-1)*cost < target + 28000000 <= n*cost, "order threshold")
     module = runpy.run_path(str(ROOT / "skills/apply-hacker-design/scripts/standalone.py"))
     builds = {page + ".html": module["bundle"](page) for page in module["PAGES"]}
     shared = "\n".join(re.findall(r'<style id="(?:fonts|tokens)">(.*?)</style>', builds["design.html"].decode(), re.S))
@@ -118,6 +121,11 @@ if __name__ == "__main__":
     require(len(builds) == 8, "offline pages")
     workbook = builds["start.html"].decode()
     entries = json.loads(workbook.split('<script id="data" type="application/json">')[1].split('</script>')[0])
+    require([item["file"] for item in entries] ==
+            ["slides","report","market","writing","design","customize","builder","assistant","meeting"],
+            "exercise order or contents changed")
+    for item in entries:
+        module["check_offline"](item["html"])
     for entry in entries[:2]:
         text = entry.get("customPrompt", "")
         require("{{DESIGN}}" in text and not any(word in text for word in ("라임색", "올리브색"))
@@ -125,9 +133,11 @@ if __name__ == "__main__":
     for link in re.findall(r"/releases/download/[^/]+/([a-z-]+[.]html)", read(ROOT / "README.md")):
         require(link in builds, link)
     for name, content in builds.items():
+        module["check_offline"](content.decode())
         require(content.count(b"data:font/woff2;base64,") == 3, name)
         require(b'<link rel="stylesheet"' not in content and b'<script src=' not in content, name)
         require(b"SIL OPEN FONT LICENSE" in content.upper(), name)
+    pages = len(builds)
     for host in HOSTS:
         binary = bundle(host, data)
         require(bundle(host, data) == binary, host)
@@ -140,4 +150,4 @@ if __name__ == "__main__":
         dest.mkdir(exist_ok=False)
         for filename, body in builds.items():
             (dest / filename).write_bytes(body)
-    print("OK · 8 skills, 9 exercises, 8 offline pages, 2 reproducible ZIPs")
+    print(f"Package OK · {len(NAMES)} skills, {len(entries)} exercises, {pages} HTML pages, {len(HOSTS)} reproducible ZIPs. Model output not evaluated.")

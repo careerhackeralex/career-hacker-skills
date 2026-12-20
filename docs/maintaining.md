@@ -8,12 +8,16 @@ Codex나 Claude Code로 프로젝트를 관리한다면 아래에서 사용하�
 
 | 도구 | 프로젝트에 넣을 폴더 | 발표 자료를 요청할 때 |
 |---|---|---|
-| [Codex용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/codex.zip) | `.agents/skills/` | `$create-work-slides` 다음에 메모 입력 |
-| [Claude Code용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/claude-code.zip) | `.claude/skills/` | `/create-work-slides` 다음에 메모 입력 |
+| [Codex용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.2/codex.zip) | `.agents/skills/` | `$create-work-slides` 다음에 메모 입력 |
+| [Claude Code용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.2/claude-code.zip) | `.claude/skills/` | `/create-work-slides` 다음에 메모 입력 |
 
 1. 빈 연습용 프로젝트에서 압축을 풉니다. 맥에서는 ⌘ + Shift + 마침표로 숨겨진 폴더를 볼 수 있습니다.
 2. 지침을 먼저 읽고 필요한 업무 폴더만 실제 프로젝트의 같은 경로로 옮깁니다. 같은 이름이 있다면 별도로 백업하고 차이를 확인하세요. 기존 폴더 전체를 덮어쓰지 마세요.
 3. 프로젝트에서 새 대화를 열고 예시로 시험합니다. 목록에 나타나지 않으면 지침을 붙여 넣어도 됩니다. 삭제하려면 추가한 업무 폴더만 빼세요.
+
+## 0.4.1에서 업그레이드할 때
+
+`create-work-slides`와 `apply-hacker-design`을 함께 교체하세요. 발표 예제의 `data-object`는 각 장에서 보여 줄 모형을 고릅니다. 새로운 주제로 발표를 만든다면 모형과 역할을 그 주제에 맞게 다시 설계하세요.
 
 ## 0.4.0에서 업그레이드할 때
 
@@ -60,7 +64,7 @@ python3 scripts/check.py dist
 node scripts/test_browser.cjs dist
 ```
 
-새 폴더에 만든 파일을 오프라인에서 열고 발표의 앞뒤 전환과 중간 프레임, 동작 줄이기, 노트, 손익 기준 양쪽, 인쇄 장수와 작은 화면을 검사합니다. 인쇄할 때는 페이지 수와 함께 각 페이지의 배치도 직접 확인합니다. 휴대폰용 스타일은 `@media screen`으로 한정합니다. [새 주제에 대한 결과](evaluation.md)는 별도로 확인했습니다.
+새 폴더에 만든 파일을 오프라인에서 열고 발표의 앞뒤 전환과 중간 프레임, 동작 줄이기, 노트, 손익 기준 양쪽, 인쇄 장수와 작은 화면을 검사합니다. 인쇄할 때는 페이지 수와 함께 각 페이지의 배치도 직접 확인합니다. 발표 원본의 네 모델은 글자와 색을 가려 캡처한 뒤 위치와 크기를 맞춰 윤곽을 비교합니다. 윤곽 차이가 커도 모델이 내용과 맞는지는 사람이 확인합니다. 휴대폰용 스타일은 `@media screen`으로 한정합니다. [새 주제에 대한 결과](evaluation.md)는 별도로 확인했습니다.
 
 ## 새 버전을 낼 때
 

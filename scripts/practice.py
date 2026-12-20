@@ -23,7 +23,7 @@ def standalone_tool(key, shared):
     return inline(by_example(f"scripts/{key}.html"), f"<style>{shared}</style>").encode()
 
 
-def practice(shared):
+def practice(shared, embed_scene):
     styles = """<style>/* COMMON */</style>"""
     items = []
     design = ROOT / "skills/apply-hacker-design/assets"
@@ -46,7 +46,7 @@ def practice(shared):
             page = inline(by_example(f"scripts/{key}.html"), styles)
             hint = "가상 예시로 연습하는 문장입니다. 직접 입력한 내용은 실습 화면 안에서 따로 저장하세요."
         elif (design / (key + ".html")).is_file():
-            page = inline(by_example(design / (key + ".html")), styles)
+            page = inline(embed_scene(by_example(design / (key + ".html"))), styles)
         else:
             heading = source.splitlines()[0].lstrip("# ")
             answer = source.split("</summary>")[1].split("</details>")[0].strip()

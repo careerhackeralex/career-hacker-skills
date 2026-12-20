@@ -50,7 +50,8 @@ function choose(){
     frame.title=item.title;
     frame.allowFullscreen=true;
     let page=item.html.replace("/* COMMON */",()=>find("#shared").textContent);
-    if(themed&&theme)page=page.replace("</head>",()=>"<style media='screen'>"+theme.css+"</style></head>");
+    if(themed&&theme)page=page.replace(/data-theme="(?:dark|light)"/,'data-theme="'+theme.mode+'"')
+      .replace("</head>",()=>"<style media='screen'>"+theme.css+"</style></head>");
     frame.srcdoc=page;
     modal.before(frame);
     if(editable)editors.set(item.title,frame);
@@ -70,7 +71,8 @@ find("#apply").onclick=()=>{
     alert("색상 값과 명암비를 확인한 뒤 다시 적용하세요.");
     return;
   }
-  theme={css,instructions:frame.contentWindow.getDesignInstructions()};
+  const mode=frame.contentWindow.getDesignTheme()==="light"?"light":"dark";
+  theme={css,mode,instructions:frame.contentWindow.getDesignInstructions()};
   menu.selectedIndex=0;
   choose();
 };

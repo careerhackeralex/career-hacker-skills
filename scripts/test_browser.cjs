@@ -60,6 +60,14 @@ async function test(browser, folder) {
   await settle();
   const landscape = () => page.locator('#setting .ridge,#setting .field').evaluateAll(nodes =>
     nodes.map(el => new DOMMatrixReadOnly(getComputedStyle(el).transform).m41));
+  const textures = await page.locator('#setting .ridge,#setting .field').evaluateAll(nodes =>
+    Promise.all(nodes.map(async el => {
+      const img = new Image();
+      img.src = getComputedStyle(el).backgroundImage.slice(5,-2);
+      await img.decode();
+      return img.src.startsWith('data:image/webp;base64,') && img.naturalWidth >= 1600;
+    })));
+  assert.deepEqual(textures, [true,true]);
   const firstScene = await landscape();
   assert.equal(firstScene.length,2);
   const first = await pose();
@@ -104,7 +112,7 @@ async function test(browser, folder) {
   await page.selectOption('select',{index:4});
   assert.equal(await page.locator('.fork:visible .route').count(),4);
   await page.emulateMedia({reducedMotion:'reduce'});
-  for (const [width,height] of [[390,844],[1280,720]]) {
+  for (const [width,height] of [[390,844],[1280,720],[1440,900]]) {
     await page.setViewportSize({width,height});
     for(const index of [0,1,2,3,4]) {
       await page.selectOption('select',{index});
@@ -112,9 +120,20 @@ async function test(browser, folder) {
       assert.equal(await page.locator('section:visible').count(),1);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       assert.equal(await page.evaluate(()=>document.getAnimations().length),0);
+      if (width>1000) assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1));
+      const copy = await page.locator('section:visible').evaluate(section => {
+        const count = s => [...s.trim().replace(/\s+/gu,' ')].length;
+        const title = count(section.querySelector('h1').innerText);
+        const body = count([...section.querySelectorAll('p,figcaption,[data-copy]')]
+          .filter(el => el.getClientRects().length)
+          .map(el => el.innerText).join(' '));
+        return {title, body, reason: section.dataset.copyReason?.trim()};
+      });
+      assert.ok(copy.reason || (copy.title<=26 && copy.body<=42 && copy.title+copy.body<=60),
+        'Slide '+(index+1)+' exceeds the copy limit '+JSON.stringify(copy));
       const view = await page.evaluate(() => {
         const active = document.querySelector('section:not([hidden])');
-        const setting = document.querySelector('#setting svg');
+        const setting = document.querySelector('#setting .ridge');
         const stage = document.querySelector('#stage');
         const slot = active.querySelector('[data-pose]');
         // The centre plane may be edge-on. Check the silhouette of the entire package.
@@ -167,6 +186,7 @@ async function test(browser, folder) {
   for (const i of [0,1]) {
     if (i) await choose(i);
     assert.equal(await visible.locator('body').evaluate(b=>getComputedStyle(b).getPropertyValue('--accent').trim()), color);
+    if (!i) assert.ok(await visible.locator('#setting').evaluate(el=>+getComputedStyle(el).opacity<.4));
     assert.ok((await page.inputValue('textarea')).includes(color));
   }
   await page.click('#restore');
@@ -181,7 +201,7 @@ async function test(browser, folder) {
     }), 'Narrow layout at ' + i);
   }
   assert.deepEqual(errors, []);
-  console.log('OK · offline examples, A4, thresholds, 3D continuity, scene depth, chart states, diagrams, notes, theme import and 9 mobile views');
+  console.log('OK · offline examples, A4, thresholds, 3D continuity, copy limits, embedded textures, scene depth, chart states, diagrams, notes, theme import and 9 mobile views');
 }
 
 (async () => {

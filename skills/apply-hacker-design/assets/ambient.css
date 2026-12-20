@@ -1,0 +1,16 @@
+/* The two exposures move independently. Keep the horizon below the evidence. */
+#setting{position:fixed;inset:0;pointer-events:none;overflow:hidden;isolation:isolate;--shift:0%;--strength:.94;--lift:0%}
+#setting .ridge,#setting .field{position:absolute;inset:-12% -14%;background-position:54% 60%;background-size:cover;opacity:var(--strength)}
+#setting .ridge{background-image:url("orbit.webp");transform:translate(var(--shift),var(--lift)) scale(var(--zoom,1))}
+#setting .field{background-image:url("silk.webp");mix-blend-mode:screen;transform:translate(calc(2 * var(--shift)),calc(1.45 * var(--lift)))}
+#setting:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg),transparent 68%),linear-gradient(0deg,var(--bg),transparent 14% 89%,var(--bg));opacity:.65}
+[data-theme="light"] #setting{opacity:.28;filter:invert(1) hue-rotate(170deg) saturate(.6)}
+[data-theme="light"] #setting:after{display:none}
+@media(max-aspect-ratio:1/1){
+ #setting .ridge,#setting .field{background-position:66% 60%}
+ #setting:after{background:linear-gradient(0deg,var(--bg),transparent 16% 32%,var(--bg) 75%);opacity:.76}
+}
+@media(prefers-reduced-motion:no-preference){
+ #setting .ridge,#setting .field{transition:opacity .65s ease,transform 1s cubic-bezier(.22,.72,.12,1)}
+}
+@media print{#setting{display:none}}

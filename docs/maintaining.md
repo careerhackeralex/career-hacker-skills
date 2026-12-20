@@ -8,12 +8,16 @@ Codex나 Claude Code로 프로젝트를 관리한다면 아래에서 사용하�
 
 | 도구 | 프로젝트에 넣을 폴더 | 발표 자료를 요청할 때 |
 |---|---|---|
-| [Codex용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/codex.zip) | `.agents/skills/` | `$create-work-slides` 다음에 메모 입력 |
-| [Claude Code용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/claude-code.zip) | `.claude/skills/` | `/create-work-slides` 다음에 메모 입력 |
+| [Codex용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/codex.zip) | `.agents/skills/` | `$create-work-slides` 다음에 메모 입력 |
+| [Claude Code용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/claude-code.zip) | `.claude/skills/` | `/create-work-slides` 다음에 메모 입력 |
 
 1. 빈 연습용 프로젝트에서 압축을 풉니다. 맥에서는 ⌘ + Shift + 마침표로 숨겨진 폴더를 볼 수 있습니다.
 2. 지침을 먼저 읽고 필요한 업무 폴더만 실제 프로젝트의 같은 경로로 옮깁니다. 같은 이름이 있다면 별도로 백업하고 차이를 확인하세요. 기존 폴더 전체를 덮어쓰지 마세요.
 3. 프로젝트에서 새 대화를 열고 예시로 시험합니다. 목록에 나타나지 않으면 지침을 붙여 넣어도 됩니다. 삭제하려면 추가한 업무 폴더만 빼세요.
+
+## 0.4.0에서 업그레이드할 때
+
+발표용 폴더와 디자인용 폴더를 함께 교체하세요. 새 배경에는 `ambient.css`, `orbit.webp`, `silk.webp`가 필요합니다. 기존 폴더에 저장한 개인 수정본은 별도로 보관하세요. 완성본 HTML 하나를 받았다면 이 파일들을 따로 옮길 필요가 없습니다.
 
 ## 0.3에서 업그레이드할 때
 

@@ -6,6 +6,7 @@
 <title>매출은 늘었는데 왜 덜 남았을까요? · 발표 자료</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="ambient.css">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:var(--fw-medium) 17px/1.5 var(--font-sans);letter-spacing:var(--ls-tight);word-break:keep-all}
@@ -93,6 +94,7 @@ section.bridge{gap:9vw}.flow{height:39vw}.step strong{font-size:3.45vw}.step spa
 
 /* One camera, one persistent mesh. Each slide reserves a destination with data-pose. */
 main{position:relative}
+.stage-window{position:absolute;inset:0;pointer-events:none;overflow:hidden;overflow:clip}
 .dock{height:31cqw;position:relative}
 #stage{pointer-events:none;position:absolute;top:0;left:0;width:0;height:0;z-index:2;opacity:0}
 #stage .camera{perspective:1040px;position:absolute;inset:-210px}
@@ -173,18 +175,7 @@ main{position:relative}
 }
 
 /* A landscape outside the chart plane. Preserve the user's palette beneath it. */
-#setting{position:fixed;inset:0;pointer-events:none;overflow:hidden;--shift:0%;--strength:.85}
-#setting svg{width:100%;height:100%;display:block;opacity:var(--strength)}
-#setting .ridge{transform:translateX(var(--shift))}
-#setting .field{transform:translateX(calc(2 * var(--shift)))}
-#setting:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg),transparent 88%),linear-gradient(0deg,var(--bg),transparent 21% 83%,var(--bg));opacity:.81}
-#setting:before{content:"";position:absolute;inset:0;z-index:1;background:light-dark(color-mix(in srgb,var(--bg) 86%,transparent),transparent)}
-@supports not (color:light-dark(white,black)){[data-theme="light"] #setting{opacity:.14}}
-@media(prefers-reduced-motion:no-preference){
- #setting svg{transition:opacity .65s ease}
- #setting g{transition:transform 1s cubic-bezier(.22,.72,.12,1)}
-}
-@media print{#setting{display:none}}
+
 @media(prefers-reduced-motion:reduce){
  #stage,#stage .mesh{transition:none!important}
 }
@@ -198,7 +189,7 @@ main{position:relative}
  .experiment .dock{position:absolute;right:0;top:1cqw;height:15cqw;width:15cqw}
 }
 @media screen and (max-aspect-ratio:1/1){
- #setting svg{width:150%;margin-left:-42%}
+
  .trial .dock,.experiment .dock{height:27vw;width:28vw;position:relative;inset:auto}
  .trial .left,.experiment .question{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2vw}
  .trial .left p{font-size:15px;grid-column:1/-1}
@@ -212,32 +203,11 @@ main{position:relative}
 </head>
 <body>
 <div id="setting" aria-hidden="true">
- <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-  <defs>
-   <radialGradient id="sky" cx=".8" cy=".42" r=".65">
-    <stop stop-color="#cc9262"/><stop offset=".24" stop-color="#865643"/><stop offset=".56" stop-color="#293e43"/><stop offset="1" stop-color="#101a23"/>
-   </radialGradient>
-   <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#486861"/><stop offset="1" stop-color="#101c22"/></linearGradient>
-   <linearGradient id="grove" x2="0" y2="1"><stop stop-color="#203c39"/><stop offset="1" stop-color="#081114"/></linearGradient>
-   <path id="row" d="M-300 630Q400 545 810 755T1900 488" fill="none" stroke="#d6cbaa" stroke-width="2"/>
-  </defs>
-  <path fill="url(#sky)" d="M0 0H1600V1000H0Z"/>
-  <circle cx="1350" cy="400" r="101" fill="#ffdda4" opacity=".54"/>
-  <g class="ridge">
-   <path fill="#364345" d="M-250 531L490 351 625 385 762 360 834 396 922 387 1190 490 1350 413 1520 382 1850 259V1100H-250Z"/>
-   <path fill="url(#hill)" d="M-250 409Q250 320 802 496T1900 363V1100H-250Z"/>
-   <path fill="#182d30" d="M-250 599Q620 452 939 615T1900 499V1100H-250Z"/>
-  </g>
-  <g class="field">
-   <path fill="url(#grove)" d="M-300 630Q400 545 810 755T1900 488V1100H-300Z"/>
-   <g opacity=".21"><use href="#row" y="0"/><use href="#row" y="5"/><use href="#row" y="12"/><use href="#row" y="21"/><use href="#row" y="32"/><use href="#row" y="45"/><use href="#row" y="60"/><use href="#row" y="77"/><use href="#row" y="96"/><use href="#row" y="117"/><use href="#row" y="140"/><use href="#row" y="165"/><use href="#row" y="192"/><use href="#row" y="221"/><use href="#row" y="252"/><use href="#row" y="285"/><use href="#row" y="320"/><use href="#row" y="357"/><use href="#row" y="396"/></g>
-   <path d="M-250 748Q256 627 825 838T1850 785V1100H-250Z" fill="#0c1819"/>
-  </g>
- </svg>
+<div class="ridge"></div><div class="field"></div>
 </div>
 <main>
 <header><strong>온기 로스터스</strong><span>온라인몰 월간 리뷰</span><span style="margin:0">가상 사례</span></header>
-<div id="stage" aria-hidden="true">
+<div class="stage-window" aria-hidden="true"><div id="stage">
  <div class="camera"><div class="mesh"><div class="solid">
   <div class="face back"></div><div class="face lid"></div><div class="face lid base"></div>
   <div class="face side west"><strong>반반 배송</strong><hr>한 건당
@@ -267,19 +237,19 @@ main{position:relative}
    </svg>
   </div>
  </div></div></div>
-</div>
+</div></div>
 
 <section aria-label="매출과 손익" class="cover">
 <div>
 <div class="eyeline">3월과 4월 판매 기록</div>
-<h1>매출은 30% 늘었는데<br>왜 <em>600만 원</em>이<br>덜 남았을까요?</h1>
-<p>4월부터 배송비를 전부 회사가 냈습니다.<br>주문은 1,500건 늘었습니다.</p>
+<h1>매출은 늘었는데<br>왜 <em>600만 원</em>이<br>덜 남았죠?</h1>
+<p>4월 매출은 30% 늘고 배송비는 회사가 냈습니다.</p>
 </div>
 <div class="dock" data-pose="-14 -24 9"></div>
 <template>전 주문을 무료로 배송한 첫 달에 매출이 30% 늘었습니다. 그런데 상품·포장비와 회사가 낸 배송비, 광고비를 빼고 나면 전달보다 600만 원이 덜 남습니다.</template>
 </section>
 <section class="ledger" hidden aria-label="두 달의 거래 내역">
-<h1>4월에는 회사가 주문마다 배송비를 <em>2,000원</em>씩 냈습니다</h1>
+<h1>회사가 건당 배송비 <em>2,000원</em>을 냈습니다</h1>
 <div class="split"><div class="dock" data-pose="-7 -71 -4"></div>
 <table><thead><tr><th>항목</th><th>3월 · 고객 부담</th><th>4월 · 무료배송</th></tr></thead>
 <tbody>
@@ -289,11 +259,11 @@ main{position:relative}
 <tr><th>회사 부담 배송비</th><td>0원</td><td>1,300만 원</td></tr>
 <tr><th>광고비</th><td>2,000만 원</td><td>2,800만 원</td></tr>
 </tbody><tfoot><tr><th>남는 금액</th><td>3,000만 원</td><td>2,400만 원</td></tr></tfoot></table></div>
-<p>건당 상품 매출은 25,000원, 상품·포장비는 15,000원으로 같습니다. 각 주문은 한 번 배송했고, 고정비는 반영하지 않았습니다.</p>
-<template>3월에는 고객이 배송비를 전액 냈습니다. 4월에는 늘어난 주문뿐 아니라 6,500건 전부의 배송비를 회사가 냈고 광고비도 늘었습니다.</template>
+<p>건당 매출 25,000원, 상품·포장비 15,000원. 고정비 제외</p>
+<template>두 달 모두 주문 한 건에 한 번씩 배송했고 3월에는 고객이 배송비를 냈습니다. 4월에는 늘어난 주문뿐 아니라 6,500건 전부의 배송비를 회사가 냈고 광고비도 늘었습니다.</template>
 </section>
 <section hidden data-chart-only="주문과 두 비용이 남는 금액을 바꾸는 과정을 다섯 막대로 연결" class="bridge" aria-label="차이의 원인">
-<h1>추가 주문으로 1,500만 원을 더 벌었지만<br>배송비와 광고비는 <em>2,100만 원</em> 늘었습니다</h1>
+<h1>배송비와 광고비가 <em>2,100만 원</em> 늘었습니다</h1>
 
 <figure aria-label="남는 금액의 변화, 만 원 단위">
 <div class="flow">
@@ -304,15 +274,15 @@ main{position:relative}
 <div class="step" style="--height:53.3333%;--bottom:0%;--delay:.4s"><b></b><strong><em>2,400</em></strong><span>4월</span></div>
 </div>
 </figure>
-<p>단위는 만 원입니다. 추가 주문 1,500건에 상품·포장비를 빼고 남은 건당 1만 원을 곱했습니다.</p>
+<p>추가 주문 1,500건 × 건당 1만 원 (차트 단위 만 원)</p>
 <template>늘어난 주문에서 얻은 1,500만 원 중 배송비로 1,300만 원을 쓰면 200만 원이 남습니다. 광고비가 800만 원 더 들어서 결국 600만 원이 줄었습니다.</template>
 </section>
 <section hidden class="trial" aria-label="배송비 시나리오">
 <div class="split">
 <div class="left">
 <div class="dock" data-pose="-8 65 -6"></div>
-<h1>배송비를 반씩 내면<br>주문이 <em>55건</em> 줄어도<br>3월만큼 남습니다</h1>
-<p>고객이 1,000원을 내면 한 건에 9,000원이 남습니다. 광고비는 4월과 같은 2,800만 원으로 가정했습니다.</p>
+<h1>배송비를 반씩 내면<br>주문이 <em>55건</em> 줄어도 됩니다</h1>
+<p>4월 광고비를 유지하고 3월만큼 남기는 조건입니다.</p>
 </div>
 <div class="counter">
 <svg class="edge" role="img" viewBox="0 0 460 172" aria-label="3월 실적과의 차액. 주문 6,444건이면 4천 원 부족하고 6,445건이면 5천 원 더 남습니다.">
@@ -328,11 +298,11 @@ main{position:relative}
 <div class="limit" id="delta">3월보다 500,000원 많습니다.</div>
 <small id="calc">6,500건 × 9,000원 − 2,800만 원</small>
 </div></div>
-<template>주문이 6,445건이면 3월보다 5천 원 더 남습니다. 거기서 딱 한 건만 더 줄어도 목표에 4천 원이 모자랍니다.</template>
+<template>고객이 1,000원을 내면 건당 9,000원이 남고 광고비는 4월과 같은 2,800만 원으로 봤습니다. 주문이 6,445건이면 3월보다 5천 원 더 남지만 한 건만 더 줄어도 4천 원이 모자랍니다.</template>
 </section>
 <section hidden class="experiment" aria-label="비교 실험 제안">
 <div class="question">
-<h1>전면 도입 전에<br><em>무료배송과 1,000원 배송</em>을 비교해 봅시다</h1>
+<h1><em>무료배송과 1,000원 배송</em>을 비교합시다</h1>
 <div class="dock" data-pose="-6 16 4"></div></div>
 <svg class="fork" role="img" viewBox="0 0 1200 208" aria-label="일부 방문자를 두 그룹에 무작위 배정합니다. 상품, 가격, 광고와 실험 기간을 같게 두고 고객 배송비만 바꿔 방문자당 남는 금액과 구매 전환율을 비교합니다.">
  <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" stroke="var(--fg-3)" stroke-width="1.6" fill="none"/></marker></defs>
@@ -344,7 +314,7 @@ main{position:relative}
  <text y="78">일부 방문자</text><text class="sub" y="110">무작위 배정</text>
  <text x="384" y="36">무료배송</text><text class="lit" x="384" y="148">고객 1,000원 부담</text>
  <g class="target"><text x="856" y="76">방문자당 남는 금액</text><text x="856" y="112">구매 전환율</text></g>
- <text class="sub" y="202">상품, 가격, 광고와 실험 기간은 두 그룹에서 같게 유지합니다.</text>
+ <text class="sub" y="202">상품·가격·광고·기간 동일</text>
 </svg>
 <svg class="compact-flow fork" viewBox="0 0 360 270" role="img" aria-label="방문자를 무작위 배정해 배송비 조건별로 남는 금액과 구매 전환율을 비교합니다.">
  <g fill="none" stroke="var(--fg-3)" stroke-width="2">
@@ -356,10 +326,10 @@ main{position:relative}
   <text x="80" y="112">무료배송</text>
   <text x="280" y="112" class="lit">고객 1,000원 부담</text>
   <text class="target" x="180" y="206">방문자당 남는 금액 · 구매 전환율</text>
-  <text x="180" class="sub" y="251">상품, 가격, 광고와 실험 기간은 동일하게</text>
+  <text x="180" class="sub" y="251">상품·가격·광고·기간 동일</text>
  </g>
 </svg>
-<p>4월에는 광고비도 함께 늘었습니다. 두 달의 실적만으로는 무료배송이 주문을 얼마나 늘렸는지 알 수 없습니다.</p>
+<p>광고비도 늘어 무료배송 효과는 불확실합니다.</p>
 <template>배송비를 받으면 주문 한 건마다 더 남지만 구매를 포기하는 사람도 생길 수 있습니다. 결제하지 않은 방문자까지 포함해 비교하는 소규모 실험부터 제안합니다.</template>
 </section>
 <footer>
@@ -423,7 +393,9 @@ function show(n,animate=true) {
   const scene = one("#setting");
   if (scene) {
     scene.style.setProperty("--shift", (2-index)*1.9+"%");
-    const strength = pages[index].hasAttribute("data-chart-only") ? .32 : index===0 ? .85 : .46;
+    scene.style.setProperty("--lift", [0,5,7,4,-2][index % 5]+"%");
+    scene.style.setProperty("--zoom", [1,1.08,1.03,1.09,1][index % 5]);
+    const strength = pages[index].hasAttribute("data-chart-only") ? .48 : index===0 ? .94 : .68;
     scene.style.setProperty("--strength",strength);
   }
   frame(animate);

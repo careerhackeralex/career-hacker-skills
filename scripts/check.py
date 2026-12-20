@@ -53,7 +53,8 @@ def files():
                          "assets/fonts/Geist-Variable.woff2", "assets/fonts/GeistMono-Variable.woff2",
                          "assets/fonts/PretendardVariable.woff2", "assets/fonts/OFL-Geist.txt",
                          "assets/fonts/OFL-Pretendard.txt", "assets/report.html", "assets/design.html",
-                         "assets/slides.html", "assets/market.html"):
+                         "assets/slides.html", "assets/market.html", "assets/ambient.css",
+                         "assets/orbit.webp", "assets/silk.webp"):
                 item = folder / path
                 require(item.is_file() and not item.is_symlink(), path)
                 require(not (folder / "assets/fonts").is_symlink() and
@@ -117,7 +118,7 @@ if __name__ == "__main__":
     shared = "\n".join(re.findall(r'<style id="(?:fonts|tokens)">(.*?)</style>', builds["design.html"].decode(), re.S))
     for key in TOOLS:
         builds[key + ".html"] = standalone_tool(key, shared)
-    builds["start.html"] = practice(shared)
+    builds["start.html"] = practice(shared, module["embed_scene"])
     require(len(builds) == 8, "offline pages")
     workbook = builds["start.html"].decode()
     entries = json.loads(workbook.split('<script id="data" type="application/json">')[1].split('</script>')[0])

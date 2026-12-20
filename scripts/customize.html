@@ -397,6 +397,7 @@ function mix(a,b,t){
   const end=bytes(b);
   return '#'+bytes(a).map((v,i)=>Math.round(v+(end[i]-v)*t).toString(16).padStart(2,'0')).join('');
 }
+window.getDesignTheme=()=>current.theme;
 window.getDesignInstructions=()=>instructions(current,true);
 window.getDesignCSS = (...args)=>{
   const p=current;

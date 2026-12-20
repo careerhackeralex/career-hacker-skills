@@ -14,3 +14,45 @@
  #setting .ridge,#setting .field{transition:opacity .65s ease,transform 1s cubic-bezier(.22,.72,.12,1)}
 }
 @media print{#setting{display:none}}
+
+#setting{background:#05070c}
+#setting .atmosphere{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
+#setting .ridge{opacity:calc(var(--strength)*.57);filter:saturate(.84)}
+#setting .field{opacity:calc(var(--strength)*.72)}
+#setting[data-plot=dial] .ridge{transform:translate(var(--shift),-4%) scaleX(-1) scale(1.2);opacity:.3}
+#setting[data-plot=show] .ridge{transform:translate(-4%,4%) scale(1.12);opacity:.42}
+#setting[data-plot=trace] .ridge{opacity:.26}
+#setting[data-plot=encore] .ridge{transform:translate(4%,-4%) scale(1.12);opacity:.46}
+#setting[data-plot=opening]:after,#setting[data-plot=encore]:after{background:linear-gradient(90deg,#03050c 0%,#04070ce0 29%,transparent 69%),linear-gradient(0deg,#02050c 0%,transparent 22% 84%,#03060eaa 100%);opacity:.89}
+#setting:is([data-plot=dial],[data-plot=show]):after{background:linear-gradient(90deg,transparent 17%,#05070be3 64%,#060914c4),linear-gradient(0deg,#060710,transparent 28% 75%,#050716dd);opacity:.87}
+#setting:is([data-plot=vault],[data-plot=trace]):after{background:radial-gradient(ellipse at center,#02040aab 35%,transparent 84%);opacity:.84}
+#setting[data-still=true] *{transition:none!important}
+@media(max-aspect-ratio:1/1){
+ #setting .atmosphere{height:78%;width:160%;left:-52%;top:9%}
+ #setting:is([data-plot=dial],[data-plot=show]) .atmosphere{left:-5%}
+ #setting[data-plot]:after{background:linear-gradient(0deg,#050610cf,transparent 60%,#050610d7);opacity:.86}
+}
+#motion{display:grid;place-items:center;flex:none;width:2em;height:2em;padding:0;position:relative;background:transparent;border-radius:50%;color:var(--fg-2)}
+#motion:after{content:"";height:.76em;width:.56em;border-inline:.17em solid}
+#motion[aria-pressed=true]:after{border:solid transparent;border-width:.39em 0 .39em .6em;border-left-color:currentColor;width:0;height:0;margin-left:.1em}
+#motion:disabled{display:none}
+[data-zoom]{cursor:zoom-in}
+[data-zoom]:focus-visible{outline:2px solid var(--accent-text);outline-offset:4px}
+#detail{width:100vw;max-width:none;max-height:none;height:100dvh;padding:0;border:0;border-radius:0;background:radial-gradient(ellipse at 48% 48%,#20353d,#0c1019 53%,#040507 95%);overflow:hidden;touch-action:none}
+#detail img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;user-select:none}
+#detail.large img{cursor:zoom-out;transform:scale(2.1);transform-origin:var(--ox,50%) var(--oy,50%)}
+#detail button{position:absolute;top:20px;right:24px;background:#0b0e13cd;border:1px solid #ffffff50;border-radius:24px;padding:9px 18px;color:white}
+#detail span{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);border-radius:18px;white-space:nowrap;background:#0a0c10cc;padding:6px 16px;font-size:14px;color:#ebedee;pointer-events:none}
+@media print{#detail,#motion{display:none!important}}
+@media(max-aspect-ratio:1/1){
+ #setting .atmosphere{width:190%;height:68%;top:2%;left:-77%;mask-image:linear-gradient(transparent,black 17% 71%,transparent)}
+ #setting:is([data-plot=dial],[data-plot=show]) .atmosphere{top:-2%;left:0%;height:61%}
+ #setting[data-plot=show] .atmosphere{top:4%;height:54%}
+ #setting[data-plot]:after{background:linear-gradient(0deg,#050610e6 22%,transparent 64%,#050610c7)}
+}
+@media print{#setting{display:none}}
+
+#setting[data-plot=fork]:after{background:linear-gradient(0deg,#03050e94,transparent 27%,#05060c54 55%,#060811bd 92%)}
+@media(max-aspect-ratio:1/1){
+ #setting[data-plot=fork] .atmosphere{transform:rotate(90deg);left:-45%;top:14%;opacity:.62}
+}

@@ -1,6 +1,6 @@
 # 한국의 생두 수입액은 왜 늘었을까요?
 
-[시장 조사 보고서 내려받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.2/market.html)
+[시장 조사 보고서 내려받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.3/market.html)
 
 자료를 열고 **원자료 17행 내려받기**를 누르세요. 내려받은 CSV를 첨부하고 아래 글을 복사해 새 대화에 넣어 보세요. 파일 첨부가 어려우면 표를 텍스트로 붙여 넣어도 됩니다.
 

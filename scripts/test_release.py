@@ -42,7 +42,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_R3_ambient_opt_in(self):
         bundle = runpy.run_path(str(SCRIPT))['bundle']
-        self.assertEqual(bundle('slides').count(b'data:image/webp;base64,'), 2)
+        self.assertEqual(bundle('slides').count(b'data:image/webp;base64,'), 20)
         self.assertNotIn(b'data:image/webp;base64,', bundle('report'))
 
     def test_R5_customer_csv(self):

@@ -26,6 +26,9 @@ def read(path):
     return path.read_text(encoding="utf-8")
 
 
+module = runpy.run_path(str(ROOT / "skills/apply-hacker-design/scripts/standalone.py"))
+
+
 def files():
     skills = ROOT / "skills"
     require(not skills.is_symlink() and {s.name for s in skills.iterdir()} == set(NAMES),
@@ -54,7 +57,8 @@ def files():
                          "assets/fonts/PretendardVariable.woff2", "assets/fonts/OFL-Geist.txt",
                          "assets/fonts/OFL-Pretendard.txt", "assets/report.html", "assets/design.html",
                          "assets/slides.html", "assets/market.html", "assets/ambient.css",
-                         "assets/orbit.webp", "assets/silk.webp"):
+                         "assets/orbit.webp", "assets/silk.webp", "assets/atmosphere.js",
+                         *(f"assets/{name}.webp" for name in module["MODELS"])):
                 item = folder / path
                 require(item.is_file() and not item.is_symlink(), path)
                 require(not (folder / "assets/fonts").is_symlink() and
@@ -113,7 +117,6 @@ if __name__ == "__main__":
     require(len(sys.argv) <= 2, "Usage: python3 scripts/check.py [NEW_FOLDER]")
     data = files()
     examples(data)
-    module = runpy.run_path(str(ROOT / "skills/apply-hacker-design/scripts/standalone.py"))
     builds = {page + ".html": module["bundle"](page) for page in module["PAGES"]}
     shared = "\n".join(re.findall(r'<style id="(?:fonts|tokens)">(.*?)</style>', builds["design.html"].decode(), re.S))
     for key in TOOLS:

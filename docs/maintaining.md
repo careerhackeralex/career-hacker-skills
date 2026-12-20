@@ -8,8 +8,8 @@ Codex나 Claude Code로 프로젝트를 관리한다면 아래에서 사용하�
 
 | 도구 | 프로젝트에 넣을 폴더 | 발표 자료를 요청할 때 |
 |---|---|---|
-| [Codex용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.2/codex.zip) | `.agents/skills/` | `$create-work-slides` 다음에 메모 입력 |
-| [Claude Code용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.2/claude-code.zip) | `.claude/skills/` | `/create-work-slides` 다음에 메모 입력 |
+| [Codex용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.3/codex.zip) | `.agents/skills/` | `$create-work-slides` 다음에 메모 입력 |
+| [Claude Code용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.3/claude-code.zip) | `.claude/skills/` | `/create-work-slides` 다음에 메모 입력 |
 
 1. 빈 연습용 프로젝트에서 압축을 풉니다. 맥에서는 ⌘ + Shift + 마침표로 숨겨진 폴더를 볼 수 있습니다.
 2. 지침을 먼저 읽고 필요한 업무 폴더만 실제 프로젝트의 같은 경로로 옮깁니다. 같은 이름이 있다면 별도로 백업하고 차이를 확인하세요. 기존 폴더 전체를 덮어쓰지 마세요.

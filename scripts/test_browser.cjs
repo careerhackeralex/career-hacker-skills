@@ -41,6 +41,22 @@ async function test(browser, folder) {
     await new Promise(requestAnimationFrame);
     await Promise.allSettled(document.getAnimations().map(a=>a.finished));
   });
+  // A fast presenter may advance while the opening turn is still running.
+  for (const ms of [150,400]) {
+    await open('slides');
+    const before = await page.locator('.mesh').evaluate((el,time)=>{
+      const turn = el.getAnimations()[0];
+      if(!turn) return false;
+      turn.pause();
+      turn.currentTime=time;
+      return getComputedStyle(el).transform;
+    },ms);
+    assert.ok(before);
+    await page.keyboard.press('ArrowRight');
+    assert.ok(await page.locator('.mesh').evaluate(el=>
+      el.getAnimations().some(a=>a.transitionProperty==='transform')), 'Lost rotation at '+ms+'ms');
+    await page.keyboard.press('ArrowLeft');
+  }
   await settle();
   const first = await pose();
   assert.equal(await page.locator('.solid .face').count(),6);

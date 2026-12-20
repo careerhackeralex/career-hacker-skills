@@ -408,13 +408,11 @@ if (art && cover) {
 }
 one('[data-n="6445"]')?.click();
 show(0,false);
-if (!reduced.matches && mesh.animate) {
-  const entrance = mesh.animate([{transform:"rotateZ(0deg) rotateX(-28deg) rotateY(-68deg)"},{transform:mesh.style.transform}],{duration:960,easing:"cubic-bezier(.2,.68,.15,1)"});
-  const cancel = ()=>entrance.cancel();
-  picker.addEventListener("change",cancel,{once:true});
-  document.addEventListener("keydown",cancel,{once:true});
-  document.addEventListener("pointerdown",cancel,{once:true});
-  reduced.addEventListener("change",cancel,{once:true});
+// Use the same CSS transition for entry and navigation. Retarget in flight.
+if (!reduced.matches) {
+  mesh.style.transform = "rotateZ(0deg) rotateX(-28deg) rotateY(-68deg)";
+  void mesh.offsetWidth;
+  frame(true);
 }
 </script>
 </body>

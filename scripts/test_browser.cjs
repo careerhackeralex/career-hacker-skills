@@ -10,10 +10,7 @@ async function silhouette(page) {
     body {background:#000!important}
     #setting, main > :not(.stage-window) {visibility:hidden!important}
     #stage::before, #stage::after {display:none!important}
-    #stage [data-model] :is(.face,.skin,.tire,.marble,.waybill,.pivot) {
-      background:#fff!important; color:#fff!important; box-shadow:none!important
-    }
-    #stage [data-model] :is(.face,.waybill) * {visibility:hidden!important}
+    #stage img {filter:brightness(0) invert(1)!important}
   `});
   try {
     const frame = await page.screenshot();
@@ -110,8 +107,32 @@ async function test(browser, folder) {
   const firstScene = await landscape();
   assert.equal(firstScene.length,2);
   const first = await pose();
-  assert.equal(await page.locator('.solid .face').count(),6);
-  assert.match(first[1], /^matrix3d/);
+  const heroes = page.locator('#stage img:not([hidden])');
+  assert.deepEqual(await heroes.evaluateAll(imgs=>Promise.all(imgs.map(async img=>{
+    await img.decode();
+    return img.naturalWidth >= 1400 && img.naturalHeight >= 1080;
+  }))),[true,true,true,true]);
+  const sky = () => page.locator('canvas.atmosphere').evaluate(c=>c.toDataURL('image/jpeg',.7));
+  for (const index of [1,2,3,4,0]) {
+    await page.selectOption('select',{index});
+    await settle();
+    // Test after the crossfade so a static scene cannot pass on transition alone.
+    await page.waitForTimeout(650);
+    const before = await sky();
+    await page.waitForTimeout(450);
+    assert.ok((await sky())!==before, 'No ambient motion on slide '+(index+1));
+  }
+  await page.click('#motion');
+  const still = await sky();
+  await page.waitForTimeout(300);
+  assert.ok((await sky())===still, 'Backdrop still playing after pause');
+  await page.click('#motion');
+  await page.locator('[data-object=coffee]').click();
+  await page.locator('#detail img').click();
+  assert.equal(await page.locator('#detail.large:visible').count(),1);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#detail:visible').count(),0);
+  assert.match(first[1], /^matrix/);
   const mesh = await page.locator('.mesh').elementHandle();
   await page.keyboard.press('ArrowRight');
   // Stop both transitions in mid-flight. Real transforms must move on the same model.
@@ -150,12 +171,26 @@ async function test(browser, folder) {
     assert.ok((await page.innerText('#delta')).includes(expected));
     assert.equal(await page.locator('.edge .selected').count(),Number(n!==6500));
     await settle();
-    tilts.push(await page.locator('.beam').evaluate(el=>new DOMMatrixReadOnly(getComputedStyle(el).transform).m12));
+    const target = [0,12,14][tilts.length];
+    await page.waitForSelector('[data-frame="'+target+'"]:not([hidden])');
+    // Compare the actual rendered pan heights, ignoring their central post.
+    tilts.push(await page.locator('[data-frame]:not([hidden])').evaluate(img=>{
+      const c=document.createElement('canvas'); c.width=140; c.height=108;
+      const ctx=c.getContext('2d');ctx.drawImage(img,0,0,140,108);
+      const px=ctx.getImageData(0,0,140,108).data;
+      function bottom(x0,x1){
+        for(let y=107;y>=0;y--) for(let x=x0;x<x1;x++) if(px[4*(140*y+x)+3]>128)return y;
+        throw Error("Missing pan");
+      }
+      return bottom(0,45)-bottom(95,140);
+    }));
   }
   assert.ok(tilts[0]*tilts[1]<0, 'The balance should reverse when one order changes the decision');
   await page.selectOption('select',{index:4});
   assert.equal(await page.locator('.fork:visible .route').count(),4);
   await page.emulateMedia({reducedMotion:'reduce'});
+  await page.waitForSelector('#motion:disabled',{state:'attached'});
+  assert.equal(await page.locator('#motion:visible').count(),0);
   const models = ['coffee','truck','','balance','switch'];
   const outlines = new Map();
   for (const [width,height] of [[390,844],[1280,720],[1440,900]]) {
@@ -178,6 +213,8 @@ async function test(browser, folder) {
       assert.ok(copy.reason || (copy.title<=26 && copy.body<=42 && copy.title+copy.body<=60),
         'Slide '+(index+1)+' exceeds the copy limit '+JSON.stringify(copy));
       const key = models[index];
+      assert.equal(await page.getAttribute('#setting','data-plot'), ['opening','dial','vault','trace','fork'][index]);
+      assert.equal(await page.getAttribute('#setting','data-still'), 'true');
       const visible = page.locator('#stage [data-model]:not([hidden])');
       assert.deepEqual(await visible.evaluateAll(els=>els.map(el=>el.dataset.model)),key?[key]:[]);
       if (width===1440 && key) {
@@ -194,7 +231,7 @@ async function test(browser, folder) {
         const stage = document.querySelector('#stage');
         const slot = active.querySelector('[data-pose]');
         // Bound the active geometry, including edges and moving parts.
-        const faces = Array.from(stage.querySelectorAll('[data-model]:not([hidden]) :is(.face,.skin,.tire,.marble,.waybill,.pivot)'),el=>el.getBoundingClientRect());
+        const faces = Array.from(stage.querySelectorAll('[data-model]:not([hidden]) img:not([hidden])'),el=>el.getBoundingClientRect());
         const min = key=>Math.min(...faces.map(box=>box[key]));
         const max = key=>Math.max(...faces.map(box=>box[key]));
         const width = max('right')-min('left'), height = max('bottom')-min('top');
@@ -258,7 +295,7 @@ async function test(browser, folder) {
     }), 'Narrow layout at ' + i);
   }
   assert.deepEqual(errors, []);
-  console.log('OK · offline examples, A4, thresholds, four distinct silhouettes, balance reversal, 3D continuity, copy limits, embedded textures, scene depth, chart states, diagrams, notes, theme import and 9 mobile views');
+  console.log('OK · offline examples, A4, thresholds, four distinct silhouettes, balance reversal, render continuity, background motion and pause, zoom, copy limits, embedded textures, scene depth, chart states, diagrams, notes, theme import and 9 mobile views');
 }
 
 (async () => {

@@ -1,6 +1,6 @@
 # 내 색으로 디자인 바꾸기
 
-아래 글을 새 대화에 넣어 보세요. [디자인 편집기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.2/customize.html)에서 직접 바꿔도 됩니다.
+아래 글을 새 대화에 넣어 보세요. [디자인 편집기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.3/customize.html)에서 직접 바꿔도 됩니다.
 
 ```text
 내가 만드는 발표와 보고서에서 다시 쓸 디자인 시스템을 만들어 줘.

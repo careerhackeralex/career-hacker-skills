@@ -21,7 +21,7 @@ A4 한 쪽에 인쇄할 수 있게 오프라인 HTML 파일 하나로 만들어 
 <details>
 <summary><strong>예시 답안 보기</strong></summary>
 
-[한 장 보고서 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.2/report.html)　·　[별도 실습용 한국 생두 수입 시장 보고서 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.2/market.html)
+[한 장 보고서 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.3/report.html)　·　[별도 실습용 한국 생두 수입 시장 보고서 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.3/market.html)
 
 무료배송과 1,000원 배송을 일부 방문자에게 먼저 시험해 보세요. 광고비가 4월과 같다면 배송비를 1,000원씩 받아도 주문이 56건만 줄면 3월에 남긴 금액에 못 미칩니다.
 

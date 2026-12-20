@@ -56,8 +56,21 @@ def check_offline(html):
     parser.close()
 
 
+MODELS = ("coffee", "truck", "rails", "left", "right", "profit", "tilt13",
+          *(f"tilt{i}" for i in range(1, 12)))
+
+
 def embed_scene(html):
     tag = '<link rel="stylesheet" href="ambient.css">'
+    script = '<script src="atmosphere.js"></script>'
+    if script in html:
+        source = (ASSETS / "atmosphere.js").read_text(encoding="utf-8")
+        html = html.replace(script, f"<script>{source}</script>")
+    for name in MODELS:
+        src = f'src="{name}.webp"'
+        if src in html:
+            payload = b64encode((ASSETS / (name + ".webp")).read_bytes()).decode("ascii")
+            html = html.replace(src, f'src="data:image/webp;base64,{payload}"')
     if tag not in html:
         return html
     css = (ASSETS / "ambient.css").read_text(encoding="utf-8")

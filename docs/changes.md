@@ -1,5 +1,11 @@
 # 변경 기록
 
+## [0.4.1](https://github.com/careerhackeralex/career-hacker-skills/releases/tag/v0.4.1) · 2026-12-20
+
+- 발표 제목과 설명을 합쳐 60자 안에 쓰는 기준과 예외를 추가했습니다. 회의록과 보고서, 비서 안내에서는 다음 행동과 판단 근거를 먼저 읽을 수 있게 했습니다.
+- 슬라이드의 배경에 서로 다른 속도로 움직이는 두 겹의 빛을 넣었습니다. 기본 예제와 새로 작성한 발표에서 두 이미지와 글꼴을 HTML에 담을 수 있습니다.
+- 여덟 스킬의 폴더 이름은 같습니다. [기존 사용자의 업데이트 방법](maintaining.md)을 확인하세요.
+
 ## [0.4.0](https://github.com/careerhackeralex/career-hacker-skills/releases/tag/v0.4.0) · 2026-12-20
 
 - [발표 예제](slides.md)에 입체 커피 상자와 장면 전환, 목표선 차트, 실험 설계도를 담았습니다. 모든 장에 주장을 설명하는 중심 비주얼을 둡니다.

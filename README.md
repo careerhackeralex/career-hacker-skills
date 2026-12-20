@@ -1,16 +1,16 @@
 ![커리어해커 실습실 — 업무 메모에서 발표와 보고서까지](docs/images/cover.png)
 
 <p align="center">
-<a href="https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/start.html"><b>실습실 내려받기 ↗</b></a>　 ·　 <a href="#slides">발표</a>　 ·　 <a href="#report">보고서</a>　 ·　 <a href="#market">시장 조사</a>　 ·　 <a href="#tools">스킬 8종</a>
+<a href="https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/start.html"><b>실습실 내려받기 ↗</b></a>　 ·　 <a href="#slides">발표</a>　 ·　 <a href="#report">보고서</a>　 ·　 <a href="#market">시장 조사</a>　 ·　 <a href="#tools">스킬 8종</a>
 </p>
 
 # 매출은 30% 늘었는데, 왜 600만 원이 덜 남았을까요?
 
 가상의 커피 쇼핑몰이 4월부터 배송비를 전부 부담했습니다. 한 달 사이 주문이 1,500건 늘었습니다. 대표가 묻습니다. **“다음 달에도 무료배송을 계속할까요?”**
 
-[**실습실 받기 · start.html**](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/start.html)　한 파일에 실습 9개를 담았습니다. 내려받은 파일을 브라우저로 열고 상단에서 업무를 고르세요. **요청 문장 보기 → 문장 복사**를 누르고 ChatGPT 새 대화에 붙여 넣으세요. 먼저 결과를 직접 보려면 **예시 저장**으로 원하는 자료만 따로 받을 수 있습니다.
+[**실습실 받기 · start.html**](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/start.html)　한 파일에 실습 9개를 담았습니다. 내려받은 파일을 브라우저로 열고 상단에서 업무를 고르세요. **요청 문장 보기 → 문장 복사**를 누르고 ChatGPT 새 대화에 붙여 넣으세요. 먼저 결과를 직접 보려면 **예시 저장**으로 원하는 자료만 따로 받을 수 있습니다.
 
-바로 내 업무에 맞추려면 [디자인 편집기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/customize.html) · [스킬 만들기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/builder.html) · [비서 설정](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/assistant.html) · [회의록 실습](skills/create-meeting-minutes/cases.md) 중 하나를 골라 보세요.
+바로 내 업무에 맞추려면 [디자인 편집기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/customize.html) · [스킬 만들기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/builder.html) · [비서 설정](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/assistant.html) · [회의록 실습](skills/create-meeting-minutes/cases.md) 중 하나를 골라 보세요.
 
 파일을 열고 계산하는 데는 인터넷이 필요 없습니다. 직접 AI에게 요청하거나 출처를 방문할 때는 연결이 필요합니다. AI가 만드는 결과의 디자인과 기능은 사용하는 도구에 따라 달라집니다.
 
@@ -18,17 +18,17 @@
 
 ## 01　다섯 장으로 회의를 시작하세요
 
-**한 장에 시선을 붙잡는 그림 하나씩.** 첫 장의 커피 상자가 돌아가면 옆면에 배송비가 보입니다. 비용이 얼마나 늘었는지 차트에서 확인하고, 마지막에는 두 배송 조건을 어떻게 비교할지 그림으로 살펴봅니다.
+**한 장에 시선을 붙잡는 그림 하나씩.** 제목과 설명은 합쳐 60자 안에 쓰고 긴 계산은 발표자 노트로 옮깁니다. 첫 장의 커피 상자가 돌아가면 옆면에 배송비가 보입니다. 비용이 얼마나 늘었는지 차트에서 확인하고, 마지막에는 두 배송 조건을 어떻게 비교할지 그림으로 살펴봅니다.
 
 [장면을 설계하는 방법](skills/create-work-slides/visuals.md)　·　[새 대화에서 다른 주제로 시험한 결과](docs/evaluation.md)
 
-[![커피 상자가 돌아가며 배송비를 보여 주고 차트와 실험 설계로 이어지는 다섯 장](docs/images/motion.gif)](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/slides.html)
+[![커피 상자가 돌아가며 배송비를 보여 주고 차트와 실험 설계로 이어지는 다섯 장](docs/images/motion.gif)](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/slides.html)
 
 | 어디에서 차이가 났을까요? | 주문이 딱 한 건 더 줄면요? |
 |:---:|:---:|
 | ![주문 증가와 비용 증가를 분해한 폭포 차트](docs/images/slides-3.png) | ![배송비를 반씩 부담할 때 주문 변화를 시험하는 화면](docs/images/slides-4.png) |
 
-[**발표 HTML 받기**](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/slides.html)　·　[발표 스킬과 예시 답안](skills/create-work-slides/cases.md)
+[**발표 HTML 받기**](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/slides.html)　·　[발표 스킬과 예시 답안](skills/create-work-slides/cases.md)
 
 [전체 다섯 장 미리 보기](docs/slides.md)　·　방향키로 넘기고 **N**을 눌러 발표자 노트를 여세요. 네 번째 장에서 ‘55건 감소’와 ‘56건 감소’를 번갈아 누르면 3월보다 얼마가 더 남거나 모자라는지 보입니다.
 
@@ -42,11 +42,12 @@
 각각 얼마가 남는지 3월의 3,000만 원과 비교해 줘. 고정비는 반영하지 마.
 마지막에는 무료배송과 고객 1,000원 부담을 비교하는 실험을 제안해 줘.
 자료로 확인할 수 없는 인과관계는 단정하지 마. 발표자 노트는 장마다 두 문장씩 써 줘.
-각 장에 주장을 보여 주는 중심 비주얼을 하나씩 만들어 줘.
+어두운 곡면에 조명이 번지는 배경을 써 줘. 화면에는 장마다 핵심 한 문장과 짧은 설명만 남겨 줘.
+화면을 채우는 폭포 차트에서만 3D 오브제를 빼고, 다른 장에서는 실제 상품으로 설명해 줘.
 첫 장의 커피 상자를 3D로 만들고, 다음 장으로 넘기면 같은 상자가 돌아서 옆면의 배송비가 보이게 해 줘.
 주문 조건을 누르면 목표선 위아래에서 값이 어떻게 달라지는지 보여 줘.
 마지막 장에서는 두 그룹이 갈라지고 같은 지표로 비교되는 흐름을 그림으로 보여 줘.
-화면 디자인은 검은 배경에 가장 중요한 숫자만 라임색으로 강조해 줘.
+화면 디자인은 어두운 톤으로 하고 가장 중요한 숫자만 라임색으로 강조해 줘.
 방향키로 넘길 수 있는 오프라인 HTML 파일 하나로 만들어 줘.
 
 가상 온라인몰 온기 로스터스의 자료야. 주문 한 건은 한 번 배송해.
@@ -65,9 +66,9 @@
 
 주문 한 건에서 더 남겨도, 결제하는 사람이 줄면 어떨까요? 배송비와 주문 수를 조절해 보세요. **3월에 남긴 3,000만 원을 회복하는 기준**과 **4월의 2,400만 원을 유지하는 기준**이 다릅니다.
 
-[![고객 부담 배송비와 주문 수를 바꾸는 계산기](docs/images/report.png)](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/report.html)
+[![고객 부담 배송비와 주문 수를 바꾸는 계산기](docs/images/report.png)](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/report.html)
 
-[**한 장 보고서 HTML 받기**](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/report.html)　·　[보고서 스킬과 예시 답안](skills/write-one-page-report/cases.md)
+[**한 장 보고서 HTML 받기**](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/report.html)　·　[보고서 스킬과 예시 답안](skills/write-one-page-report/cases.md)
 
 <details><summary><strong>보고서 요청 문장 복사하기</strong></summary>
 
@@ -93,7 +94,7 @@ A4 한 쪽에 인쇄할 수 있게 오프라인 HTML 파일 하나로 만들어 
 
 ## 03　한국이 생두를 덜 샀는데 수입액은 왜 늘었을까요?
 
-[![한국 생두 수입액과 수입량의 7년 추이](docs/images/market.png)](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/market.html)
+[![한국 생두 수입액과 수입량의 7년 추이](docs/images/market.png)](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/market.html)
 
 여기부터는 실제 통계입니다. 세계은행 WITS의 [2024년](https://wits.worldbank.org/trade/comtrade/en/country/KOR/year/2024/tradeflow/Imports/partner/ALL/product/090111)과 [2025년](https://wits.worldbank.org/trade/comtrade/en/country/KOR/year/2025/tradeflow/Imports/partner/ALL/product/090111) 한국 수입 통계를 비교했습니다. 대상은 볶지 않은 커피 중 디카페인을 제외한 품목입니다.
 
@@ -101,7 +102,7 @@ A4 한 쪽에 인쇄할 수 있게 오프라인 HTML 파일 하나로 만들어 
 - 상위 5개 공급국에서 금액과 물량의 순위가 왜 다른지 비교하세요.
 - 구매량과 환율을 바꿔 예산이 얼마나 달라지는지 확인하세요. 보고서 맨 아래 **원자료와 계산 방법**에서 CSV 17행과 [7개 연도의 원문](docs/market.md)을 확인하세요.
 
-[**시장 조사 HTML 받기**](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/market.html)　·　[같은 자료로 직접 조사하기](docs/market.md)
+[**시장 조사 HTML 받기**](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/market.html)　·　[같은 자료로 직접 조사하기](docs/market.md)
 
 ## 04　문장과 디자인도 함께 고칩니다
 
@@ -109,25 +110,25 @@ A4 한 쪽에 인쇄할 수 있게 오프라인 HTML 파일 하나로 만들어 
 
 > **수정**　4월 주문은 3월보다 30% 늘었습니다. 같은 기간 광고비도 800만 원 늘어 무료배송의 효과만 따로 계산할 수는 없습니다.
 
-[글쓰기 실습](skills/edit-work-writing/cases.md)에서는 근거보다 앞서가는 문장을 찾아 고칩니다. [디자인 견본](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/design.html)에서는 어두운 화면과 밝은 종이를 바꾸고 **디자인 지침 복사**를 눌러 다른 업무에도 같은 스타일을 쓸 수 있습니다.
+[글쓰기 실습](skills/edit-work-writing/cases.md)에서는 근거보다 앞서가는 문장을 찾아 고칩니다. [디자인 견본](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/design.html)에서는 어두운 화면과 밝은 종이를 바꾸고 **디자인 지침 복사**를 눌러 다른 업무에도 같은 스타일을 쓸 수 있습니다.
 
-[![커리어해커 디자인 시스템의 색과 활자](docs/images/design.png)](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/design.html)
+[![커리어해커 디자인 시스템의 색과 활자](docs/images/design.png)](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/design.html)
 
 ## 05　회사 색으로 바꿔 보세요
 
-[![발표와 보고서의 색, 서체, 여백을 바꾸는 편집기](docs/images/customize.png)](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/customize.html)
+[![발표와 보고서의 색, 서체, 여백을 바꾸는 편집기](docs/images/customize.png)](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/customize.html)
 
-1. [실습실](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/start.html)에서 **내 디자인 만들기**를 엽니다. 네 가지 예시 중 하나를 고르고 배경과 본문, 강조색을 바꿔 보세요. 글자가 잘 안 보이면 보정할 수 있습니다.
+1. [실습실](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/start.html)에서 **내 디자인 만들기**를 엽니다. 네 가지 예시 중 하나를 고르고 배경과 본문, 강조색을 바꿔 보세요. 글자가 잘 안 보이면 보정할 수 있습니다.
 2. **발표·보고서에 적용**을 누르면 첫 장이 열립니다. 한 장 보고서로 이동하면 바꾼 색이 그대로 보입니다. 복사할 요청 문장에도 선택한 디자인이 들어갑니다. **예시 저장**으로 각 HTML을 저장하세요. 인쇄할 때는 원래 인쇄용 스타일을 씁니다.
 3. 다음에도 쓰려면 편집기에서 설정 파일을 받으세요. 다시 열어 색 하나만 바꾸거나, 디자인 지침을 복사해서 새 대화에 붙일 수 있습니다.
 
-[편집기만 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/customize.html)　·　[디자인 요청 예시](skills/customize-design-system/cases.md)
+[편집기만 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/customize.html)　·　[디자인 요청 예시](skills/customize-design-system/cases.md)
 
 ## 06　매번 같은 설명을 하고 있다면
 
-| [내 스킬 만들기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/builder.html) | [AI 비서 설정](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/assistant.html) |
+| [내 스킬 만들기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/builder.html) | [AI 비서 설정](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/assistant.html) |
 |:---|:---|
-| [![내 업무를 설명하고 지침과 테스트 만들기](docs/images/builder.png)](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/builder.html) | [![비서에게 역할과 우선순위를 알려 주는 첫 화면](docs/images/assistant.png)](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/assistant.html) |
+| [![내 업무를 설명하고 지침과 테스트 만들기](docs/images/builder.png)](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/builder.html) | [![비서에게 역할과 우선순위를 알려 주는 첫 화면](docs/images/assistant.png)](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/assistant.html) |
 | 반복하는 일을 한 줄로 적고 AI에게 질문을 받아 보세요. 기준이 정해졌다면 도구에 입력해 지침과 시험 문제를 따로 받을 수 있습니다. | 역할과 목표, 급한 일의 기준, 확인할 자료를 처음에 정합니다. 다음에는 설정을 불러오고 새 자료만 더하세요. |
 
 [회의록 실습](skills/create-meeting-minutes/cases.md)에서 “오늘 공지를 보내 주세요”와 “제가 실험안을 쓰겠습니다”가 어떻게 다르게 기록되는지 확인하세요. 내가 맡기로 한 일만 비서에게 넘겨 오늘 일정에 넣을 수 있는지 물어보세요.
@@ -167,7 +168,7 @@ A4 한 쪽에 인쇄할 수 있게 오프라인 HTML 파일 하나로 만들어 
 
 <details><summary>Codex나 Claude Code에서 반복해서 쓰려면요?</summary>
 
-[Codex용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/codex.zip)　·　[Claude Code용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/claude-code.zip)　·　[설치와 업데이트](docs/maintaining.md)
+[Codex용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/codex.zip)　·　[Claude Code용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.1/claude-code.zip)　·　[설치와 업데이트](docs/maintaining.md)
 
 발표·보고서, 글쓰기, 디자인 스킬을 함께 넣으면 문장 교정과 HTML 제작을 이어서 할 수 있습니다. 메일 발송이나 일정 변경은 하지 않습니다.
 

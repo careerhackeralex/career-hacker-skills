@@ -40,6 +40,11 @@ class ReleaseTests(unittest.TestCase):
         for name in ('slides','report','design','market'):
             self.assertIn(b'SIL OPEN FONT LICENSE', m['bundle'](name).upper())
 
+    def test_R3_ambient_opt_in(self):
+        bundle = runpy.run_path(str(SCRIPT))['bundle']
+        self.assertEqual(bundle('slides').count(b'data:image/webp;base64,'), 2)
+        self.assertNotIn(b'data:image/webp;base64,', bundle('report'))
+
     def test_R5_customer_csv(self):
         with tempfile.TemporaryDirectory() as folder:
             csv = Path(folder) / '공급처.csv'

@@ -56,11 +56,22 @@ def check_offline(html):
     parser.close()
 
 
+def embed_scene(html):
+    tag = '<link rel="stylesheet" href="ambient.css">'
+    if tag not in html:
+        return html
+    css = (ASSETS / "ambient.css").read_text(encoding="utf-8")
+    for name in ("orbit.webp", "silk.webp"):
+        payload = b64encode((ASSETS / name).read_bytes()).decode("ascii")
+        css = css.replace(name, "data:image/webp;base64," + payload)
+    return html.replace(tag, f'<style id="ambient">{css}</style>')
+
+
 def bundle(page):
     path = ASSETS / (page + ".html") if page in PAGES else Path(page)
     if path.suffix.lower() not in ('.html', '.htm') or not path.is_file():
         raise ValueError("Choose slides, report, design, market or an existing HTML file")
-    html = path.read_text(encoding="utf-8")
+    html = embed_scene(path.read_text(encoding="utf-8"))
     css = (ASSETS / "fonts.css").read_text(encoding="utf-8")
     for name in FONTS:
         path = f"fonts/{name}.woff2"

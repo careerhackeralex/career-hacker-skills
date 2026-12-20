@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 디자인 만들기 · 커리어해커 실습실</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--font-sans);letter-spacing:-.018em;word-break:keep-all;overflow-wrap:anywhere}
+main{width:min(1240px,93%);margin:auto;padding:20px 0 64px}
+h1,h2,h3,p,fieldset,legend{margin:0;border:0;padding:0}
+strong,h1,h2,h3,legend,th{font-weight:600}
+header,.row,.buttons{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid var(--border-3);padding-bottom:16px}
+.buttons{justify-content:flex-start;gap:7px}
+h1{margin:25px 0 6px;font-size:clamp(32px,4vw,48px);letter-spacing:-.05em;line-height:1.2}
+h2{font-size:20px;letter-spacing:-.03em}
+.muted,.note,.editor label,small{font-size:14px;color:var(--fg-3)}
+.note{margin-top:8px}
+button,select,input,textarea,.file{font:500 15px var(--font-sans);color:var(--fg);background-color:var(--surface-2);letter-spacing:-.015em;cursor:pointer;padding:10px 15px;border:1px solid var(--border-3);border-radius:var(--r-full)}
+button:enabled:hover,.file:hover{background-color:var(--surface-4);border-color:var(--fg-6)}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+button:disabled{opacity:.5;cursor:default}
+.file{position:relative;display:inline-block;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0}
+:focus-visible,.file:focus-within{outline:2px solid var(--accent-text);outline-offset:3px}
+input[type=text],textarea{cursor:text}
+#status{font-size:14px;color:var(--fg-2)}
+#status:not(:empty){margin-top:12px}
+#presets{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 28px}
+#presets button{padding:14px 16px;text-align:left;border-radius:var(--r-md);font-size:16px;display:flex;align-items:center;justify-content:space-between;background:var(--surface-1);color:var(--fg);gap:6px}
+#presets button:hover{background:var(--surface-3)}
+#presets button[aria-pressed=true]{border-color:var(--accent-text)}
+.swatches{display:flex;padding-left:8px}
+.swatches i{border-radius:50%;width:22px;height:22px;border:1px solid var(--fg-7);margin-left:-5px}
+.layout{display:grid;grid-template-columns:minmax(295px,30%) minmax(0,1fr);gap:4%;align-items:start}
+.editor{background:var(--surface-1);padding:20px 22px;border-radius:var(--r-lg);border:1px solid var(--border-2)}
+.editor h2{margin-bottom:12px}
+.editor label{display:block;font-weight:500}
+.editor input:not([type=range]),.editor select{border-radius:var(--r-md);padding:10px 12px}
+.editor input[type=text],.editor select{width:100%;margin-top:6px}
+.editor select{padding-right:34px}
+.editor fieldset{padding:16px 0;border-block:1px solid var(--border-2);margin:16px 0;min-width:0}
+.color{display:grid;grid-template-columns:1fr 46px 118px;align-items:center;gap:10px}
+.color+.color{margin-top:10px}
+.editor .color input[type=text]{font:500 15px var(--font-mono);margin:0}
+.editor input[type=color]{padding:3px;width:46px;height:42px}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:none;border-radius:8px}
+.editor select+label,.editor .row{margin-top:14px}
+input[type=range]{padding:0;width:100%;accent-color:var(--fg);height:24px;margin:6px 0 0}
+input[aria-invalid=true]{border-color:var(--status-error-text)}
+.preview{min-width:0}
+.preview .buttons button{font-size:14px;padding:8px 13px}
+#sample{margin-top:15px;overflow:hidden;border:1px solid var(--border-3);border-radius:var(--r-lg);container-type:inline-size}
+[data-my-design]{background:var(--my-bg);color:var(--my-text);font-family:var(--my-font);padding:calc(5cqw * var(--my-spacing));font-size:clamp(15px,2.3cqw,18px);letter-spacing:-.02em;line-height:1.55}
+[data-my-design] .folio{padding-bottom:calc(12px * var(--my-spacing));border-bottom:1px solid currentColor;font-size:14px}
+[data-my-design] h3{font-size:clamp(26px,5.3cqw,50px);line-height:1.22;letter-spacing:-.05em;margin:calc(3.6cqw * var(--my-spacing)) 0 calc(2cqw * var(--my-spacing));text-wrap:balance}
+[data-my-design] .tone{color:var(--my-accent);white-space:nowrap}
+[data-my-design] .bars{margin-block:calc(4cqw * var(--my-spacing))}
+.bar{display:grid;grid-template-columns:3em 1fr 5em;align-items:center;gap:12px;font-size:15px;margin-top:calc(12px * var(--my-spacing))}
+.bar i{display:block;height:clamp(18px,4cqw,36px);background:currentColor;border-radius:var(--my-radius)}
+.bar:last-child i{background:var(--my-accent)}
+.bar b{font-weight:500;text-align:right}
+[data-my-design] table{margin-block:calc(20px * var(--my-spacing));width:100%;border-collapse:collapse;text-align:right;font-size:clamp(14px,2cqw,16px)}
+[data-my-design] td,[data-my-design] th{padding:calc(8px * var(--my-spacing)) 0;border-top:1px solid currentColor}
+[data-my-design] th:first-child{text-align:left}
+[data-my-design] .example{font-size:14px;margin-top:calc(3cqw * var(--my-spacing))}
+[data-my-design] .cta{background:var(--my-accent);color:var(--my-ink);border-radius:var(--my-radius);padding:calc(10px * var(--my-spacing)) calc(18px * var(--my-spacing));font-weight:600}
+.check{margin-top:22px}
+.ratios{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.ratios div{padding-top:10px;border-top:1px solid var(--border-3);font-size:14px;color:var(--fg-3)}
+.ratios output{display:block;color:var(--fg);font-size:20px;font-weight:500}
+#warning{color:var(--status-warning);font-size:15px}
+#fix{margin-top:10px}
+.export{margin-top:32px;border-top:1px solid var(--border-3);padding-top:22px}
+#json{background:var(--accent-mark);color:var(--accent-mark-ink)}
+#json:hover:enabled{background:var(--accent-hover)}
+details{margin-top:18px}
+summary{cursor:pointer}
+textarea{display:block;width:100%;border-radius:var(--r-md);line-height:1.6;resize:vertical;margin:12px 0}
+@media(max-width:920px){
+ #presets{grid-template-columns:1fr 1fr}
+ .layout{gap:22px;grid-template-columns:265px minmax(0,1fr)}
+ .editor{padding:16px}
+ .color{grid-template-columns:1fr 44px 108px;gap:6px}
+ .ratios{gap:6px}
+}
+@media(max-width:730px){
+ main{width:92%}
+ header{gap:12px}
+ .layout{grid-template-columns:minmax(0,1fr)}
+ #presets{gap:6px;margin:18px 0}
+ #presets button{font-size:14px;padding:12px 10px;flex-direction:column;align-items:flex-start}
+ .swatches i{width:18px;height:18px}
+ .editor input[type=text],.editor select{font-size:16px}
+ .color{grid-template-columns:1fr 50px 128px}
+ .buttons button,.file{font-size:14px;padding:10px 12px}
+ .ratios div{font-size:13px}
+ .ratios output{font-size:17px}
+ .example{gap:8px}
+ .bar{gap:5px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <strong>커리어해커 실습실</strong>
+  <div class="buttons">
+    <button id="undo" hidden>되돌리기</button>
+    <label class="file">설정 불러오기<input type="file" id="load" accept=".json,application/json" aria-label="설정 불러오기"></label>
+    <button id="reset">기본값으로</button>
+  </div>
+</header>
+<h1>나만의 디자인 만들기</h1>
+<p class="muted">마음에 드는 예시에서 시작해 색과 글꼴을 바꿔 보세요. 다음에도 쓰려면 창을 닫기 전에 설정 파일을 받으세요.</p>
+<p role="status" id="status"></p>
+<nav id="presets" aria-label="디자인 예시"></nav>
+<div class="layout">
+  <section class="editor">
+    <h2>디자인 설정</h2>
+    <label for="name">내 디자인 이름</label>
+    <input id="name" type="text" autocomplete="off" spellcheck="false" aria-describedby="nameHelp">
+    <p class="note" id="nameHelp">한글·영문·숫자와 띄어쓰기, - 또는 _로 40자까지 쓸 수 있어요.</p>
+    <fieldset aria-label="색상">
+      <div class="color"><label for="background">배경</label><input id="backgroundPicker" type="color" aria-label="배경색 선택"><input type="text" id="background" spellcheck="false" autocomplete="off"></div>
+      <div class="color"><label for="text">본문</label><input id="textPicker" type="color" aria-label="본문색 선택"><input type="text" id="text" spellcheck="false" autocomplete="off"></div>
+      <div class="color"><label for="accent">강조</label><input id="accentPicker" type="color" aria-label="강조색 선택"><input type="text" id="accent" spellcheck="false" autocomplete="off"></div>
+      <p class="note">색을 누르거나 # 뒤에 여섯 자리를 입력하세요.</p>
+    </fieldset>
+    <label for="font">글꼴</label>
+    <select id="font"><option value="sans">Geist와 프리텐다드</option><option value="korean">프리텐다드 우선</option><option value="system">기기 기본 글꼴</option></select>
+    <label for="spacing">요소 사이 간격</label>
+    <select id="spacing"><option value="0.85">촘촘하게</option><option value="1">기본</option><option value="1.2">넉넉하게</option></select>
+    <div class="row"><label for="radius">모서리 둥글기</label><output for="radius" id="radiusValue"></output></div>
+    <input type="range" min="0" max="32" step="1" id="radius">
+    <p class="note" id="error" role="alert"></p>
+  </section>
+  <section class="preview">
+    <div class="row"><h2>실시간 미리보기</h2><div class="buttons"><button id="slides" aria-pressed="true">발표 자료</button><button id="report" aria-pressed="false">보고서</button></div></div>
+    <div id="sample">
+      <div data-my-design id="canvas">
+        <div class="row folio"><strong id="displayName"></strong><span>가상 자료 · 4월</span></div>
+        <div id="slideView">
+          <h3>문의에 답하는 시간이<br>한 달 만에 <span class="tone">절반</span>으로 줄었습니다</h3>
+          <p>고객이 첫 답변을 받기까지 평균 9시간을 기다렸습니다.</p>
+          <div class="bars">
+            <div class="bar"><span>3월</span><i></i><b>18시간</b></div>
+            <div class="bar"><span>4월</span><i style="width:50%"></i><b>9시간</b></div>
+          </div>
+        </div>
+        <div id="reportView" hidden>
+          <h3>첫 답변까지 평균 <span class="tone">9시간</span></h3>
+          <p>4월에는 문의가 40건 늘었고 첫 답변까지 걸린 시간은 9시간 줄었습니다.</p>
+          <table>
+            <thead><tr><th scope="col">지표</th><th scope="col">3월</th><th scope="col">4월</th><th scope="col">변화</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">문의 수</th><td>320건</td><td>360건</td><td>+40건</td></tr>
+              <tr><th scope="row">평균 대기</th><td>18시간</td><td>9시간</td><td>−9시간</td></tr>
+            </tbody>
+          </table>
+          <p>다음 달에는 평일과 주말을 나눠 대기 시간을 비교해 보겠습니다.</p>
+        </div>
+        <div class="row example"><span>버튼 모양 예시</span><span class="cta">상세 내역 보기 →</span></div>
+      </div>
+    </div>
+    <div class="check">
+      <h2>글자와 바탕의 대비</h2>
+      <div class="ratios">
+        <div>본문 / 배경<output id="bodyRatio"></output></div>
+        <div>큰 강조 글자 / 배경<output id="accentRatio"></output></div>
+        <div>버튼 글자 / 강조색<output id="buttonRatio"></output></div>
+      </div>
+      <p class="note">WCAG AA 기준으로 일반 글자는 4.5 대 1, 24px 이상 큰 글자는 3 대 1을 확인합니다. 버튼 글자는 검정과 흰색 중 더 잘 보이는 색을 씁니다.</p>
+      <p id="warning" role="status"></p>
+      <button id="fix" hidden>제안한 색으로 보정</button>
+    </div>
+  </section>
+</div>
+<section class="export">
+  <div class="row">
+    <h2>내 디자인 가져가기</h2>
+    <div class="buttons">
+      <button id="json">설정 저장 · JSON</button>
+      <button id="css">웹용 변수 · CSS</button>
+      <button id="instructions">적용 지침 · TXT</button>
+    </div>
+  </div>
+  <p class="note">설정 파일은 위의 ‘설정 불러오기’로 다시 여세요. 이 페이지에서 바꾼 내용은 기기에 자동으로 남지 않습니다.</p>
+  <p class="note">다른 자료에 적용하려면 아래 지침을 복사해 자료와 함께 AI에 전달하세요. 웹 제작자에게는 CSS 파일도 함께 주세요.</p>
+  <details><summary>AI에 전달할 지침 보기</summary>
+    <textarea id="prompt" readonly rows="9" aria-label="디자인 적용 지침"></textarea>
+    <div class="buttons"><button id="copy">지침 복사</button><span id="copied" class="muted" role="status"></span></div>
+  </details>
+</section>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const colors = ['background','text','accent'];
+const fields = ['name',...colors,'font','spacing','radius'];
+const labels = ['배경','본문','강조'];
+const fonts = {
+  sans:'Geist, "Pretendard Variable", sans-serif',
+  korean:'"Pretendard Variable", Geist, sans-serif',
+  system:'system-ui, sans-serif'
+};
+const hex = /^#[0-9a-fA-F]{6}$/;
+const nameRule = /^(?=.*[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9])[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9 _-]{1,40}$/;
+function luminance(c){
+  const parts = c.slice(1).match(/../g).map(x=>parseInt(x,16)/255);
+  const [r,g,b] = parts.map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+  return .2126*r+.7152*g+.0722*b;
+}
+function contrast(c,d){
+  const a=luminance(c)+.05,b=luminance(d)+.05;
+  return Math.max(a,b)/Math.min(a,b);
+}
+const theme = c => luminance(c)>.179?'light':'dark';
+const ink = c => contrast(c,'#000000')>=contrast(c,'#ffffff')?'#000000':'#ffffff';
+function correction(c,bg,minimum){
+  if(contrast(c,bg)>=minimum)return c;
+  const end=ink(bg)==='#000000'?0:255;
+  const start=c.slice(1).match(/../g).map(v=>parseInt(v,16));
+  for(let i=1;i<=255;i++){
+    const value='#'+start.map(v=>Math.round(v+(end-v)*i/255).toString(16).padStart(2,'0')).join('');
+    if(contrast(value,bg)>=minimum)return value;
+  }
+  return ink(bg);
+}
+function preset(name,background,text,accent,font,spacing,radius){
+  return {version:1,name,background,text,accent,font,spacing,radius,theme:theme(background)};
+}
+const presets=[
+  preset('커리어해커','#0a0a0a','#fafafa','#d4f527','sans',1,16),
+  preset('경영 보고','#f5f4ee','#1a2333','#174ea1','korean',.85,2),
+  preset('제품 발표','#131628','#f4f2ff','#b8a1ff','sans',1.2,24),
+  preset('고객 안내','#f1f8f5','#15342d','#127258','system',1,10)
+];
+function validate(p){
+  const keys=Object.keys(presets[0]);
+  if(!p||typeof p!=='object'||Array.isArray(p)||Object.keys(p).length!==keys.length||!keys.every(k=>Object.prototype.hasOwnProperty.call(p,k)))return '항목이 빠졌거나 알 수 없는 항목이 있습니다.';
+  if(p.version!==1)return '지원하지 않는 설정 버전입니다.';
+  if(typeof p.name!=='string'||!nameRule.test(p.name)||p.name.trim()!==p.name)return '이름을 확인하세요. 앞뒤 공백과 특수 문자를 빼 주세요.';
+  for(const k of colors)if(typeof p[k]!=='string'||!hex.test(p[k]))return labels[colors.indexOf(k)]+' 색은 #123ABC처럼 적으세요.';
+  if(typeof p.font!=='string'||!Object.keys(fonts).includes(p.font))return '글꼴을 확인하세요.';
+  if(![.85,1,1.2].includes(p.spacing))return '지원하지 않는 간격입니다.';
+  if(!Number.isInteger(p.radius)||p.radius<0||p.radius>32)return '둥글기는 0에서 32 사이의 정수여야 합니다.';
+  if(p.theme!==theme(p.background))return '배경과 밝기 설정이 일치하지 않습니다.';
+  return '';
+}
+function parseConfig(text){
+  let p;
+  try{p=JSON.parse(text)}catch{throw Error('JSON 문법을 확인하세요.')}
+  const issue=validate(p);
+  if(issue)throw Error(issue);
+  const keys=text.match(/"(?:[^"\\]|\\.)*"\s*:/g)||[];
+  if(keys.length!==Object.keys(p).length)throw Error('중복된 항목이 있습니다.');
+  return p;
+}
+function variables(p){
+  return {'--my-bg':p.background,'--my-text':p.text,'--my-accent':p.accent,'--my-ink':ink(p.accent),'--my-font':fonts[p.font],'--my-spacing':String(p.spacing),'--my-radius':p.radius+'px'};
+}
+function cssText(p){
+  const vars=Object.entries(variables(p)).map(([k,v])=>'  '+k+': '+v+';').join('\n');
+  return '/* '+p.name+' · 적용할 요소에 data-my-design 속성을 넣으세요. 글꼴 파일은 별도로 연결하세요. */\n[data-my-design] {\n'+vars+'\n  color: var(--my-text);\n  background-color: var(--my-bg);\n  font-family: var(--my-font);\n}\n';
+}
+function instructions(p,creating=false){
+  return [
+    creating?'화면에 ‘'+p.name+'’ 디자인을 적용해 주세요. 인쇄할 때는 밝은 배경에서 읽히도록 조정하세요.':
+    '첨부한 자료에 ‘'+p.name+'’ 디자인을 적용해 주세요. 내용과 수치, 출처는 그대로 두고 별도 사본을 만들어 주세요.',
+    '배경은 '+p.background+', 일반 글자는 '+p.text+'입니다. '+p.accent+'은 24px 이상의 큰 글자나 핵심 도형 한 곳에만 쓰세요.',
+    '강조색을 채운 버튼에는 '+ink(p.accent)+' 글자를 쓰세요. 색만으로 상태를 구분하지 말고 이름도 붙이세요.',
+    '글꼴 우선순위는 '+fonts[p.font]+'입니다. 한국어 본문은 17px을 기준으로 하세요. 사용할 수 없는 글꼴은 대체 사실을 알려 주세요.',
+    '기존 요소 간격을 '+p.spacing+'배로 조정하고 상자와 버튼 모서리는 '+p.radius+'px로 맞춰 주세요.',
+    '웹이라면 적용할 영역에만 data-my-design 속성을 넣어 CSS 변수의 범위를 제한하세요. 다른 화면의 디자인은 유지하세요.',
+    '좁은 화면에서 글자와 표가 잘리지 않는지, 글자와 실제 배경이 충분히 대비되는지 확인해 주세요. 확인하지 못한 항목은 따로 알려 주세요.'
+  ].join('\n\n');
+}
+let current, prior, proposed, revision=0;
+const presetButtons=presets.map(p=>{
+  const b=document.createElement('button');
+  b.textContent=p.name;
+  const swatches=document.createElement('span');
+  swatches.className='swatches';
+  colors.forEach(k=>{
+    const circle=document.createElement('i');
+    circle.style.backgroundColor=p[k];
+    swatches.append(circle);
+  });
+  b.append(swatches);
+  b.onclick=()=>apply(p);
+  get('presets').append(b);
+  return b;
+});
+function apply(p,remember=true){
+  if(remember&&current)prior=current;
+  fields.forEach(k=>get(k).value=p[k]);
+  get('undo').hidden=!prior;
+  render();
+}
+function render(){
+  revision++;
+  get('status').textContent='';
+  get('copied').textContent='';
+  const bg=get('background').value;
+  const p=preset(get('name').value,hex.test(bg)?bg:'#000000',get('text').value,get('accent').value,get('font').value,Number(get('spacing').value),Number(get('radius').value));
+  p.background=bg;
+  const error=validate(p);
+  get('error').textContent=error?error+'  미리보기는 마지막으로 완성한 설정입니다.':'';
+  get('name').setAttribute('aria-invalid',!nameRule.test(p.name)||p.name.trim()!==p.name);
+  colors.forEach(k=>get(k).setAttribute('aria-invalid',!hex.test(p[k])));
+  for(const id of ['json','css','instructions','copy'])get(id).disabled=!!error;
+  get('fix').hidden=true;
+  get('prompt').value='';
+  get('warning').textContent='';
+  if(error)return;
+  current=p;
+  presetButtons.forEach((b,i)=>b.setAttribute('aria-pressed',fields.every(k=>presets[i][k]===p[k])));
+  colors.forEach(k=>get(k+'Picker').value=p[k]);
+  get('displayName').textContent=p.name;
+  get('radiusValue').textContent=p.radius+'px';
+  for(const [k,v] of Object.entries(variables(p)))get('canvas').style.setProperty(k,v);
+  const ratios=[contrast(p.text,bg),contrast(p.accent,bg),contrast(ink(p.accent),p.accent)];
+  ['bodyRatio','accentRatio','buttonRatio'].forEach((id,i)=>{
+    get(id).textContent=(Math.floor(ratios[i]*100)/100).toFixed(2)+' : 1';
+  });
+  const text=correction(p.text,bg,4.5),accent=correction(p.accent,bg,3);
+  proposed={...p,text,accent};
+  const changes=[];
+  if(text!==p.text)changes.push('본문 '+text);
+  if(accent!==p.accent)changes.push('강조 '+accent);
+  if(changes.length){
+    get('warning').textContent='대비가 낮습니다. '+changes.join(', ')+' 색을 제안합니다. 보정 전에는 설정 파일만 저장할 수 있습니다.';
+    get('fix').hidden=false;
+    for(const id of ['css','instructions','copy'])get(id).disabled=true;
+  }else{
+    get('warning').textContent='세 조합 모두 표시한 대비 기준을 충족합니다.';
+    get('prompt').value=instructions(p);
+  }
+}
+fields.forEach(k=>get(k).addEventListener('input',render));
+colors.forEach(k=>get(k+'Picker').oninput=e=>{get(k).value=e.target.value;render()});
+get('reset').onclick=()=>apply(presets[0]);
+get('fix').onclick=()=>apply(proposed);
+get('undo').onclick=()=>{const p=prior;prior=null;apply(p,false)};
+for(const type of ['report','slides'])get(type).onclick=()=>{
+  get('reportView').hidden=type!=='report';
+  get('slideView').hidden=type!=='slides';
+  for(const key of ['report','slides'])get(key).setAttribute('aria-pressed',type===key);
+};
+get('load').onchange=async event=>{
+  const file=event.target.files[0];
+  if(!file)return;
+  event.target.value='';
+  const ticket=++revision;
+  try{
+    if(!/\.json$/i.test(file.name)||!file.size||file.size>4096)throw Error('4KB 이하의 JSON 설정 파일을 선택하세요.');
+    const bytes=await file.arrayBuffer();
+    if(ticket!==revision)return;
+    const p=parseConfig(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+    apply(p);
+    get('status').textContent='‘'+p.name+'’ 설정을 불러왔습니다.';
+  }catch(error){
+    if(ticket===revision)get('status').textContent='기존 설정을 유지했습니다. '+(error instanceof TypeError?'파일 인코딩을 확인하세요.':error.message);
+  }
+};
+function download(text,mime,extension){
+  const url=URL.createObjectURL(new Blob([text],{type:mime+';charset=utf-8'}));
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=current.name+'-디자인.'+extension;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+get('json').onclick=()=>download(JSON.stringify(current,null,2),'application/json','json');
+get('css').onclick=()=>download(cssText(current),'text/css','css');
+get('instructions').onclick=()=>download(instructions(current),'text/plain','txt');
+get('copy').onclick=async()=>{
+  const area=get('prompt');
+  try{
+    await navigator.clipboard.writeText(area.value);
+    get('copied').textContent='지침을 복사했습니다.';
+  }catch{
+    area.focus();
+    area.select();
+    get('copied').textContent='선택한 지침을 직접 복사하세요.';
+  }
+};
+
+function mix(a,b,t){
+  const bytes=c=>c.slice(1).match(/../g).map(x=>parseInt(x,16));
+  const end=bytes(b);
+  return '#'+bytes(a).map((v,i)=>Math.round(v+(end[i]-v)*t).toString(16).padStart(2,'0')).join('');
+}
+window.getDesignInstructions=()=>instructions(current,true);
+window.getDesignCSS = (...args)=>{
+  const p=current;
+  if(args.length||!p||validate(p)||get('css').disabled||fields.some(k=>get(k).value!==String(p[k])))return null;
+  if(contrast(p.text,p.background)<4.5||contrast(p.accent,p.background)<3)return null;
+  const vars={...variables(p),'--bg':p.background,'--fg':p.text,'--fg-1':p.text,
+    '--accent':p.accent,'--accent-mark':p.accent,'--accent-mark-ink':ink(p.accent),
+    '--accent-text':correction(p.accent,p.background,4.5),'--accent-display':p.accent,'--accent-display-band':'transparent',
+    '--accent-bg':mix(p.background,p.accent,.10),'--font-sans':fonts[p.font]};
+  for(let i=2;i<=9;i++){
+    const tone=mix(p.text,p.background,Math.min(.85,(i-1)*.10));
+    vars['--fg-'+i]=i<=6&&contrast(tone,p.background)<4.5?p.text:tone;
+  }
+  for(let i=1;i<=4;i++){
+    const surface=mix(p.background,p.text,i*.035);
+    vars['--surface-'+i]=contrast(surface,p.text)>=4.5?surface:p.background;
+    vars['--border-'+i]=mix(p.background,p.text,.1*i);
+  }
+  for(const k of ['xs','sm','md','lg','xl','2xl','full'])vars['--r-'+k]=p.radius+'px';
+  const props=Object.entries(vars).map(([k,v])=>k+':'+v+';').join(' ');
+  return [
+    'html[data-theme], html[data-theme] body, html[data-theme] body [data-theme] {color-scheme:'+p.theme+'; '+props+'}',
+    'html[data-theme] body {background-color:var(--bg);color:var(--fg);font-family:var(--font-sans)}',
+    'html[data-theme] .inputs, html[data-theme] .options, html[data-theme] #scenarios, html[data-theme] nav {gap:calc(.55em * var(--my-spacing))}',
+    'html[data-theme] main .left {gap:calc(1.6cqw * var(--my-spacing))}',
+    'html[data-theme] main .step b {border-radius:var(--my-radius) var(--my-radius) 0 0}',
+    'html[data-theme] main h1 em {color:var(--accent-display)}',
+    'html[data-theme] main section .inputs {margin-block:calc(16px * var(--my-spacing))}'
+  ].join('\n');
+};
+apply(presets[0]);
+</script>
+</body>
+</html>

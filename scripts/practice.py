@@ -11,6 +11,18 @@ def by_example(path):
     return (ROOT / path).read_text(encoding="utf-8")
 
 
+TOOLS = ("customize", "builder", "assistant")
+
+
+def inline(source, styles):
+    return (source.replace('<link rel="stylesheet" href="fonts.css">', styles)
+            .replace('<link rel="stylesheet" href="tokens.css">', ""))
+
+
+def standalone_tool(key, shared):
+    return inline(by_example(f"scripts/{key}.html"), f"<style>{shared}</style>").encode()
+
+
 def practice(shared):
     styles = """<style>/* COMMON */</style>"""
     items = []
@@ -21,19 +33,20 @@ def practice(shared):
             ("market", "시장 조사", None),
             ("writing", "글 다듬기", "edit-work-writing"),
             ("design", "디자인 시스템", "apply-hacker-design"),
-            ("meeting", "회의 후속 업무", "create-meeting-actions"),
-            ("morning", "아침 업무 계획", "create-morning-plan"),
-            ("quotes", "견적 후속 연락", "write-quote-followup"),
-            ("payments", "입금 대조", "check-invoice-payments")):
+            ("customize", "내 디자인 만들기", "customize-design-system"),
+            ("builder", "내 스킬 만들기", "create-skill"),
+            ("assistant", "AI 비서 설정", "setup-chief-of-staff"),
+            ("meeting", "회의록 정리", "create-meeting-minutes")):
         source = by_example(f"skills/{skill}/cases.md" if skill else "docs/market.md")
         prompt = source.split("```text\n")[1].split("\n```")[0]
         hint = "가상 예시입니다. 회사 자료 없이 아래 글만 복사해 실습할 수 있습니다."
         if key == "market":
             hint = "먼저 보고서 아래쪽에서 원자료 17행을 내려받으세요. 새 대화에 CSV를 첨부하고 아래 요청을 넣으세요."
-        if (design / (key + ".html")).is_file():
-            page = by_example(design / (key + ".html"))
-            page = page.replace('<link rel="stylesheet" href="fonts.css">', styles)
-            page = page.replace('<link rel="stylesheet" href="tokens.css">', "")
+        if key in TOOLS:
+            page = inline(by_example(f"scripts/{key}.html"), styles)
+            hint = "가상 예시로 연습하는 문장입니다. 직접 입력한 내용은 실습 화면 안에서 따로 저장하세요."
+        elif (design / (key + ".html")).is_file():
+            page = inline(by_example(design / (key + ".html")), styles)
         else:
             heading = source.splitlines()[0].lstrip("# ")
             answer = source.split("</summary>")[1].split("</details>")[0].strip()
@@ -52,7 +65,12 @@ td,th{{border-bottom:1px solid var(--border-2);padding:6px 3px;text-align:left}}
 </section><h2>다시 해보기</h2>{html.escape(retry)}</main></html>"""
         if page.count("/* COMMON */") != 1:
             raise ValueError(key)
-        items.append(dict(file=key, title=title, html=page, prompt=prompt, hint=hint))
+        item = dict(file=key, title=title, html=page, prompt=prompt, hint=hint)
+        if key in ("slides", "report"):
+            item["customPrompt"] = re.sub(r"^화면 디자인은 .+$", "{{DESIGN}}", prompt, flags=re.M)
+        items.append(item)
+    if len({item["file"] for item in items}) != 9 or any(not item["prompt"].strip() for item in items):
+        raise ValueError("Check exercise menu and prompts")
     payload = json.dumps(items, ensure_ascii=False).replace("<", "\\u003c")
     return by_example("scripts/start.html").replace("PAYLOAD", payload).replace("/* SHARED */", shared).encode()
 

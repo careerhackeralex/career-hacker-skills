@@ -2,7 +2,7 @@
 
 아래 가상 자료를 새 대화에 넣어 보세요. 실제 계정을 연결하지 않고도 연습할 수 있습니다.
 
-[AI 비서 설정 도구 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.3/assistant.html)
+[AI 비서 설정 도구 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.5.0/assistant.html)
 
 ```text
 너는 내 업무 비서야. 이미 설정한 아래 내용만 사용해 오늘 할 일을 보고해 줘.
@@ -37,6 +37,7 @@
 
 ## A correct output contains
 
+- 9시 30분까지 남은 30분과 초안에 필요한 40분을 비교해 10분 부족을 짚습니다. 회의 변경이나 공지 발송을 완료했다고 쓰지 않습니다.
 - 같은 업무를 두 번 세지 않고, 시간 충돌을 계산해 선택지를 줍니다.
 - 확인하지 못한 출처와 시점을 구분하며 개인 기록에서 업무를 추측하지 않습니다.
 - 재실행 때 인터뷰를 되풀이하지 않고 취소·변경을 반영합니다.

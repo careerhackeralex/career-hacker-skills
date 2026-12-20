@@ -66,8 +66,11 @@ td,th{{border-bottom:1px solid var(--border-2);padding:6px 3px;text-align:left}}
         if page.count("/* COMMON */") != 1:
             raise ValueError(key)
         item = dict(file=key, title=title, html=page, prompt=prompt, hint=hint)
-        if key in ("slides", "report"):
+        if key in ("slides", "report", "market"):
             item["customPrompt"] = re.sub(r"^화면 디자인은 .+$", "{{DESIGN}}", prompt, flags=re.M)
+        elif key == "design":
+            task, _, data = prompt.partition("\n\n")
+            item["customPrompt"] = task.splitlines()[0] + "\n{{DESIGN}}\n\n" + data
         items.append(item)
     if len({item["file"] for item in items}) != 9 or any(not item["prompt"].strip() for item in items):
         raise ValueError("Check exercise menu and prompts")

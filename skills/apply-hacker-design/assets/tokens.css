@@ -285,3 +285,27 @@ select:not([multiple]):is(:not([size]), [size="0"], [size="1"]):dir(rtl) {
     padding-inline: var(--_select-inset);
   }
 }
+
+/* A cool option for comparisons. Keep the paper and ink scales intact. */
+:root[data-palette="silver"] {
+  --bg:#edf2f6; --surface-1:#e4ecf3; --surface-2:#dce6ef; --surface-3:#d1dfea; --surface-4:#c8d8e6;
+  --fg:#142437; --fg-1:#0f2035; --fg-2:#3d5168; --fg-3:#52657a; --fg-4:#52657a;
+  --fg-5:#55667b; --fg-6:#576980; --fg-7:#91a3b6; --fg-8:#adc0d3; --fg-9:#cfdbe7;
+  --border-1:#d4dfe9; --border-2:#c0cfde; --border-3:#a4b7c9;
+  --accent:#225a95; --accent-text:#225a95; --accent-hover:#194877;
+  --accent-bg:#225a9514; --accent-border:#225a954d;
+  --accent-mark:#225a95; --accent-mark-ink:#fff;
+  --accent-display:#225a95; --accent-display-band:transparent;
+}
+.palette-switch {
+  display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+  background:transparent;color:var(--fg-2);border:0;border-radius:var(--r-full);
+  font:500 14px var(--font-sans);padding:.45em .65em;white-space:nowrap;cursor:pointer
+}
+.palette-switch::before {
+  content:"";display:block;width:1.08em;aspect-ratio:1;border-radius:50%;
+  border:1px solid currentColor;box-sizing:border-box;
+  background:linear-gradient(90deg,currentColor 50%,transparent 50%)
+}
+.palette-switch:hover{background-color:var(--surface-2)}
+@media print{.palette-switch{display:none!important}}

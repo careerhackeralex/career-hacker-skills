@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,7 +29,7 @@ button:disabled{opacity:.5;cursor:default}
 input[type=text],textarea{cursor:text}
 #status{font-size:14px;color:var(--fg-2)}
 #status:not(:empty){margin-top:12px}
-#presets{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 28px}
+#presets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 28px}
 #presets button{padding:14px 16px;text-align:left;border-radius:var(--r-md);font-size:16px;display:flex;align-items:center;justify-content:space-between;background:var(--surface-1);color:var(--fg);gap:6px}
 #presets button:hover{background:var(--surface-3)}
 #presets button[aria-pressed=true]{border-color:var(--accent-text)}
@@ -76,8 +76,8 @@ input[aria-invalid=true]{border-color:var(--status-error-text)}
 #warning{color:var(--status-warning);font-size:15px}
 #fix{margin-top:10px}
 .export{margin-top:32px;border-top:1px solid var(--border-3);padding-top:22px}
-#json{background:var(--accent-mark);color:var(--accent-mark-ink)}
-#json:hover:enabled{background:var(--accent-hover)}
+#json{background:var(--fg);color:var(--bg)}
+#json:hover:enabled{background:var(--fg-3)}
 details{margin-top:18px}
 summary{cursor:pointer}
 textarea{display:block;width:100%;border-radius:var(--r-md);line-height:1.6;resize:vertical;margin:12px 0}
@@ -103,6 +103,7 @@ textarea{display:block;width:100%;border-radius:var(--r-md);line-height:1.6;resi
  .example{gap:8px}
  .bar{gap:5px;font-size:14px}
 }
+#canvas.paper-preview .tone{color:var(--my-text);background:linear-gradient(transparent 60%,var(--accent-mark) 60% 92%,transparent 92%)}
 </style>
 </head>
 <body>
@@ -234,7 +235,9 @@ function preset(name,background,text,accent,font,spacing,radius){
   return {version:1,name,background,text,accent,font,spacing,radius,theme:theme(background)};
 }
 const presets=[
-  preset('커리어해커','#0a0a0a','#fafafa','#d4f527','sans',1,16),
+  preset('커리어해커 베이지','#f4f3ee','#1a1a17','#556300','sans',1.2,12),
+  preset('실버와 잉크 블루','#edf2f6','#142437','#225a95','sans',1.2,8),
+  preset('잉크와 라임','#0a0a0a','#fafafa','#d4f527','sans',1,16),
   preset('경영 보고','#f5f4ee','#1a2333','#174ea1','korean',.85,2),
   preset('제품 발표','#131628','#f4f2ff','#b8a1ff','sans',1.2,24),
   preset('고객 안내','#f1f8f5','#15342d','#127258','system',1,10)
@@ -267,10 +270,14 @@ function cssText(p){
   const vars=Object.entries(variables(p)).map(([k,v])=>'  '+k+': '+v+';').join('\n');
   return '/* '+p.name+' · 적용할 요소에 data-my-design 속성을 넣으세요. 글꼴 파일은 별도로 연결하세요. */\n[data-my-design] {\n'+vars+'\n  color: var(--my-text);\n  background-color: var(--my-bg);\n  font-family: var(--my-font);\n}\n';
 }
+function paperColors(p){
+  return colors.every(key=>p[key].toLowerCase()===presets[0][key]);
+}
 function instructions(p,creating=false){
   return [
     creating?'화면에 ‘'+p.name+'’ 디자인을 적용해 주세요. 인쇄할 때는 밝은 배경에서 읽히도록 조정하세요.':
     '첨부한 자료에 ‘'+p.name+'’ 디자인을 적용해 주세요. 내용과 수치, 출처는 그대로 두고 별도 사본을 만들어 주세요.',
+    paperColors(p)?'배경은 #f4f3ee, 본문은 #1a1a17입니다. 큰 핵심 숫자 아래에만 라임색 #d4f527 띠를 두고 글자는 짙게 유지하세요. 도표에는 올리브색 #556300을 한 곳에 쓰세요.':
     '배경은 '+p.background+', 일반 글자는 '+p.text+'입니다. '+p.accent+'은 24px 이상의 큰 글자나 핵심 도형 한 곳에만 쓰세요.',
     '강조색을 채운 버튼에는 '+ink(p.accent)+' 글자를 쓰세요. 색만으로 상태를 구분하지 말고 이름도 붙이세요.',
     '글꼴 우선순위는 '+fonts[p.font]+'입니다. 한국어 본문은 17px을 기준으로 하세요. 사용할 수 없는 글꼴은 대체 사실을 알려 주세요.',
@@ -318,6 +325,7 @@ function render(){
   get('warning').textContent='';
   if(error)return;
   current=p;
+  get("canvas").classList.toggle("paper-preview",paperColors(p));
   presetButtons.forEach((b,i)=>b.setAttribute('aria-pressed',fields.every(k=>presets[i][k]===p[k])));
   colors.forEach(k=>get(k+'Picker').value=p[k]);
   get('displayName').textContent=p.name;
@@ -407,6 +415,9 @@ window.getDesignCSS = (...args)=>{
     '--accent':p.accent,'--accent-mark':p.accent,'--accent-mark-ink':ink(p.accent),
     '--accent-text':correction(p.accent,p.background,4.5),'--accent-display':p.accent,'--accent-display-band':'transparent',
     '--accent-bg':mix(p.background,p.accent,.10),'--font-sans':fonts[p.font]};
+  if(paperColors(p))Object.assign(vars,{
+    '--accent-mark':'#d4f527','--accent-mark-ink':p.text,'--accent-display':p.text,'--accent-display-band':'#d4f527'
+  });
   for(let i=2;i<=9;i++){
     const tone=mix(p.text,p.background,Math.min(.85,(i-1)*.10));
     vars['--fg-'+i]=i<=6&&contrast(tone,p.background)<4.5?p.text:tone;

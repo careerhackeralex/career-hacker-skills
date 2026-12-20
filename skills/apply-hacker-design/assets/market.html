@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-theme="light" data-palette="paper">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -146,7 +146,7 @@ summary{padding:16px 0;cursor:pointer;font-weight:500}
 <body id="top">
 <header>
   <strong>한국 생두 수입 시장 분석　<span class="num">2019–2025</span></strong>
-  <nav aria-label="보고서 목차"><a href="#bridge">변동 분석</a><a href="#partners">공급선</a><a href="#budget">구매 예산</a><a href="#sources">원자료 ↓</a></nav>
+  <nav aria-label="보고서 목차"><a href="#bridge">변동 분석</a><a href="#partners">공급선</a><a href="#budget">구매 예산</a><a href="#sources">원자료 ↓</a><button type="button" class="palette-switch" aria-keyshortcuts="P">베이지</button></nav>
 </header>
 <main>
 <section id="trend">
@@ -208,7 +208,7 @@ summary{padding:16px 0;cursor:pointer;font-weight:500}
   </div>
   <p class="insight">베트남은 물량 기준으로 콜롬비아보다 169톤가량 많지만 수입액은 더 작습니다. 이 차이만으로 두 나라의 생두를 서로 대체할 수 있다고 판단하기는 어렵습니다.</p>
 </section>
-<section id="budget" data-theme="light">
+<section id="budget">
   <div class="between"><div class="meta"><span class="index">03</span>구매 예산 모의 계산 · 가정</div><button id="reset">기본값 복원</button></div>
   <h2>같은 물량을 들여오면 얼마가 필요할까요?</h2>
   <p>2025년 평균 수입단가를 출발점으로 삼았습니다. 구매량과 환율, 단가 변동률은 직접 바꿀 수 있는 가정입니다. 실제 견적을 받을 때 운송·보험 포함 범위와 세금, 국내 비용을 따로 확인하세요.</p>
@@ -395,5 +395,6 @@ el('download').onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 </script>
+<script src="palette.js"></script>
 </body>
 </html>

@@ -56,3 +56,19 @@
 @media(max-aspect-ratio:1/1){
  #setting[data-plot=fork] .atmosphere{transform:rotate(90deg);left:-45%;top:14%;opacity:.62}
 }
+
+/* On paper the light passes across the object, away from the copy. */
+:root[data-theme=light]:not([data-palette=custom]) #setting {
+  background:var(--bg);opacity:1;filter:none
+}
+:root[data-theme=light]:not([data-palette=custom]) #setting .atmosphere {mix-blend-mode:normal}
+:root[data-theme=light]:not([data-palette=custom]) #setting :is(.ridge,.field) {
+  filter:grayscale(1) invert(1);mix-blend-mode:multiply;opacity:.16
+}
+:root[data-theme=light]:not([data-palette=custom]) #setting .field{opacity:.04}
+:root[data-palette=paper] #setting:after {
+  display:block;opacity:.66;
+  background:repeating-linear-gradient(105deg,color-mix(in srgb,var(--fg) 2.4%,transparent) 0 1px,transparent 1px 7px);
+  mask-image:linear-gradient(90deg,black,transparent 95%)
+}
+:root[data-theme=light] #detail {background:radial-gradient(ellipse at center,var(--bg),var(--border-2))}

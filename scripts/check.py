@@ -57,7 +57,7 @@ def files():
                          "assets/fonts/PretendardVariable.woff2", "assets/fonts/OFL-Geist.txt",
                          "assets/fonts/OFL-Pretendard.txt", "assets/report.html", "assets/design.html",
                          "assets/slides.html", "assets/market.html", "assets/ambient.css",
-                         "assets/orbit.webp", "assets/silk.webp", "assets/atmosphere.js",
+                         "assets/orbit.webp", "assets/silk.webp", "assets/atmosphere.js", "assets/palette.js",
                          *(f"assets/{name}.webp" for name in module["MODELS"])):
                 item = folder / path
                 require(item.is_file() and not item.is_symlink(), path)

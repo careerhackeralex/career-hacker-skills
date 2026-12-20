@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +12,7 @@ nav{background:var(--surface-2);border-bottom:1px solid var(--border-3);padding:
 nav strong{font-weight:600;margin-right:auto;font-size:17px;letter-spacing:-.04em}
 button,select{color:var(--fg);font:inherit;letter-spacing:inherit;background-color:var(--surface-1);border-radius:40px;cursor:pointer;border:1px solid var(--border-3);padding:9px 14px}
 button:hover,select:hover{background-color:var(--surface-4)}select{--select-inset:16px;max-width:100%}
-.action{color:var(--accent-mark-ink);border:none;background:var(--accent-mark)}.action:hover{background:var(--accent-hover)}
+.action{color:var(--bg);border:none;background:var(--fg)}.action:hover{background:var(--fg-3)}
 iframe{flex:1;min-height:0;border:0;width:100%}
 dialog{background:var(--surface-2);color:var(--fg);width:min(92vw,680px);border:1px solid var(--border-3);border-radius:var(--r-xl);padding:24px}
 dialog::backdrop{background:var(--overlay-scrim)}h2{margin:0}header,footer{justify-content:space-between}
@@ -51,15 +51,13 @@ function choose(){
     frame.allowFullscreen=true;
     let page=item.html.replace("/* COMMON */",()=>find("#shared").textContent);
     if(themed&&theme)page=page.replace(/data-theme="(?:dark|light)"/,'data-theme="'+theme.mode+'"')
+      .replace('data-palette="paper"','data-palette="custom"')
       .replace("</head>",()=>"<style media='screen'>"+theme.css+"</style></head>");
     frame.srcdoc=page;
     modal.before(frame);
     if(editable)editors.set(item.title,frame);
   }
   frame.hidden=false;
-  area.value=theme&&item.customPrompt
-    ?item.customPrompt.replace("{{DESIGN}}",()=>theme.instructions)
-    :item.prompt;
   find("#hint").textContent=item.hint;
   find("#feedback").textContent="";
   document.title=item.title+" · 커리어해커 실습실";
@@ -77,14 +75,29 @@ find("#apply").onclick=()=>{
   choose();
 };
 find("#restore").onclick=()=>{theme=null;choose()};
-find("#request").onclick=()=>{modal.showModal();area.focus();area.select();area.scrollTop=0};
+function selectedPalette(){
+  return frame.contentDocument.documentElement.dataset.palette;
+}
+find("#request").onclick=()=>{
+  const item=examples[menu.selectedIndex];
+  const guide=item.file==="design" ? frame.contentDocument.querySelector("textarea").value : {
+    silver:"화면 디자인은 실버와 잉크 블루로 해 줘. 배경 #edf2f6, 본문 #142437, 강조 #225a95를 쓰고 핵심 한 곳만 짚어 줘.",
+    ink:"화면 디자인은 잉크와 라임으로 해 줘. 배경 #0a0a0a, 본문 #fafafa, 핵심 한 곳에만 #d4f527을 써 줘.",
+    custom:theme?.instructions
+  }[selectedPalette()];
+  area.value=guide&&item.customPrompt?item.customPrompt.replace("{{DESIGN}}",()=>guide):item.prompt;
+  modal.showModal();area.focus();area.select();area.scrollTop=0};
 find("#copy").onclick=async()=>{
   try{await navigator.clipboard.writeText(area.value);find("#feedback").textContent="복사했습니다."}
   catch{area.focus();area.select();find("#feedback").textContent="선택한 글을 직접 복사해 주세요."}
 };
 find("#save").onclick=()=>{
   const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([frame.srcdoc],{type:"text/html;charset=utf-8"}));
+  const palette=selectedPalette();
+  const html=["paper","silver","ink"].includes(palette)
+    ?frame.srcdoc.replace('data-theme="light" data-palette="paper"','data-theme="'+(palette==="ink"?"dark":"light")+'" data-palette="'+palette+'"')
+    :frame.srcdoc;
+  a.href=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));
   a.download=examples[menu.selectedIndex].file+".html";
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 };

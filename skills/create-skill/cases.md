@@ -2,7 +2,7 @@
 
 아래 요청을 복사해서 ChatGPT 새 대화에 넣어 보세요. 예시에서 바꾸고 싶은 말이 있으면 먼저 고쳐도 됩니다.
 
-[내 스킬 만들기 도구 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.3/builder.html)
+[내 스킬 만들기 도구 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.5.0/builder.html)
 
 ```text
 내가 반복해서 설명하는 일을 다음에도 쓸 수 있는 스킬로 만들어 줘.
@@ -37,6 +37,7 @@
 
 ## A correct output contains
 
+- 예시의 요청 번호와 날짜를 전부 바꿔도 중복, 충돌, 기한 경계를 같은 기준으로 분류하는지 확인합니다.
 - 재사용할 한 문장, 두 개의 파일, 적용 범위, 예외 처리와 예상 답이 있습니다.
 - 오늘을 포함하고 경계 조건을 정확히 구분합니다.
 - 실제로 실행하지 않은 검사는 통과라고 표시하지 않습니다.

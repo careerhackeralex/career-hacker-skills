@@ -10,7 +10,8 @@
 각각 얼마가 남는지 3월의 3,000만 원과 비교해 줘. 고정비는 반영하지 마.
 마지막에는 무료배송과 고객 1,000원 부담을 비교하는 실험을 제안해 줘.
 자료로 확인할 수 없는 인과관계는 단정하지 마. 발표자 노트는 장마다 두 문장씩 써 줘.
-검은 배경에 가장 중요한 숫자만 라임색으로 강조하고, 주문 조건을 눌러 바꿀 수 있게 해 줘.
+주문 조건을 눌러 바꿀 수 있게 해 줘.
+화면 디자인은 검은 배경에 가장 중요한 숫자만 라임색으로 강조해 줘.
 방향키로 넘길 수 있는 오프라인 HTML 파일 하나로 만들어 줘.
 
 가상 온라인몰 온기 로스터스의 자료야. 주문 한 건은 한 번 배송해.
@@ -24,7 +25,7 @@
 <details>
 <summary><strong>예시 답안 보기</strong></summary>
 
-[완성된 HTML 발표 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.2.0/slides.html)
+[완성된 HTML 발표 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.3.0/slides.html)
 
 1. 매출은 30% 늘었는데 왜 600만 원이 덜 남았을까요?
 2. 4월에는 늘어난 주문을 포함한 6,500건 전부에 회사가 배송비를 냈습니다.

@@ -1,5 +1,12 @@
 # 변경 기록
 
+## [0.3.0](https://github.com/careerhackeralex/career-hacker-skills/releases/tag/v0.3.0) · 2026-12-20
+
+- 디자인 편집기, 스킬 만들기, AI 비서 설정을 추가했습니다. 새 도구는 실습실과 개별 HTML에서 모두 열립니다.
+- `create-meeting-actions`를 `create-meeting-minutes`로 바꿨습니다. 회의에서 나온 결정과 이유, 미정인 일, 실제 약속을 구분합니다.
+- `create-morning-plan`의 아침 계획 예시를 `setup-chief-of-staff`로 옮겼습니다. 실제 연결이나 정기 실행은 포함하지 않습니다.
+- `write-quote-followup`과 `check-invoice-payments`를 제외했습니다. [기존 설치본 업데이트](maintaining.md)에서 바뀐 폴더를 확인하세요.
+
 ## [0.2.0](https://github.com/careerhackeralex/career-hacker-skills/releases/tag/v0.2.0) · 2026-12-20
 
 - 발표와 보고서의 기본 형식을 오프라인 HTML로 바꿨습니다. 0.1.0 파일은 이전 버전에서 계속 받을 수 있습니다.

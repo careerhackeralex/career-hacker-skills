@@ -8,12 +8,16 @@ Codex나 Claude Code로 프로젝트를 관리한다면 아래에서 사용하�
 
 | 도구 | 프로젝트에 넣을 폴더 | 발표 자료를 요청할 때 |
 |---|---|---|
-| [Codex용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.2.0/codex.zip) | `.agents/skills/` | `$create-work-slides` 다음에 메모 입력 |
-| [Claude Code용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.2.0/claude-code.zip) | `.claude/skills/` | `/create-work-slides` 다음에 메모 입력 |
+| [Codex용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.3.0/codex.zip) | `.agents/skills/` | `$create-work-slides` 다음에 메모 입력 |
+| [Claude Code용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.3.0/claude-code.zip) | `.claude/skills/` | `/create-work-slides` 다음에 메모 입력 |
 
 1. 빈 연습용 프로젝트에서 압축을 풉니다. 맥에서는 ⌘ + Shift + 마침표로 숨겨진 폴더를 볼 수 있습니다.
 2. 지침을 먼저 읽고 필요한 업무 폴더만 실제 프로젝트의 같은 경로로 옮깁니다. 같은 이름이 있다면 별도로 백업하고 차이를 확인하세요. 기존 폴더 전체를 덮어쓰지 마세요.
 3. 프로젝트에서 새 대화를 열고 예시로 시험합니다. 목록에 나타나지 않으면 지침을 붙여 넣어도 됩니다. 삭제하려면 추가한 업무 폴더만 빼세요.
+
+## 0.2에서 업그레이드할 때
+
+기존 설치본은 자동으로 바뀌지 않습니다. 직접 수정한 폴더를 먼저 백업하세요. 회의 후속 업무는 회의록 정리로, 아침 계획은 AI 비서 설정으로 옮겼습니다. 새 실습을 확인한 뒤 [변경 기록](changes.md)에 나온 이전 네 폴더만 프로젝트 밖으로 옮기면 됩니다. 개인 설정과 업무 자료를 공개 저장소에 올리지 마세요.
 
 ## 발표와 보고서를 만드는 네 가지 스킬
 
@@ -36,13 +40,13 @@ Python 3.10 이상에서 외부 패키지 없이 저장소 최상위에서 실�
 python3 scripts/check.py
 ```
 
-여덟 폴더의 구성, 지침과 예제의 필수 항목, README와 실습 문장의 일치, 상대 경로, 견적 일수 계산, ZIP 안의 파일과 재현성을 확인합니다. 모델을 호출하지 않습니다. [사람이 판단할 항목](spec.md)은 별도로 점검합니다.
+여덟 폴더의 구성, 지침과 예제의 필수 항목, README와 실습 문장의 일치, 상대 경로, 주문 수에 따른 금액 차이, ZIP 안의 파일과 재현성을 확인합니다. 모델을 호출하지 않습니다. [사람이 판단할 항목](spec.md)은 별도로 점검합니다.
 
 ## 새 버전을 낼 때
 
 1. 호환되는 설명·오류 수정은 마지막 숫자, 업무 추가는 가운데 숫자를 올립니다. 기존에 쓰던 이름이나 필수 입력을 바꾸면 이전 방법과 새 방법을 함께 안내합니다. 0.x에서는 호환성이 깨지는 변경에도 가운데 숫자를 올리고 변경 기록에 표시합니다.
 2. [변경 기록](changes.md)과 다운로드 링크를 고칩니다. 새 업무를 넣을 때는 검사 목록과 파일 수, 표지 설명도 바꿉니다.
-3. `python3 scripts/check.py dist`로 새 폴더에 HTML 5개와 ZIP 두 개, SHA256SUMS를 만듭니다. 기존 폴더는 덮어쓰지 않습니다.
+3. `python3 scripts/check.py dist`로 새 폴더에 HTML 8개와 ZIP 두 개, SHA256SUMS를 만듭니다. 기존 폴더는 덮어쓰지 않습니다.
 4. HTML의 주석, 숨겨진 표, 발표자 노트와 인쇄 결과를 확인합니다. 배포 폴더에서 SHA256SUMS를 대조합니다.
 5. 검토한 커밋에 버전 태그를 붙이고 릴리스를 만듭니다. 로그아웃 상태에서 다시 내려받아 파일과 체크섬을 대조합니다. 이미 공개한 파일을 교체할 때는 새 버전을 냅니다.
 

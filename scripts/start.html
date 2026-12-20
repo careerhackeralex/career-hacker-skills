@@ -18,29 +18,63 @@ dialog{background:var(--surface-2);color:var(--fg);width:min(92vw,680px);border:
 dialog::backdrop{background:var(--overlay-scrim)}h2{margin:0}header,footer{justify-content:space-between}
 textarea{padding:16px;border:1px solid var(--border-3);border-radius:var(--r-md);background:var(--bg);width:100%;color:var(--fg);height:44dvh;font:400 17px/1.6 var(--font-sans);margin:0 0 14px}
 #hint{color:var(--fg-3)}#feedback{flex:1}
-@media(max-width:800px){nav strong{display:none}nav{gap:6px;padding:6px}nav button,nav select{font-size:13px;padding-block:9px}nav button{padding-inline:9px}nav select{flex:1;min-width:0;--select-inset:10px}dialog{padding:16px}}
+@media(max-width:800px){nav strong{display:none}nav{gap:6px;padding:6px}nav button,nav select{font-size:13px;padding-block:9px}nav button{padding-inline:9px}nav select{flex:1;min-width:133px;--select-inset:10px}dialog{padding:16px}}
 </style>
 </head>
 <body>
-<nav aria-label="실습 선택"><strong>Career Hacker Skills</strong><select aria-label="실습 고르기"></select><button id="save">예시 저장</button><button class="action" id="request">요청 문장 보기</button></nav>
-<iframe title="실습 예시" allow="fullscreen" allowfullscreen></iframe>
+<nav aria-label="실습 선택"><strong>Career Hacker Skills</strong><select aria-label="실습 고르기"></select><button id="apply" hidden>발표·보고서에 적용</button><button id="restore" hidden>기본 디자인 복원</button><button id="save">예시 저장</button><button class="action" id="request">요청 문장 보기</button></nav>
+
 <dialog><header><h2>새 대화에 붙여 넣으세요</h2><form method="dialog"><button>닫기</button></form></header><p id="hint"></p><textarea aria-label="복사할 요청 문장" readonly></textarea><footer><span role="status" id="feedback"></span><button class="action" id="copy">문장 복사</button></footer></dialog>
 <script id="data" type="application/json">PAYLOAD</script>
 <script>
 const examples=JSON.parse(document.getElementById("data").textContent);
 const find=q=>document.querySelector(q);
-const menu=find("select"),frame=find("iframe"),modal=find("dialog"),area=find("textarea");
+const menu=find("select"),modal=find("dialog"),area=find("textarea");
 examples.forEach((item,i)=>menu.add(new Option((i+1)+"　"+item.title,i)));
+let frame,theme=null;
+const editors=new Map();
 function choose(){
   const item=examples[menu.selectedIndex];
-  frame.srcdoc=item.html.replace("/* COMMON */",()=>find("#shared").textContent);
-  frame.title=item.title;
-  area.value=item.prompt;
+  const editable=["customize","builder","assistant"].includes(item.file);
+  const themed=["slides","report"].includes(item.file);
+  find("#apply").hidden=item.file!=="customize";
+  find("#restore").hidden=!theme||!themed;
+  find("#save").textContent=editable?"도구 저장":"예시 저장";
+  if(frame){
+    if(editors.has(frame.title))frame.hidden=true;
+    else frame.remove();
+  }
+  frame=editors.get(item.title);
+  if(!frame){
+    frame=document.createElement("iframe");
+    frame.title=item.title;
+    frame.allowFullscreen=true;
+    let page=item.html.replace("/* COMMON */",()=>find("#shared").textContent);
+    if(themed&&theme)page=page.replace("</head>",()=>"<style media='screen'>"+theme.css+"</style></head>");
+    frame.srcdoc=page;
+    modal.before(frame);
+    if(editable)editors.set(item.title,frame);
+  }
+  frame.hidden=false;
+  area.value=theme&&item.customPrompt
+    ?item.customPrompt.replace("{{DESIGN}}",()=>theme.instructions)
+    :item.prompt;
   find("#hint").textContent=item.hint;
   find("#feedback").textContent="";
   document.title=item.title+" · 커리어해커 실습실";
 }
 menu.onchange=choose;
+find("#apply").onclick=()=>{
+  const css=frame.contentWindow.getDesignCSS?.();
+  if(!css||/[<>]|url\s*\(|@import/i.test(css)){
+    alert("색상 값과 명암비를 확인한 뒤 다시 적용하세요.");
+    return;
+  }
+  theme={css,instructions:frame.contentWindow.getDesignInstructions()};
+  menu.selectedIndex=0;
+  choose();
+};
+find("#restore").onclick=()=>{theme=null;choose()};
 find("#request").onclick=()=>{modal.showModal();area.focus();area.select();area.scrollTop=0};
 find("#copy").onclick=async()=>{
   try{await navigator.clipboard.writeText(area.value);find("#feedback").textContent="복사했습니다."}

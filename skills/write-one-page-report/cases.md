@@ -7,7 +7,7 @@
 첫 두 문장에 추천과 이유를 쓰고 3월 금액 회복과 4월 금액 유지 기준을 구분해.
 고정비 자료가 없다는 점을 밝히고, 주문 증가의 원인은 확인할 수 없다고 밝혀 줘.
 고객 부담액과 주문 수를 직접 바꾸면 계산 결과와 판단이 같이 달라지게 해 줘.
-따뜻한 종이색 배경과 짙은 올리브색 강조를 써 줘.
+화면 디자인은 따뜻한 종이색 배경과 짙은 올리브색 강조를 써 줘.
 A4 한 쪽에 인쇄할 수 있게 오프라인 HTML 파일 하나로 만들어 줘.
 
 가상 온라인몰 온기 로스터스의 자료야. 주문 한 건은 한 번 배송해.
@@ -21,7 +21,7 @@ A4 한 쪽에 인쇄할 수 있게 오프라인 HTML 파일 하나로 만들어 
 <details>
 <summary><strong>예시 답안 보기</strong></summary>
 
-[한 장 보고서 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.2.0/report.html)　·　[별도 실습용 한국 생두 수입 시장 보고서 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.2.0/market.html)
+[한 장 보고서 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.3.0/report.html)　·　[별도 실습용 한국 생두 수입 시장 보고서 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.3.0/market.html)
 
 무료배송과 1,000원 배송을 일부 방문자에게 먼저 시험해 보세요. 광고비가 4월과 같을 때 배송비를 1,000원씩 받아도 주문이 56건만 줄면 3월에 남긴 금액에 못 미칩니다.
 

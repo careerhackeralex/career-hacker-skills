@@ -1,18 +1,18 @@
 """Check public exercises and build deterministic project-local skill bundles."""
-from datetime import date
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
 import re
+import json
 import sys
 import runpy
-from practice import practice
+from practice import practice, TOOLS, standalone_tool
 from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = ("create-work-slides", "write-one-page-report", "create-meeting-actions",
-         "create-morning-plan", "write-quote-followup", "check-invoice-payments",
-         "edit-work-writing", "apply-hacker-design")
+NAMES = ("create-work-slides", "write-one-page-report", "edit-work-writing",
+         "apply-hacker-design", "create-skill", "setup-chief-of-staff",
+         "create-meeting-minutes", "customize-design-system")
 HOSTS = {"codex": ".agents", "claude-code": ".claude"}
 
 
@@ -35,6 +35,9 @@ def files():
         folder = skills / name
         design = name == "apply-hacker-design"
         expected = {"SKILL.md", "cases.md"}
+        if name == "setup-chief-of-staff":
+            expected.add("sources.md")
+            out[name + "/sources.md"] = read(folder / "sources.md").encode()
         if design:
             expected.update(("assets", "scripts"))
         require(not folder.is_symlink() and {f.name for f in folder.iterdir()} == expected, name)
@@ -89,20 +92,6 @@ def examples(data):
     for name in NAMES[:2]:
         prompt = data[name + "/cases.md"].decode().split("```text\n")[1].split("```")[0]
         require(prompt in intro and all(x in prompt for x in ("6,500건", "5,000건", "2,800만 원", "HTML")), name)
-    case = data[NAMES[4] + "/cases.md"].decode()
-    rows = re.findall(r"^([A-F]) / (\S+) / (\S+)$", case, re.M)
-    result = {}
-    for key, sent, state in rows:
-        if state in ("수신거부", "회신완료"):
-            status = "제외"
-        elif sent == "미상":
-            status = "확인"
-        else:
-            days = (date(2026, 4, 15) - date.fromisoformat(sent)).days
-            status = "초안" if days > 7 else "대기"
-        result[key] = status
-        require(f"| {key} | {status} |" in case, key)
-    require(len(rows) == 6 and result == dict(A="초안", B="대기", C="대기", D="제외", E="제외", F="확인"), "quotes")
     for path in ROOT.rglob("*.md"):
         if ".git" in path.parts:
             continue
@@ -123,7 +112,18 @@ if __name__ == "__main__":
     module = runpy.run_path(str(ROOT / "skills/apply-hacker-design/scripts/standalone.py"))
     builds = {page + ".html": module["bundle"](page) for page in module["PAGES"]}
     shared = "\n".join(re.findall(r'<style id="(?:fonts|tokens)">(.*?)</style>', builds["design.html"].decode(), re.S))
+    for key in TOOLS:
+        builds[key + ".html"] = standalone_tool(key, shared)
     builds["start.html"] = practice(shared)
+    require(len(builds) == 8, "offline pages")
+    workbook = builds["start.html"].decode()
+    entries = json.loads(workbook.split('<script id="data" type="application/json">')[1].split('</script>')[0])
+    for entry in entries[:2]:
+        text = entry.get("customPrompt", "")
+        require("{{DESIGN}}" in text and not any(word in text for word in ("라임색", "올리브색"))
+                and "6,500건" in text and "HTML" in text, entry["file"] + " custom prompt")
+    for link in re.findall(r"/releases/download/[^/]+/([a-z-]+[.]html)", read(ROOT / "README.md")):
+        require(link in builds, link)
     for name, content in builds.items():
         require(content.count(b"data:font/woff2;base64,") == 3, name)
         require(b'<link rel="stylesheet"' not in content and b'<script src=' not in content, name)
@@ -140,4 +140,4 @@ if __name__ == "__main__":
         dest.mkdir(exist_ok=False)
         for filename, body in builds.items():
             (dest / filename).write_bytes(body)
-    print("OK · 8 skills, 9 exercises, 5 offline pages, 2 reproducible ZIPs")
+    print("OK · 8 skills, 9 exercises, 8 offline pages, 2 reproducible ZIPs")

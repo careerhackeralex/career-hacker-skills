@@ -1,6 +1,6 @@
 # 내 색으로 디자인 바꾸기
 
-아래 글을 새 대화에 넣어 보세요. [디자인 편집기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.3/customize.html)에서 직접 바꿔도 됩니다.
+아래 글을 새 대화에 넣어 보세요. [디자인 편집기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.5.0/customize.html)에서 직접 바꿔도 됩니다.
 
 ```text
 내가 만드는 발표와 보고서에서 다시 쓸 디자인 시스템을 만들어 줘.
@@ -26,6 +26,7 @@
 
 ## A correct output contains
 
+- 베이지를 저장한 뒤 실버를 적용하고 원래 파일을 다시 여세요. 배경, 강조색, 간격과 모서리가 처음 값으로 돌아와야 합니다.
 - 처음 제시한 값과 보정한 값, 그 차이가 필요한 이유가 보입니다.
 - 기본 테마를 보존하고 새 테마를 다시 쓸 수 있습니다.
 - 명암비와 글자 크기, 입력한 값이 유지되는지 확인했습니다.

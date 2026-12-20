@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-theme="light" data-palette="paper">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,8 +41,8 @@ figcaption { font-size: 15px }
 figcaption span { font-size: 13px; color: var(--fg-3) }
 .metric { margin: 40px 0; font-weight: 500 }
 .metric b {
-  display: table; margin-top: 12px; padding: 0 .08em .04em 0; background: var(--accent-display-band);
-  color: var(--accent-display); font: 600 clamp(72px,12vw,156px)/1 var(--font-mono); letter-spacing: -.08em;
+  display: table; margin-top: 12px; padding: 0 .08em .04em 0; background:linear-gradient(transparent 60%,var(--accent-display-band) 60% 92%,transparent 92%);
+  color: var(--accent-display); font: 600 clamp(72px,12vw,156px)/1 var(--font-mono); letter-spacing: -.055em;
 }
 [data-theme="light"] .metric b { padding-left: .04em }
 .orders { border-top: 1px solid var(--border-3); padding-top: 16px; font-size: 15px; color: var(--fg-3) }
@@ -89,15 +89,16 @@ textarea { width: 100%; height: min(44vh,360px); padding: 16px; background: var(
 <header>
   <strong>Career Hacker Skills</strong>
   <div class="options" role="group" aria-label="테마 선택">
-    <button data-mode="dark" aria-pressed="true">어두운 화면</button>
-    <button data-mode="light" aria-pressed="false">밝은 종이</button>
+    <button data-mode="paper" aria-pressed="true">베이지</button>
+    <button data-mode="silver" aria-pressed="false">실버</button>
+    <button data-mode="ink" aria-pressed="false">잉크</button>
   </div>
 </header>
 <main>
   <div class="hero">
     <div>
       <h1>커리어해커 <br>디자인 시스템</h1>
-      <p>위에서 테마를 바꿔 가며 매출 증가율이 어떻게 보이는지 비교해 보세요. 마음에 드는 테마의 디자인 지침을 복사해 AI에 보낼 요청에 붙여 넣으세요.</p>
+      <p>위에서 테마를 바꿔 가며 주문 증가율이 어떻게 보이는지 비교해 보세요. 마음에 드는 테마의 디자인 지침을 복사해 AI에 보낼 요청에 붙여 넣으세요.</p>
       <div class="actions">
         <button class="primary" id="copy">디자인 지침 복사</button>
         <button class="preview">지침 보기</button>
@@ -105,7 +106,7 @@ textarea { width: 100%; height: min(44vh,360px); padding: 16px; background: var(
     </div>
     <figure class="bg-grid">
       <figcaption class="pair"><strong>온기 로스터스</strong><span>가상 온라인몰 예시</span></figcaption>
-      <div class="metric">지난달 대비 매출 <b>+30%</b></div>
+      <div class="metric">지난달 대비 주문 수 <b>+30%</b></div>
       <div class="orders pair">주문 수 <strong><span>5,000</span>건 → <span>6,500</span>건</strong></div>
     </figure>
   </div>
@@ -113,7 +114,7 @@ textarea { width: 100%; height: min(44vh,360px); padding: 16px; background: var(
     <div>
       <div class="index">01 / COLOR</div>
       <h2 class="h1">강조색은 한 곳에만</h2>
-      <p>매출 증가율을 먼저 보여 주려고 주문 수는 본문과 같은 색으로 썼습니다.</p>
+      <p>주문 증가율을 먼저 보여 주려고 주문 수는 본문과 같은 색으로 썼습니다.</p>
     </div>
     <div>
       <dl class="palette">
@@ -168,15 +169,16 @@ const feedback = document.querySelector('#status');
 let timeout;
 
 function setMode(mode) {
-  root.dataset.theme = mode;
+  root.dataset.palette = mode;
+  root.dataset.theme = mode === "ink" ? "dark" : "light";
   modes.forEach(button => button.setAttribute('aria-pressed', String(mode === button.dataset.mode)));
   const styles = getComputedStyle(root);
   const color = key => styles.getPropertyValue('--' + key).trim().toUpperCase();
   document.querySelectorAll('[data-token]').forEach(el => el.textContent = color(el.dataset.token));
-  const light = mode === 'light';
-  const name = light ? '밝은 종이' : '어두운 화면';
-  const accent = light
-    ? '라임색 ' + color('accent-mark') + '으로 밑바탕을 칠하고 그 위에 짙은 글씨로 씁니다. 작은 강조 글씨에는 올리브색 ' + color('accent-text') + '을 씁니다.'
+  const name = {paper:"커리어해커 베이지",silver:"실버와 잉크 블루",ink:"잉크와 라임"}[mode];
+  const accent = mode === "paper"
+    ? '핵심 숫자 아래에 라임색 ' + color('accent-mark') + ' 띠를 깔고 글자는 ' + color('fg') + '으로 씁니다. 작은 글씨와 도표는 올리브색 ' + color('accent-text') + '을 씁니다.'
+    : mode === "silver" ? '강조할 수치나 도표 한 곳에 잉크 블루 ' + color('accent-text') + '을 씁니다.'
     : '어두운 배경 위에 라임색 ' + color('accent-text') + '으로 핵심 숫자를 씁니다.';
   document.querySelector('#accent').textContent = accent;
   document.querySelector('#choice').textContent = name + ' 테마';
@@ -184,9 +186,7 @@ function setMode(mode) {
   promptBox.value = [
     '내 자료에 커리어해커 디자인 시스템의 ‘' + name + '’ 테마를 적용해 줘. 원문의 수치와 단위, 조건은 그대로 유지해 줘.',
     '배경은 ' + color('bg') + ', 본문은 ' + color('fg') + ', 설명은 ' + color('fg-3') + '으로 해 줘. 카드가 필요하면 배경은 ' + color('surface-1') + ', 테두리는 ' + color('border-2') + '으로 해 줘.',
-    '화면마다 가장 중요한 숫자나 문구 한 곳만 강조해 줘. ' + (light
-      ? '라임색 ' + color('accent-mark') + ' 바탕 위에 ' + color('accent-mark-ink') + ' 글씨를 써 줘. 작은 글씨만 강조할 때는 올리브색 ' + color('accent-text') + '을 써 줘.'
-      : '강조할 글씨에만 라임색 ' + color('accent-text') + '을 써 줘.'),
+    '가장 중요한 숫자나 문구 한 곳만 강조해 줘. ' + accent,
     '한글은 Pretendard Variable, 영문은 Geist, 표의 숫자는 Geist Mono를 써 줘. 한글 본문은 17px, 제목은 28px에 굵기 600으로 해 줘.',
     '간격은 4px 단위로 맞춰 줘. 제목과 설명은 8px, 설명과 버튼은 16px 띄워 줘. 버튼이 있다면 양끝을 둥글게 하고 가장 중요한 버튼 하나에만 배경색을 채워 줘.'
   ].join('\n');
@@ -215,7 +215,9 @@ async function copyGuide() {
 modes.forEach(button => button.onclick = () => setMode(button.dataset.mode));
 document.querySelectorAll('.primary').forEach(button => button.onclick = copyGuide);
 document.querySelectorAll('.preview').forEach(button => button.onclick = () => preview(false));
-setMode(root.dataset.theme);
+window.addEventListener("palettechange",()=>setMode(root.dataset.palette));
+setMode(root.dataset.palette);
 </script>
+<script src="palette.js"></script>
 </body>
 </html>

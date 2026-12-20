@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-theme="light" data-palette="paper">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +13,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:var(--fw-medium) 17px/1.
 main{width:min(100%,177.77dvh);margin:auto;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;container-type:inline-size}
 header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:1em}
 header,footer{margin-inline:5.5%;font-size:clamp(12px,1.25cqw,24px);color:var(--fg-3)}
-header{padding-block:1em;border-bottom:1px solid var(--border-3)}
+header{padding-block:1em}
 header strong{color:var(--fg);font-weight:600}header strong:before{content:"";display:inline-block;height:.72em;width:.72em;margin-right:.75em;background:currentColor;transform:rotate(-12deg)}
 header span{margin-left:auto}
 section{margin-inline:5.5%;min-height:42cqw;display:grid;align-content:center;gap:3.6cqw}
@@ -25,7 +25,7 @@ p{font-size:clamp(16px,1.68cqw,36px);color:var(--fg-2)}
 .left{display:grid;gap:1.6cqw}
 .split{display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:5cqw}
 small{display:block;color:var(--fg-3);font-size:clamp(13px,1.28cqw,30px)}
-footer{border-top:1px solid var(--border-3);padding-block:1.2em}
+footer{padding-block:1.2em}
 nav{gap:.5em}button,select{font:inherit;letter-spacing:inherit;background-color:var(--surface-2);color:var(--fg);border:1px solid var(--border-3);border-radius:var(--r-full);padding:.55em 1em;cursor:pointer}
 select{min-width:0;max-width:32%;--select-inset:1em}
 button:disabled{opacity:.4;cursor:default}button:not(:disabled):hover,select:hover{background-color:var(--surface-4)}
@@ -56,7 +56,7 @@ figure{margin:0}
 .step b::after{content:"";position:absolute;left:100%;width:24%;top:0;border-top:1px dashed var(--fg-5)}
 .minus b{background:repeating-linear-gradient(-45deg,var(--surface-3),var(--surface-3) 4px,var(--fg-4) 4px,var(--fg-4) 6px);transform-origin:top}
 .minus b::after{top:100%}
-.step:last-child b{background:var(--accent-mark)}.step:last-child b:after{display:none}
+.step:last-child b{background:var(--accent-text)}.step:last-child b:after{display:none}
 .step strong,.step span{position:absolute;width:100%;text-align:center}
 .step strong{bottom:calc(var(--bottom) + var(--height) + .3em);font-size:2.03cqw}
 .step span{top:106%;font-size:1.5cqw}
@@ -184,6 +184,40 @@ main{position:relative}
 @media screen and (min-aspect-ratio:1/1) and (max-height:520px){
  .trial .dock{height:10cqw}
 }
+
+/* Keep the renderer, print view and presenter controls independent of the accent. */
+.cover h1 em{color:var(--accent-display);background:linear-gradient(transparent 60%,var(--accent-display-band) 60% 92%,transparent 92%);white-space:nowrap}
+[data-theme=light] .mesh img{filter:drop-shadow(6px 17px 16px color-mix(in srgb,var(--fg) 17%,transparent))}
+[data-theme=light] .ledger tfoot *{color:var(--fg)}
+[data-theme=light] .ledger td,[data-theme=light] .ledger th{border-color:var(--border-1)}
+.ledger tbody tr:nth-child(4) td:last-child{color:var(--accent-text);font-weight:600}
+.bridge h1 em,.trial h1 em,.experiment h1 em{color:inherit}
+.flow{background:none}
+.step:last-child b{background:var(--fg-2)}
+.step:last-child em{color:var(--fg-2)}
+.step.minus b{background:repeating-linear-gradient(-45deg,var(--accent-bg) 0 3px,var(--accent-text) 3px 5px)}
+.step.minus strong{color:var(--accent-text)}
+header .palette-switch{font-size:inherit}
+header #motion{border:none}
+footer button,footer select,footer nav button{background-color:transparent;border:0;padding-inline:.5em}
+footer select{--select-inset:.5em}
+footer button:enabled:hover{background:var(--surface-2)}
+footer nav button{color:var(--fg-2)}
+#count{font:500 1em var(--font-mono)}
+@media screen and (min-aspect-ratio:1/1){
+ header,section,footer{margin-inline:7%}
+ header,footer{font-size:clamp(14px,1.16cqw,23px)}
+ section h1,.ledger h1,.bridge h1,.trial h1,.experiment h1{font-weight:550;font-size:3.69cqw;letter-spacing:-.05em}
+ .cover h1{font-size:5cqw;line-height:1.2}
+ .ledger .split{gap:5%}
+ .ledger table{font-size:1.5cqw}
+}
+@media screen and (max-aspect-ratio:1/1){
+ header{gap:.6em;font-size:clamp(12px,3.3vw,16px)}
+ header span:first-of-type{display:none}
+ header span:nth-of-type(2){margin-left:auto!important}
+ header .palette-switch{padding-inline:0}
+}
 </style>
 </head>
 <body>
@@ -191,7 +225,7 @@ main{position:relative}
 <div class="ridge"></div><div class="field"></div>
 </div>
 <main>
-<header><strong>온기 로스터스</strong><span>온라인몰 월간 리뷰</span><span style="margin:0">가상 사례</span><button id="motion" type="button" aria-label="배경 움직임 멈추기"></button></header>
+<header><strong>온기 로스터스</strong><span>온라인몰 월간 리뷰</span><span style="margin:0">가상 사례</span><button type="button" class="palette-switch" aria-keyshortcuts="P">베이지</button><button id="motion" type="button" aria-label="배경 움직임 멈추기"></button></header>
 <div class="stage-window" aria-hidden="true"><div id="stage">
  <div class="camera"><div class="mesh">
   <div data-model="coffee"><img alt="" src="coffee.webp"></div>
@@ -220,7 +254,7 @@ main{position:relative}
 <section aria-label="매출과 손익" class="cover">
 <div>
 <div class="eyeline">3월과 4월 판매 기록</div>
-<h1>매출은 늘었는데<br>왜 <em>600만 원</em>이<br>덜 남았죠?</h1>
+<h1>매출은 늘었는데<br>왜 <em>600만 원</em><br>덜 남았을까요?</h1>
 <p>4월 매출은 30% 늘고 배송비는 회사가 냈습니다.</p>
 </div>
 <div class="dock" data-object="coffee" data-zoom aria-label="커피 원두 봉투 확대" data-pose="-8"></div>
@@ -463,5 +497,6 @@ if (!reduced.matches) {
   frame(true);
 }
 </script>
+<script src="palette.js"></script>
 </body>
 </html>

@@ -75,7 +75,44 @@
    }
    ctx.restore()
  }
+ // Three softly folded edges. Their origin follows the object or the chart margin.
+ const lighting = {
+   opening:[1560,480,800,790,0], dial:[328,553,405,405,.42],
+   vault:[1070,1490,1260,725,-.16], trace:[250,-675,1080,915,.08],
+   fork:[400,495,790,440,.26], show:[460,610,510,540,-.6],
+   encore:[1420,140,635,718,-.8]
+ };
+ function daylight(key,t,fade){
+   const [x,y,w,h,angle]=lighting[key]||lighting.opening;
+   const cool=document.documentElement.dataset.palette==="silver";
+   const shade=cool?"69,97,134":"99,85,58";
+   const chart=key==="vault"||key==="trace";
+   ctx.save();
+   ctx.globalCompositeOperation="source-over";
+   ctx.globalAlpha=fade*(chart?.56:1);
+   ctx.translate(x+36*sin(t*.34),y+31*cos(t*.32));
+   ctx.rotate(angle+.055*sin(t*.41));
+   ctx.scale(w,h);
+   const fill=(g)=>{ctx.fillStyle=g;ctx.fillRect(-6,-6,12,12)};
+   const nx=key==="opening"?-.46:.05;
+   const pool=ctx.createRadialGradient(nx,.21,0,nx,.21,1.2);
+   pool.addColorStop(0,rgb(shade,.17));pool.addColorStop(1,rgb(shade,0));fill(pool);
+   for(let i=0;i<3;i++){
+     const r=1-i*(.083+.009*sin(.52*t));
+     const band=ctx.createRadialGradient(0,0,r-.145,0,0,r+.1);
+     band.addColorStop(0,rgb(shade,0));
+     band.addColorStop(.586,rgb(shade,.052-i*.012));
+     band.addColorStop(.594,"rgba(255,255,255,.32)");
+     band.addColorStop(1,"rgba(255,255,255,0)");fill(band)
+   }
+   const sweep=ctx.createLinearGradient(-1.2+sin(t*.49)*.43,0,.68+sin(t*.49)*.43,.68);
+   sweep.addColorStop(0,"rgba(255,255,255,0)");
+   sweep.addColorStop(.6,"rgba(255,255,255,.5)");
+   sweep.addColorStop(1,"rgba(255,255,255,0)");fill(sweep);
+   ctx.restore()
+ }
  function draw(plot,t,fade) {
+   if(document.documentElement.dataset.theme==="light") return daylight(plot,t,fade);
    if(fade<=0)return;
    const chart=plot==="vault"||plot==="trace";
    ctx.globalCompositeOperation="lighter";
@@ -193,6 +230,7 @@
    if(next!==plot){old=plot;plot=next;since=now;host.dataset.plot=plot;sync()}
  };
  if(button)button.addEventListener('click',()=>{paused=!paused;sync()});
+ window.addEventListener("palettechange",sync);
  document.addEventListener('visibilitychange',sync);reduce.addEventListener('change',sync);
  window.addEventListener('resize',size);size()
 })();

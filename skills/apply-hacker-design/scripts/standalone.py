@@ -62,10 +62,11 @@ MODELS = ("coffee", "truck", "rails", "left", "right", "profit", "tilt13",
 
 def embed_scene(html):
     tag = '<link rel="stylesheet" href="ambient.css">'
-    script = '<script src="atmosphere.js"></script>'
-    if script in html:
-        source = (ASSETS / "atmosphere.js").read_text(encoding="utf-8")
-        html = html.replace(script, f"<script>{source}</script>")
+    for filename in ("atmosphere.js", "palette.js"):
+        script = f'<script src="{filename}"></script>'
+        if script in html:
+            source = (ASSETS / filename).read_text(encoding="utf-8")
+            html = html.replace(script, f"<script>{source}</script>")
     for name in MODELS:
         src = f'src="{name}.webp"'
         if src in html:

@@ -45,6 +45,16 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(bundle('slides').count(b'data:image/webp;base64,'), 20)
         self.assertNotIn(b'data:image/webp;base64,', bundle('report'))
 
+    def test_palette_is_shared_by_offline_examples(self):
+        bundle = runpy.run_path(str(SCRIPT))['bundle']
+        for name in ("slides", "report", "design", "market"):
+            with self.subTest(name=name):
+                page = bundle(name).decode()
+                self.assertIn('data-theme="light" data-palette="paper"', page)
+                self.assertIn('data-palette="silver"', page)
+                self.assertIn('new Event("palettechange")', page)
+                self.assertNotIn('src="palette.js"', page)
+
     def test_R5_customer_csv(self):
         with tempfile.TemporaryDirectory() as folder:
             csv = Path(folder) / '공급처.csv'

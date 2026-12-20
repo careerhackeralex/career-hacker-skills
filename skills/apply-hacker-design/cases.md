@@ -4,10 +4,10 @@
 
 ```text
 아래 내용을 한 화면짜리 HTML로 디자인해 줘.
-배경은 #0a0a0a, 본문은 #fafafa, 핵심 수치만 #D4F527로 보여 줘.
+커리어해커 베이지로 시작해 줘. 배경 #f4f3ee, 본문 #1a1a17, 작은 강조 글자 #556300을 써 줘.
 한글은 Pretendard Variable, 영문은 Geist, 짧은 숫자는 Geist Mono를 써 줘.
 간격은 4px 단위로, 본문은 17px로 맞춰 줘.
-밝은 테마로 바꾸면 종이색 #f4f3ee에 본문 #1a1a17, 강조 글자 #556300을 써 줘.
+실버와 잉크 블루(#edf2f6, #142437, #225a95), 잉크와 라임(#0a0a0a, #fafafa, #d4f527)도 비교하게 해 줘.
 마우스 없이도 전환할 수 있어야 해.
 
 가상 온라인몰의 주문은 3월 5,000건, 4월 6,500건으로 30% 늘었어.
@@ -16,7 +16,7 @@
 <details>
 <summary><strong>예시 답안 보기</strong></summary>
 
-[두 테마를 직접 바꿔 보고 지침 복사하기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.3/design.html)
+[세 테마를 직접 바꿔 보고 지침 복사하기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.5.0/design.html)
 
 **+30%**가 먼저 읽히고, 비교할 기준과 두 달의 원자료를 한 화면에서 확인할 수 있습니다.
 
@@ -28,7 +28,8 @@
 
 ## A correct output contains
 
-- 어두운 화면과 밝은 종이에서 강조가 각각 한 가지 핵심 신호를 가리킵니다.
+- 실버를 고른 뒤 복사한 지침에 #225A95가 들어가고, 다른 색 조합의 강조 규칙은 섞이지 않습니다.
+- 세 가지 색 조합에서 같은 수치가 먼저 읽히고, 흑백으로 인쇄해도 단위와 결론이 남습니다.
 - 글꼴 파일 3종과 글꼴 이용 조건이 들어 있고 인터넷 없이 열립니다.
 - 모바일, 발표 화면, 인쇄 결과를 용도에 맞게 직접 확인합니다.
 

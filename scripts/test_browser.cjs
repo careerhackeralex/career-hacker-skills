@@ -50,6 +50,37 @@ async function test(browser, folder) {
     await page.goto(pathToFileURL(path.resolve(folder, name + '.html')).href);
     await page.evaluate(() => document.fonts.ready);
   };
+  // The chosen palette must reach the displayed page, its prompt and a saved copy.
+  const scheme = (target) => target.locator("html").evaluate(el=>{
+    const css=el.ownerDocument.defaultView.getComputedStyle(el);
+    return [el.dataset.palette,...["bg","fg","accent-text","accent-display-band"].map(k=>css.getPropertyValue("--"+k).trim().toLowerCase())];
+  });
+  const paper = ["paper","#f4f3ee","#1a1a17","#556300","#d4f527"];
+  const silver = ["silver","#edf2f6","#142437","#225a95","transparent"];
+  const ink = ["ink","#0a0a0a","#fafafa","#d4f527","transparent"];
+  for (const name of ["slides","report","market","design"]) {
+    await open(name);
+    assert.deepEqual(await scheme(page),paper,name);
+    const data = await page.innerText('main');
+    await page.keyboard.press("p");
+    assert.deepEqual(await scheme(page),silver,name);
+    if (name==="design") {
+      assert.match(await page.innerText('.metric'),/주문 수.*\+30%/s);
+      assert.match(await page.innerText('.orders'),/5,000.*6,500/s);
+      const prompt=await page.inputValue('textarea');
+      assert.ok(prompt.includes("#225A95") && !prompt.includes("라임"));
+      await page.click('[data-mode="ink"]');
+    } else await page.click(".palette-switch");
+    assert.deepEqual(await scheme(page),ink,name);
+    await page.keyboard.press("p");
+    assert.deepEqual(await scheme(page),paper,name);
+    if (name!=="design") assert.equal(await page.innerText('main'),data);
+    if (name==="report"){
+      await page.locator('#count').focus();
+      await page.keyboard.press("p");
+      assert.deepEqual(await scheme(page),paper);
+    }
+  }
   await open('report');
   assert.match(await page.innerText('#march'),/6,445/);
   assert.match(await page.innerText('#april'),/5,778/);
@@ -265,7 +296,41 @@ async function test(browser, folder) {
   await open('start');
   const visible = page.locator('iframe:visible').contentFrame();
   const choose = i => page.selectOption('select', String(i));
+  await choose(4);
+  await visible.locator('[data-mode="silver"]').click();
+  await page.click('#request');
+  assert.match(await page.inputValue("textarea"), /#225A95.*5,000.*6,500/s);
+  await page.keyboard.press("Escape");
+  for(const i of [0,1,2]){
+    await choose(i);
+    await visible.locator(".palette-switch").click();
+    assert.deepEqual(await scheme(visible),silver);
+    await page.click('#request');
+    assert.ok((await page.inputValue("textarea")).includes("#225a95"));
+    await page.keyboard.press('Escape');
+    const [file]=await Promise.all([page.waitForEvent('download'),page.click('#save')]);
+    const saved = await page.context().browser().newPage({offline:true, reducedMotion:"reduce"});
+    try {
+      const html = require("node:fs").readFileSync(await file.path(),"utf8");
+      await saved.setContent(html);
+      assert.deepEqual(await scheme(saved),silver);
+    } finally {await saved.close()}
+  }
   await choose(5);
+  for(const [key,theme] of [[1,silver],[0,paper]]){
+    await visible.locator('#presets button').nth(key).click();
+    for(const [idx,id] of ['background','text','accent'].entries()){
+      assert.equal(await visible.locator('#'+id).inputValue(),theme[idx+1]);
+    }
+    await page.click('#apply');
+    await visible.locator('#stage').waitFor({state:'attached'});
+    const state=await scheme(visible);
+    assert.deepEqual(state.slice(1),theme.slice(1));
+    assert.ok(await visible.locator('.palette-switch').isHidden());
+    await page.click('#restore');
+    await choose(5);
+  }
+
   const theme = {version:1,name:'연습',background:'#ffffff',text:'#222222',accent:'#ffff00',
     font:'korean',spacing:1.2,radius:6,theme:'light'};
   await visible.locator('#load').setInputFiles({name:'practice.json', mimeType:'application/json',
@@ -281,10 +346,15 @@ async function test(browser, folder) {
     if (i) await choose(i);
     assert.equal(await visible.locator('body').evaluate(b=>getComputedStyle(b).getPropertyValue('--accent').trim()), color);
     if (!i) assert.ok(await visible.locator('#setting').evaluate(el=>+getComputedStyle(el).opacity<.4));
+    await page.click('#request');
     assert.ok((await page.inputValue('textarea')).includes(color));
+    await page.keyboard.press('Escape');
   }
   await page.click('#restore');
+  await visible.locator('.palette-switch').waitFor();
+  await page.click('#request');
   assert.ok(!(await page.inputValue('textarea')).includes(color));
+  await page.keyboard.press('Escape');
   await page.setViewportSize({width:390,height:844});
   for (let i = 0; i < 9; i++) {
     await choose(i);
@@ -295,7 +365,7 @@ async function test(browser, folder) {
     }), 'Narrow layout at ' + i);
   }
   assert.deepEqual(errors, []);
-  console.log('OK · offline examples, A4, thresholds, four distinct silhouettes, balance reversal, render continuity, background motion and pause, zoom, copy limits, embedded textures, scene depth, chart states, diagrams, notes, theme import and 9 mobile views');
+  console.log('OK · offline examples, A4, thresholds, four distinct silhouettes, balance reversal, render continuity, background motion and pause, zoom, copy limits, embedded textures, scene depth, chart states, diagrams, notes, palette changes, saved copies, theme import and 9 mobile views');
 }
 
 (async () => {

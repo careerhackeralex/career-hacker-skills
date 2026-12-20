@@ -7,7 +7,7 @@
 첫 두 문장에 추천과 이유를 쓰고 3월 금액 회복과 4월 금액 유지 기준을 구분해.
 고정비 자료가 없다는 점을 밝히고, 주문 증가의 원인은 확인할 수 없다고 밝혀 줘.
 고객 부담액과 주문 수를 직접 바꾸면 계산 결과와 판단이 같이 달라지게 해 줘.
-화면 디자인은 따뜻한 종이색 배경과 짙은 올리브색 강조를 써 줘.
+화면 디자인은 커리어해커 베이지로 해 줘. 배경 #f4f3ee, 본문 #1a1a17, 핵심 수치와 차트 강조 #556300을 써 줘.
 A4 한 쪽에 인쇄할 수 있게 오프라인 HTML 파일 하나로 만들어 줘.
 
 가상 온라인몰 온기 로스터스의 자료야. 주문 한 건은 한 번 배송해.
@@ -21,7 +21,7 @@ A4 한 쪽에 인쇄할 수 있게 오프라인 HTML 파일 하나로 만들어 
 <details>
 <summary><strong>예시 답안 보기</strong></summary>
 
-[한 장 보고서 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.3/report.html)　·　[별도 실습용 한국 생두 수입 시장 보고서 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.3/market.html)
+[한 장 보고서 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.5.0/report.html)　·　[별도 실습용 한국 생두 수입 시장 보고서 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.5.0/market.html)
 
 무료배송과 1,000원 배송을 일부 방문자에게 먼저 시험해 보세요. 광고비가 4월과 같다면 배송비를 1,000원씩 받아도 주문이 56건만 줄면 3월에 남긴 금액에 못 미칩니다.
 
@@ -40,6 +40,7 @@ A4 한 쪽에 인쇄할 수 있게 오프라인 HTML 파일 하나로 만들어 
 
 ## A correct output contains
 
+- 주문 수를 한 건 바꿔 비교 기준을 넘나들어도 화면과 인쇄물의 조건, 단위, 결론이 서로 맞습니다.
 - 원문에서 가져온 수치와 가정이 구별됩니다.
 - 첫 문단만 읽어도 추천과 조건이 보입니다.
 - 계산을 다른 방식으로 검산하고 판단이 달라지는 경계를 확인했습니다.

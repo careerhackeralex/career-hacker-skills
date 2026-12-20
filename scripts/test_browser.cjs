@@ -1,0 +1,147 @@
+// Optional maintainer check. Run on trusted release files in a local build folder.
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const {pathToFileURL} = require('node:url');
+const {chromium} = require('playwright-core');
+
+async function test(browser, folder) {
+  const page = await browser.newPage({offline:true, reducedMotion:'reduce', viewport:{width:1440,height:900}});
+  const errors = [];
+  page.setDefaultTimeout(5000);
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', req => { if (/^https?:/.test(req.url())) errors.push(req.url()); });
+  const open = async name => {
+    await page.goto(pathToFileURL(path.resolve(folder, name + '.html')).href);
+    await page.evaluate(() => document.fonts.ready);
+  };
+  await open('report');
+  assert.match(await page.innerText('#march'),/6,445/);
+  assert.match(await page.innerText('#april'),/5,778/);
+  for (const [count, delta] of [[6444,'−4,000원'], [6445,'+5,000원']]) {
+    await page.fill('#count', String(count));
+    assert.equal(await page.innerText('#difference'), delta);
+  }
+  const pdf = await page.pdf({format:'A4', preferCSSPageSize:true});
+  assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length, 1);
+  await open('slides');
+  for (let n = 1; n <= 5; n++) {
+    assert.equal(await page.innerText('#count'), n + ' / 5');
+    await page.keyboard.press('n');
+    assert.ok((await page.innerText('dialog p')).trim().length);
+    await page.keyboard.press('Escape');
+    if (n !== 5) await page.keyboard.press('ArrowRight');
+  }
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await open('slides');
+  const pose = () => page.evaluate(() => {
+    const style = el => getComputedStyle(document.querySelector(el));
+    return [style('#stage').transform, style('.mesh').transform];
+  });
+  const settle = () => page.evaluate(async () => {
+    await new Promise(requestAnimationFrame);
+    await Promise.allSettled(document.getAnimations().map(a=>a.finished));
+  });
+  await settle();
+  const first = await pose();
+  assert.equal(await page.locator('.solid .face').count(),6);
+  assert.match(first[1], /^matrix3d/);
+  const mesh = await page.locator('.mesh').elementHandle();
+  await page.keyboard.press('ArrowRight');
+  // Stop both transitions in mid-flight. Real transforms must move on the same model.
+  const changes = await page.locator('#stage,.mesh').evaluateAll(items=>items.map(el=>{
+    const turn=el.getAnimations().find(a=>a.transitionProperty==='transform');
+    if(!turn) return false;
+    turn.pause();
+    turn.currentTime=turn.effect.getTiming().duration/2;
+    return true;
+  }));
+  assert.deepEqual(changes,[true,true]);
+  const mid = await pose();
+  await page.evaluate(()=>document.getAnimations().forEach(a=>a.finish()));
+  const second = await pose();
+  for(const i of [0,1]) {
+    assert.notEqual(first[i],mid[i]);
+    assert.notEqual(second[i],mid[i]);
+    assert.notEqual(first[i],second[i]);
+  }
+  assert.ok(await mesh.evaluate(el=>el===document.querySelector('.mesh')));
+  await page.keyboard.press('ArrowLeft');
+  await settle();
+  assert.deepEqual(await pose(),first);
+  for(const key of ['ArrowRight','ArrowLeft','ArrowRight','ArrowRight']) await page.keyboard.press(key);
+  await settle();
+  assert.equal(await page.locator('.flow .step:visible').count(),5);
+  await page.keyboard.press('ArrowRight');
+  for(const [n,expected] of [[6444,'4,000원 적'],[6445,'5,000원 많'],[6500,'500,000원 많']]) {
+    await page.click('[data-n="'+n+'"]');
+    assert.ok((await page.innerText('#delta')).includes(expected));
+    assert.equal(await page.locator('.edge .selected').count(),Number(n!==6500));
+  }
+  await page.selectOption('select',{index:4});
+  assert.equal(await page.locator('.fork:visible .route').count(),4);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for (const [width,height] of [[390,844],[1280,720]]) {
+    await page.setViewportSize({width,height});
+    for(const index of [0,1,2,3,4]) {
+      await page.selectOption('select',{index});
+      await page.evaluate(()=>new Promise(requestAnimationFrame));
+      assert.equal(await page.locator('section:visible').count(),1);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      assert.equal(await page.evaluate(()=>document.getAnimations().length),0);
+      if (index===4) assert.equal(await page.locator('.fork:visible').count(),1);
+    }
+  }
+  await page.emulateMedia({media:'print'});
+  assert.ok(await page.locator('section').evaluateAll(pages=>pages.length===5 &&
+    pages.every(slide=>slide.scrollHeight<=slide.clientHeight+2)));
+  const print = await page.pdf({preferCSSPageSize:true,printBackground:true});
+  assert.equal(print.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length,5);
+  await page.emulateMedia({media:"screen"});
+  await page.setViewportSize({width:1440,height:900});
+  await open('market');
+  const basis = await page.innerText('#cost');
+  await page.fill('#rate', '1800');
+  assert.notEqual(await page.innerText('#cost'), basis);
+  await page.click('#reset');
+  assert.equal(await page.innerText('#cost'), basis);
+
+  await open('start');
+  const visible = page.locator('iframe:visible').contentFrame();
+  const choose = i => page.selectOption('select', String(i));
+  await choose(5);
+  const theme = {version:1,name:'연습',background:'#ffffff',text:'#222222',accent:'#ffff00',
+    font:'korean',spacing:1.2,radius:6,theme:'light'};
+  await visible.locator('#load').setInputFiles({name:'practice.json', mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify(theme))});
+  await visible.locator('#fix').waitFor({state:'visible'});
+  assert.equal(await visible.locator('#name').inputValue(), theme.name);
+  assert.ok(await visible.locator('#css').isDisabled());
+  await visible.locator('#fix').click();
+  const color = await visible.locator('#accent').inputValue();
+  assert.notEqual(color, theme.accent);
+  await page.click('#apply');
+  for (const i of [0,1]) {
+    if (i) await choose(i);
+    assert.equal(await visible.locator('body').evaluate(b=>getComputedStyle(b).getPropertyValue('--accent').trim()), color);
+    assert.ok((await page.inputValue('textarea')).includes(color));
+  }
+  await page.click('#restore');
+  assert.ok(!(await page.inputValue('textarea')).includes(color));
+  await page.setViewportSize({width:390,height:844});
+  for (let i = 0; i < 9; i++) {
+    await choose(i);
+    assert.ok(await visible.locator('body').evaluate(async b => {
+      const doc=b.ownerDocument;
+      await doc.fonts.ready;
+      return b.innerText.trim().length > 0 && doc.documentElement.scrollWidth <= doc.documentElement.clientWidth + 1;
+    }), 'Narrow layout at ' + i);
+  }
+  assert.deepEqual(errors, []);
+  console.log('OK · offline examples, A4, thresholds, 3D continuity, chart states, diagrams, notes, theme import and 9 mobile views');
+}
+
+(async () => {
+  assert.ok(process.argv[2], 'Usage: node scripts/test_browser.cjs BUILD_FOLDER');
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined});
+  try { await test(browser, process.argv[2]); } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

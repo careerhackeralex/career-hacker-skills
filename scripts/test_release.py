@@ -1,0 +1,66 @@
+"""Regression tests for the files actually shipped in the skill archives."""
+import runpy
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1] / 'skills'
+SCRIPT = ROOT / 'apply-hacker-design/scripts/standalone.py'
+SOURCE = '<!doctype html><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="tokens.css">'
+
+
+class ReleaseTests(unittest.TestCase):
+    def test_R1_custom_build_and_no_overwrite(self):
+        with tempfile.TemporaryDirectory() as folder:
+            draft = Path(folder) / '새 보고서.html'
+            draft.write_text(SOURCE + '<a href="https://example.org/">근거</a>', encoding='utf-8')
+            out = draft.with_name('result.html')
+            cmd = [sys.executable, str(SCRIPT), str(draft), str(out)]
+            subprocess.run(cmd, check=True)
+            self.assertEqual(out.read_bytes().count(b'data:font/woff2;base64,'), 3)
+            self.assertIn('근거', out.read_text(encoding='utf-8'))
+            out.write_bytes(b'keep')
+            self.assertNotEqual(subprocess.run(cmd, capture_output=True).returncode, 0)
+            self.assertEqual(out.read_bytes(), b'keep')
+
+    def test_R1_external_dependencies(self):
+        check = runpy.run_path(str(SCRIPT))['check_offline']
+        check('<img src="data:image/png;base64,eA=="><svg><use href="#local"/></svg>')
+        for bad in ['<IMG SRC=https://example.org/a>', '<script src="./lib.js"></script>',
+                    '<style>@import "remote.css";</style>', '<img srcset="image.jpg 2x">',
+                    '<video poster="poster.jpg">', '<svg><image xlink:href="//example.org/"/></svg>',
+                    '<div style="background:url(https://example.org/)">', '<iframe src="page.html">']:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                check(bad)
+
+    def test_R2_originals(self):
+        m = runpy.run_path(str(SCRIPT))
+        for name in ('slides','report','design','market'):
+            self.assertIn(b'SIL OPEN FONT LICENSE', m['bundle'](name).upper())
+
+    def test_R5_customer_csv(self):
+        with tempfile.TemporaryDirectory() as folder:
+            csv = Path(folder) / '공급처.csv'
+            csv.write_text('group,q0,v0,q1,v1\n동,1000,12000,550,7700\n서,1000,8000,1650,13200\n',
+                           encoding='utf-8-sig')
+            cmd = [sys.executable, str(ROOT / 'write-one-page-report/scripts/bridge.py'), str(csv)]
+            result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+            self.assertEqual([line.split()[-1] for line in result.stdout.splitlines()],
+                             ['(2000)', '(-2200)', '(1100)', '(900)'])
+            csv.write_text('group,q0,v0,q1,v1\n동,1000,12000,,7700\n', encoding='utf-8')
+            self.assertNotEqual(subprocess.run(cmd, capture_output=True).returncode, 0)
+
+    def test_R5_mix_and_price(self):
+        bridge = runpy.run_path(str(ROOT/'write-one-page-report/scripts/bridge.py'))['bridge']
+        rows = [('A', 40, 120, 25, 100), ('B', 60, 60, 25, 50)]
+        self.assertEqual(bridge(rows), (-90, 10, 50))
+        self.assertEqual(bridge([('X', 4, 20, 4, 20)]), (0, 0, 0))
+        for bad in [[],rows*2,[('A',0,0,3,4)],[('A',1,1,-1,1)],[('A',1,-2,1,2)]]:
+            with self.assertRaises(ValueError):
+                bridge(bad)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -8,12 +8,16 @@ Codex나 Claude Code로 프로젝트를 관리한다면 아래에서 사용하�
 
 | 도구 | 프로젝트에 넣을 폴더 | 발표 자료를 요청할 때 |
 |---|---|---|
-| [Codex용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.3.0/codex.zip) | `.agents/skills/` | `$create-work-slides` 다음에 메모 입력 |
-| [Claude Code용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.3.0/claude-code.zip) | `.claude/skills/` | `/create-work-slides` 다음에 메모 입력 |
+| [Codex용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/codex.zip) | `.agents/skills/` | `$create-work-slides` 다음에 메모 입력 |
+| [Claude Code용 ZIP](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/claude-code.zip) | `.claude/skills/` | `/create-work-slides` 다음에 메모 입력 |
 
 1. 빈 연습용 프로젝트에서 압축을 풉니다. 맥에서는 ⌘ + Shift + 마침표로 숨겨진 폴더를 볼 수 있습니다.
 2. 지침을 먼저 읽고 필요한 업무 폴더만 실제 프로젝트의 같은 경로로 옮깁니다. 같은 이름이 있다면 별도로 백업하고 차이를 확인하세요. 기존 폴더 전체를 덮어쓰지 마세요.
 3. 프로젝트에서 새 대화를 열고 예시로 시험합니다. 목록에 나타나지 않으면 지침을 붙여 넣어도 됩니다. 삭제하려면 추가한 업무 폴더만 빼세요.
+
+## 0.3에서 업그레이드할 때
+
+새 ZIP에서 같은 이름의 폴더를 한 세트로 교체하세요. 발표에는 `create-work-slides/visuals.md`와 `apply-hacker-design/assets/slides.html`이 함께 필요합니다. 개인 수정본은 먼저 다른 곳에 보관하세요. 이전에 만든 HTML은 그때 모습으로 유지됩니다.
 
 ## 0.2에서 업그레이드할 때
 
@@ -38,9 +42,21 @@ Python 3.10 이상에서 외부 패키지 없이 저장소 최상위에서 실�
 
 ```sh
 python3 scripts/check.py
+python3 scripts/test_release.py
 ```
 
-여덟 폴더의 구성, 지침과 예제의 필수 항목, README와 실습 문장의 일치, 상대 경로, 주문 수에 따른 금액 차이, ZIP 안의 파일과 재현성을 확인합니다. 모델을 호출하지 않습니다. [사람이 판단할 항목](spec.md)은 별도로 점검합니다.
+여덟 폴더의 구성, 지침과 예제의 필수 항목, README와 실습 문장의 일치, 상대 경로, 오프라인 HTML 묶기, 수입액 변화 계산, ZIP 안의 파일과 재현성을 확인합니다. 모델을 호출하지 않습니다. [사람이 판단할 항목](spec.md)은 별도로 점검합니다.
+
+### 브라우저에서 확인하기
+
+관리자용 추가 검사입니다. Node.js에서 `playwright-core`를 불러올 수 있고 Chromium을 설치한 환경에서 실행합니다. 브라우저가 표준 경로에 없으면 `CHROMIUM_PATH`에 실행 파일 경로를 지정합니다.
+
+```sh
+python3 scripts/check.py dist
+node scripts/test_browser.cjs dist
+```
+
+새 폴더에 만든 파일을 오프라인에서 열고 발표의 앞뒤 전환과 중간 프레임, 동작 줄이기, 노트, 손익 기준 양쪽, 인쇄 장수와 작은 화면을 검사합니다. 인쇄할 때는 페이지 수와 함께 각 페이지의 배치도 직접 확인합니다. 휴대폰용 스타일은 `@media screen`으로 한정합니다. [새 주제에 대한 결과](evaluation.md)는 별도로 확인했습니다.
 
 ## 새 버전을 낼 때
 

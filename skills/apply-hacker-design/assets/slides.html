@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:var(--fw-medium) 17px/1.5 var(--font-sans);letter-spacing:var(--ls-tight);word-break:keep-all}
 main{width:min(100%,177.77dvh);margin:auto;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;container-type:inline-size}
-header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:1em}
 header,footer{margin-inline:5.5%;font-size:clamp(12px,1.25cqw,24px);color:var(--fg-3)}
 header{padding-block:1em;border-bottom:1px solid var(--border-3)}
 header strong{color:var(--fg);font-weight:600}header strong:before{content:"";display:inline-block;height:.72em;width:.72em;margin-right:.75em;background:currentColor;transform:rotate(-12deg)}
@@ -23,9 +23,6 @@ strong,b,h2{font-weight:600}em{font-style:normal;color:var(--accent-text)}
 p{font-size:clamp(16px,1.68cqw,36px);color:var(--fg-2)}
 .left{display:grid;gap:1.6cqw}
 .split{display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:5cqw}
-.row{border-top:1px solid var(--border-3);padding:1.1cqw 0;font-size:clamp(16px,1.9cqw,38px)}
-.row>span{color:var(--fg-3)}
-.row strong{margin-left:auto;text-align:right}
 small{display:block;color:var(--fg-3);font-size:clamp(13px,1.28cqw,30px)}
 footer{border-top:1px solid var(--border-3);padding-block:1.2em}
 nav{gap:.5em}button,select{font:inherit;letter-spacing:inherit;background-color:var(--surface-2);color:var(--fg);border:1px solid var(--border-3);border-radius:var(--r-full);padding:.55em 1em;cursor:pointer}
@@ -34,24 +31,23 @@ button:disabled{opacity:.4;cursor:default}button:not(:disabled):hover,select:hov
 :focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 dialog{max-width:min(580px,90vw);padding:28px;border-radius:var(--r-xl);background:var(--surface-2);color:var(--fg);border:1px solid var(--border-3)}
 dialog::backdrop{background:var(--overlay-scrim)}dialog p{font-size:19px;margin-block:20px}
-section:not([hidden]){animation:enter var(--dur-base) var(--ease-out)}
+@media(prefers-reduced-motion:no-preference){section:not([hidden])>h1,section:not([hidden])>.left,section:not([hidden])>.split>.left,section.cover:not([hidden])>div:first-child{animation:enter .42s var(--ease-out)}}
 @keyframes enter{from{opacity:0;transform:translateY(8px)}}
 @media(prefers-reduced-motion:reduce){section:not([hidden]){animation:none}}
-@media(max-aspect-ratio:1/1){
+@media screen and (max-aspect-ratio:1/1){
  main{justify-content:space-between}section{gap:5vw;padding:4vw 0}.split{grid-template-columns:1fr;gap:6vw}
  h1{font-size:clamp(30px,7.6vw,54px)}.left{gap:3vw}
- .row{padding:4vw 0;align-items:baseline}.row>span{flex-shrink:0}.row strong{max-width:70%}
  footer{flex-wrap:wrap;gap:.6em;font-size:13px}footer select{max-width:53%}footer>span{order:3}nav{order:4}
  button,select{min-height:42px}
 }
 @page{size:320mm 180mm;margin:0}
-@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}header,footer,dialog{display:none}main{display:block;width:100%;min-height:0}main section[hidden],main section{display:grid!important;height:179mm;break-after:page;animation:none}main section:last-of-type{break-after:auto}}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}header,footer,dialog{display:none}main{display:block;width:100%;min-height:0}main section[hidden],main section{display:grid!important;height:179mm;break-inside:avoid;break-after:page;animation:none}main section:last-of-type{break-after:auto}}
 
 .cover{position:relative;isolation:isolate}
 .cover h1{font-size:5.15cqw;line-height:1.16}
 .eyeline{font-size:1.45cqw;letter-spacing:var(--ls-tight);color:var(--fg-3);margin-bottom:2.3cqw}
 .cover p{max-width:46cqw;margin-top:2.6cqw}
-.art{position:absolute;top:0;right:-2%;width:42cqw;height:100%;z-index:-1}
+
 figure{margin:0}
 .flow{display:flex;height:17.65cqw;gap:4%;border-bottom:1px solid var(--border-3);background:repeating-linear-gradient(to top,transparent 0 calc(33.33% - 1px),var(--border-1) calc(33.33% - 1px) 33.33%)}
 .step{flex:1;position:relative}
@@ -77,15 +73,15 @@ tfoot>*{color:var(--accent-text)}
 .counter output{font-size:3.9cqw;font-weight:600;letter-spacing:var(--ls-tight-xl);font-variant-numeric:tabular-nums}
 .counter .big{font-size:4.1cqw}
 .limit{font-size:1.6cqw;color:var(--fg-3)}
-@media(max-aspect-ratio:1/1){
+@media screen and (max-aspect-ratio:1/1){
 .bridge h1{font-size:7vw}.cover h1{font-size:8.3vw}.eyeline, .bridge p,.ledger p,.foot,#scenarios,.limit{font-size:14px}
-.cover p{max-width:100%}.art{position:relative;inset:auto;width:100%;height:min(65vw,36vh);order:-1}
+.cover p{max-width:100%}
 table{font-size:clamp(11px,3.2vw,21px)}thead th{font-size:inherit}td,th{padding:2.6vw 0}
 section.bridge{gap:9vw}.flow{height:39vw}.step strong{font-size:3.45vw}.step span{font-size:3.1vw}
 .counter{border-left:none;border-top:1px solid var(--border-3);padding:4vw 0 0}
 .counter .big,.counter output{font-size:8vw}.left{gap:5vw}
 }
-@media(min-aspect-ratio:1/1) and (max-height:520px){
+@media screen and (min-aspect-ratio:1/1) and (max-height:520px){
  header,footer{padding-block:.38em}
  section{min-height:39cqw}
  .ledger h1,.bridge h1{font-size:3.6cqw}
@@ -93,61 +89,137 @@ section.bridge{gap:9vw}.flow{height:39vw}.step strong{font-size:3.45vw}.step spa
  th,td{padding:.36cqw 0}
  .bridge figure{margin-bottom:2cqw}
 }
-@media(prefers-reduced-motion:no-preference) and (min-aspect-ratio:1/1){
- .art{animation:arrive .68s var(--ease-out) both}
- @keyframes arrive{from{transform:translateY(6%) rotate(-7deg);opacity:0}}
-}
 @media(prefers-reduced-motion:reduce), print{.step b{animation:none}}
-@media print{.art{animation:none}}
+
+/* One camera, one persistent mesh. Each slide reserves a destination with data-pose. */
+main{position:relative}
+.dock{height:31cqw;position:relative}
+#stage{pointer-events:none;position:absolute;top:0;left:0;width:0;height:0;z-index:2;opacity:0}
+#stage .camera{perspective:1040px;position:absolute;inset:-210px}
+.mesh,.solid{transform-style:preserve-3d;position:absolute;inset:0}
+.solid{margin:auto;width:224px;height:316px;--half:68px}
+.face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;box-shadow:inset 0 0 2px #fff9}
+.front{transform:translateZ(var(--half))}
+.back{transform:rotateY(180deg) translateZ(var(--half))}
+.side{left:calc(50% - var(--half));width:calc(2 * var(--half));transform:rotateY(90deg) translateZ(112px)}
+.west{transform:rotateY(-90deg) translateZ(112px)}
+.lid{top:calc(50% - var(--half));height:calc(2 * var(--half));transform:rotateX(90deg) translateZ(158px)}
+.base{transform:rotateX(-90deg) translateZ(158px)}
+#stage:before,#stage:after{content:"";position:absolute;left:-290px;top:-270px;width:580px;height:540px;background:radial-gradient(ellipse,#eab88b20,transparent 69%)}
+#stage:after{top:178px;left:-172px;width:360px;height:44px;background:radial-gradient(closest-side,#0009,transparent);filter:blur(7px)}
+.paper{display:none}
+/* Product artwork */
+.face{color:#25332f;background:#c4b297;font:500 12px/1.15 var(--font-sans);letter-spacing:.02em}
+.front{background:linear-gradient(90deg,#c1a986,#f4e9d4 2%,#fff8e7 10%,#ebddbf 98%,#b5a484)}
+.front svg{width:100%;height:100%}
+.side{background:linear-gradient(90deg,#10231f,#2b403a 4%,#192a26 94%,#0b1715);color:#fff8eb;padding:15px}
+.side strong{font-size:19px;letter-spacing:-.04em}
+.side hr{border:0;border-top:1px solid #f8e5b959;margin:10px 0}
+.sticker{margin:30px -5px 0;background:#eeeae0;color:#2b312d;padding:9px;letter-spacing:-.04em}
+.sticker b{font-size:26px;display:block;margin-top:5px}
+.code{height:31px;margin:10px 0 5px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 3px,currentColor 3px 6px,transparent 6px 7px,currentColor 7px 9px,transparent 9px 13px)}
+.lid{background:linear-gradient(#c3b393,#fffaed 3%,#f0e2c7 97%,#ae9a77)}
+.lid:after{content:"";display:block;margin:auto;width:40px;height:100%;background:linear-gradient(90deg,#95652d,#deb970 15%,#ae7941 75%,#f3ca75)}
+.front:after,.side:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(35deg,#6137070a 0 1px,transparent 1px 3px)}
+.cover .dock{position:absolute;inset:7% 1% 7% auto;width:40cqw;height:auto}
+.ledger .dock{height:26cqw}
+.ledger .split{grid-template-columns:30% 1fr;gap:3%}
+.ledger h1{font-size:4.22cqw}
+.ledger table{font-size:1.48cqw}
+.bridge .dock{position:absolute;width:13cqw;height:10cqw;top:1cqw;right:1cqw}
+.bridge{position:relative}
+.fork{width:100%;display:block}
+.fork text{fill:var(--fg);font-size:24px;font-weight:500}
+.fork .sub{font-size:19px;fill:var(--fg-3)}
+.fork .lit{fill:var(--accent-text)}
+@media(prefers-reduced-motion:no-preference){
+ section:not([hidden]) .fork .route{animation:draw .73s .08s ease-out both}
+ section:not([hidden]) .fork .target{animation:enter .36s .55s ease-out both}
+ @keyframes draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+}
+@media screen and (max-aspect-ratio:1/1){
+ .cover .dock{position:relative;inset:auto;width:100%;height:min(65vw,34vh);order:-1}
+ .ledger .split{grid-template-columns:1fr;gap:1em}
+ .ledger .dock{height:40vw}
+ .ledger h1{font-size:6vw}.ledger table{font-size:clamp(12px,3vw,20px)}
+ .bridge .dock{display:none}
+ .fork{display:none}
+}
+.compact-flow.fork{display:none}
+@media screen and (max-aspect-ratio:1/1){
+ .compact-flow.fork{display:block}
+ .compact-flow text{font-size:17px}
+ .compact-flow .sub{font-size:14px}
+}
+@media print{
+ .cover .dock{display:block}
+ .cover .dock svg{display:block;height:90%;margin:auto}
+ .fork:not(.compact-flow){display:block}
+ *{animation:none!important;transition:none!important}
+}
+@media print{#stage{display:none}.dock{display:none}.ledger .split{display:block}}
+
+.edge{width:100%;max-height:15cqw;overflow:visible;margin:.65em auto;display:block}
+.edge text{font-size:18px;fill:var(--fg-2);font-weight:500}
+.edge .mark{fill:var(--fg-3)}
+.edge .selected .mark,.edge .selected text{fill:var(--accent-text)}
+.edge .selected text{font-weight:600}
+.edge .guide{stroke:var(--fg-4);stroke-width:1.5;stroke-dasharray:4 5}
+@media screen and (max-aspect-ratio:1/1){.edge{max-height:none}}
+@media(prefers-reduced-motion:no-preference){
+ .ledger:not([hidden]) table{animation:enter .35s .35s both}
+ .edge .mark{transition:fill .24s}
+ .edge .selected .mark{transform-box:fill-box;transform-origin:center;animation:land .5s ease-out}
+ @keyframes land{from{transform:scale(.6)}60%{transform:scale(1.3)}}
+}
 </style>
 </head>
 <body>
 <main>
 <header><strong>온기 로스터스</strong><span>온라인몰 월간 리뷰</span><span style="margin:0">가상 사례</span></header>
+<div id="stage" aria-hidden="true">
+ <div class="camera"><div class="mesh"><div class="solid">
+  <div class="face back"></div><div class="face lid"></div><div class="face lid base"></div>
+  <div class="face side west"></div>
+  <div class="face side"><strong>온기 로스터스</strong><hr>오늘의 블렌드<br>볶은 커피 원두
+    <div class="sticker">4월 · 한 건 배송비<b>2,000원</b><div class="code"></div>회사 전액 부담</div>
+  </div>
+  <div class="face front">
+   <svg viewBox="0 0 224 316">
+    <defs>
+     <linearGradient id="foil"><stop stop-color="#a77437"/><stop offset=".35" stop-color="#edbe74"/><stop offset="1" stop-color="#985120"/></linearGradient>
+     <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(29)"><path d="M0 0V4" stroke="#f8d596" stroke-width="1.3"/></pattern>
+    </defs>
+    <path fill="url(#foil)" d="M92 0h40v23l-20 8-20-8Z"/>
+    <g fill="#213831" text-anchor="middle">
+     <text x="112" y="84" font-size="43" letter-spacing="-2" font-weight="600">온기</text>
+     <text x="114" y="107" font-size="11" letter-spacing="5">로스터스</text>
+    </g>
+    <circle cx="153" cy="174" r="38" fill="url(#foil)"/>
+    <path fill="#b99265" d="M0 186Q45 146 104 183T224 181V316H0Z"/>
+    <path fill="#6a7861" d="M0 176C84 169 97 245 224 161V316H0Z"/>
+    <path fill="#213b35" d="M0 231C98 208 125 140 224 223V316H0Z"/>
+    <path fill="url(#hatch)" d="M0 231C98 208 125 140 224 223V260C143 173 91 238 0 250Z"/>
+    <path fill="#122a25" d="M0 211Q39 213 96 238T224 194V316H0Z"/>
+    <g fill="#f1e1bd" text-anchor="middle"><text x="112" y="279" font-size="13" letter-spacing="2">오늘의 블렌드</text>
+    <path stroke="#d3ab72" d="M85 293h54"/></g>
+   </svg>
+  </div>
+ </div></div></div>
+</div>
+
 <section aria-label="매출과 손익" class="cover">
 <div>
 <div class="eyeline">3월과 4월 판매 기록</div>
 <h1>매출은 30% 늘었는데<br>왜 <em>600만 원</em>이<br>덜 남았을까요?</h1>
 <p>4월부터 배송비를 전부 회사가 냈습니다.<br>주문은 1,500건 늘었습니다.</p>
 </div>
-<svg viewBox="0 0 500 510" class="art" aria-hidden="true">
-<defs>
-<radialGradient id="light"><stop stop-color="#dcc4a2" stop-opacity=".32"/><stop offset="1" stop-color="#a97250" stop-opacity="0"/></radialGradient>
-<linearGradient id="foil"><stop stop-color="#4a3123"/><stop offset=".065" stop-color="#c39a68"/><stop offset=".22" stop-color="#ebd4ad"/><stop offset=".72" stop-color="#c29b74"/><stop offset=".91" stop-color="#967150"/><stop offset="1" stop-color="#322318"/></linearGradient>
-<linearGradient id="fold" x1="0%" y1="0%" x2="15%" y2="100%"><stop stop-color="#302014"/><stop offset=".12" stop-color="#e4c399"/><stop offset=".25" stop-color="#805b36"/><stop offset=".29" stop-color="#fff1cb"/><stop offset=".83" stop-color="#805938"/><stop offset=".94" stop-color="#352415"/><stop offset="1" stop-color="#ddb592"/></linearGradient>
-<pattern id="seal" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0V4" stroke="#402616" stroke-opacity=".65" stroke-width="1.3"/></pattern>
-<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
-<clipPath id="shape"><path d="M90 53H403L395 123Q430 270 396 440L399 463 Q245 479 85 460L90 442 Q66 267 94 121Z"/></clipPath>
-<clipPath id="bean"><circle cx="246" cy="316" r="54"/></clipPath>
-</defs>
-<ellipse cx="244" cy="239" rx="247" ry="248" fill="url(#light)"/>
-<g transform="rotate(11 245 260)">
-<g clip-path="url(#shape)">
-<rect x="65" y="40" width="360" height="445" fill="url(#foil)"/>
-<rect x="65" y="40" width="360" height="445" fill="url(#fold)" opacity=".43" style="mix-blend-mode:overlay"/>
-<path d="M83 122L156 164L108 112L83 122M398 120L385 216L362 166M87 442L151 405L99 455M396 430L359 390L397 463" fill="#130d09" opacity=".18"/>
-<path d="M87 112L142 152L122 128M380 152L400 122L410 240M106 411L140 396L88 452" fill="#fff3d2" opacity=".22"/>
-<path d="M85 92H398M87 100H403" stroke="#573e28" stroke-width="5" opacity=".5"/>
-<path d="M85 95H398M87 103H403" stroke="#fff3d2" stroke-width="2" opacity=".6"/>
-<rect width="350" x="78" y="54" height="28" fill="url(#seal)"/>
-<rect width="350" x="78" y="445" height="22" fill="url(#seal)"/>
-<circle cx="244" cy="120" r="8" fill="#2c1c13" stroke="#c6a67d" stroke-width="3"/>
-<rect x="129" y="158" width="231" height="235" fill="#211d19"/>
-<g fill="#f4f3ee" text-anchor="middle" font-weight="500">
-<text x="245" y="233" font-size="64" letter-spacing="-4">온기</text>
-<text x="245" y="257" font-size="12" letter-spacing="5">로스터스</text>
-<text x="245" y="378" font-size="13" letter-spacing="1">오늘의 블렌드</text>
-</g>
-<g clip-path="url(#bean)" fill="none" stroke="#d5b999" stroke-width="2">
-<path d="M185 320Q212 282 245 312T310 309"/><path d="M185 324Q212 286 245 316T310 313"/><path d="M185 328Q212 290 245 320T310 317"/><path d="M185 332Q212 294 245 324T310 321"/><path d="M185 336Q212 298 245 328T310 325"/><path d="M185 340Q212 302 245 332T310 329"/><path d="M185 344Q212 306 245 336T310 333"/><path d="M185 348Q212 310 245 340T310 337"/><path d="M185 352Q212 314 245 344T310 341"/><path d="M185 356Q212 318 245 348T310 345"/><path d="M185 360Q212 322 245 352T310 349"/><path d="M185 364Q212 326 245 356T310 353"/><path d="M185 368Q212 330 245 360T310 357"/>
-<circle cx="263" cy="284" r="13" fill="#d5b999"/>
-</g>
-<rect x="65" y="40" width="360" height="445" filter="url(#grain)" opacity=".23" style="mix-blend-mode:multiply"/>
-</g></g></svg>
+<div class="dock" data-pose="-14 -24 9"></div>
 <template>전 주문을 무료로 배송한 첫 달에 매출이 30% 늘었습니다. 그런데 상품·포장비와 회사가 낸 배송비, 광고비를 빼고 나면 전달보다 600만 원이 덜 남습니다.</template>
 </section>
 <section class="ledger" hidden aria-label="두 달의 거래 내역">
-<h1>4월에는 회사가 모든 주문에<br>배송비를 <em>2,000원</em>씩 냈습니다</h1>
+<h1>4월에는 회사가 주문마다 배송비를 <em>2,000원</em>씩 냈습니다</h1>
+<div class="split"><div class="dock" data-pose="-7 -71 -4"></div>
 <table><thead><tr><th>항목</th><th>3월 · 고객 부담</th><th>4월 · 무료배송</th></tr></thead>
 <tbody>
 <tr><th>주문 수</th><td>5,000건</td><td>6,500건</td></tr>
@@ -155,12 +227,13 @@ section.bridge{gap:9vw}.flow{height:39vw}.step strong{font-size:3.45vw}.step spa
 <tr><th>상품·포장비</th><td>7,500만 원</td><td>9,750만 원</td></tr>
 <tr><th>회사 부담 배송비</th><td>0원</td><td>1,300만 원</td></tr>
 <tr><th>광고비</th><td>2,000만 원</td><td>2,800만 원</td></tr>
-</tbody><tfoot><tr><th>남는 금액</th><td>3,000만 원</td><td>2,400만 원</td></tr></tfoot></table>
+</tbody><tfoot><tr><th>남는 금액</th><td>3,000만 원</td><td>2,400만 원</td></tr></tfoot></table></div>
 <p>건당 상품 매출은 25,000원, 상품·포장비는 15,000원으로 같습니다. 각 주문은 한 번 배송했고, 고정비는 반영하지 않았습니다.</p>
 <template>3월에는 고객이 배송비를 전액 냈습니다. 4월에는 늘어난 주문뿐 아니라 6,500건 전부의 배송비를 회사가 냈고 광고비도 늘었습니다.</template>
 </section>
 <section hidden class="bridge" aria-label="차이의 원인">
 <h1>추가 주문으로 1,500만 원을 더 벌었지만<br>배송비와 광고비는 <em>2,100만 원</em> 늘었습니다</h1>
+<div class="dock" data-pose="-12 -34 0"></div>
 <figure aria-label="남는 금액의 변화, 만 원 단위">
 <div class="flow">
 <div class="step" style="--height:66.6667%;--bottom:0%;--delay:0s"><b></b><strong>3,000</strong><span>3월</span></div>
@@ -180,6 +253,13 @@ section.bridge{gap:9vw}.flow{height:39vw}.step strong{font-size:3.45vw}.step spa
 <p>고객이 1,000원을 내면 한 건에 9,000원이 남습니다. 광고비는 4월과 같은 2,800만 원으로 가정했습니다.</p>
 </div>
 <div class="counter">
+<svg class="edge" role="img" viewBox="0 0 460 172" aria-label="3월 실적과의 차액. 주문 6,444건이면 4천 원 부족하고 6,445건이면 5천 원 더 남습니다.">
+ <path class="guide" d="M8 90H452"/>
+ <text x="8" y="80">3월 목표선</text>
+ <path d="M164 130L344 40" stroke="var(--fg-3)" stroke-width="3" fill="none"/>
+ <g data-edge="6444" text-anchor="middle"><circle class="mark" cx="164" cy="130" r="8"/><text x="164" y="162">6,444건</text><text x="90" y="136">−4,000원</text></g>
+ <g data-edge="6445" text-anchor="middle"><circle class="mark" cx="344" cy="40" r="8"/><text x="344" y="18">6,445건</text><text x="272" y="46">+5,000원</text></g>
+</svg>
 <div class="limit">4월보다 주문이 줄어든다면?</div>
 <div id="scenarios"><button aria-pressed="true" data-n="6500">그대로</button><button aria-pressed="false" data-n="6445">55건 감소</button><button aria-pressed="false" data-n="6444">56건 감소</button></div>
 <output aria-live="polite">30,500,000원</output>
@@ -190,11 +270,31 @@ section.bridge{gap:9vw}.flow{height:39vw}.step strong{font-size:3.45vw}.step spa
 </section>
 <section hidden aria-label="비교 실험 제안">
 <h1>전면 도입 전에<br><em>무료배송과 1,000원 배송</em>을 비교해 봅시다</h1>
-<div>
-<div class="row"><span>비교 대상</span><strong>일부 방문자를 무작위로 두 그룹에 배정</strong></div>
-<div class="row"><span>같게 유지할 조건</span><strong>상품, 가격, 광고와 실험 기간</strong></div>
-<div class="row"><span>판단 기준</span><strong>방문자 한 명당 남는 금액과 구매 전환율</strong></div>
-</div>
+<svg class="fork" role="img" viewBox="0 0 1200 208" aria-label="일부 방문자를 두 그룹에 무작위 배정합니다. 상품, 가격, 광고와 실험 기간을 같게 두고 고객 배송비만 바꿔 방문자당 남는 금액과 구매 전환율을 비교합니다.">
+ <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" stroke="var(--fg-3)" stroke-width="1.6" fill="none"/></marker></defs>
+ <g stroke="var(--fg-3)" stroke-width="2.5" fill="none" marker-end="url(#tip)">
+  <path class="route" d="M188 84H252V28H352" pathLength="1"/><path class="route" d="M188 84H252V140H352" pathLength="1"/>
+  <path class="route" d="M624 28H736V84H824" pathLength="1"/><path class="route" d="M624 140H736V84H824" pathLength="1"/>
+ </g>
+ <circle cx="252" cy="84" r="6" fill="var(--fg)"/>
+ <text y="78">일부 방문자</text><text class="sub" y="110">무작위 배정</text>
+ <text x="384" y="36">무료배송</text><text class="lit" x="384" y="148">고객 1,000원 부담</text>
+ <g class="target"><text x="856" y="76">방문자당 남는 금액</text><text x="856" y="112">구매 전환율</text></g>
+ <text class="sub" y="202">상품, 가격, 광고와 실험 기간은 두 그룹에서 같게 유지합니다.</text>
+</svg>
+<svg class="compact-flow fork" viewBox="0 0 360 270" role="img" aria-label="방문자를 무작위 배정해 배송비 조건별로 남는 금액과 구매 전환율을 비교합니다.">
+ <g fill="none" stroke="var(--fg-3)" stroke-width="2">
+  <path class="route" pathLength="1" d="M180 36V58H80V83l-5-6m5 6 5-6M180 58H280V83l-5-6m5 6 5-6"/>
+  <path class="route" pathLength="1" d="M80 128V154H280V128M180 154V176l-5-6m5 6 5-6"/>
+ </g>
+ <g text-anchor="middle">
+  <text x="180" y="24">일부 방문자 무작위 배정</text>
+  <text x="80" y="112">무료배송</text>
+  <text x="280" y="112" class="lit">고객 1,000원 부담</text>
+  <text class="target" x="180" y="206">방문자당 남는 금액 · 구매 전환율</text>
+  <text x="180" class="sub" y="251">상품, 가격, 광고와 실험 기간은 동일하게</text>
+ </g>
+</svg>
 <p>4월에는 광고비도 함께 늘었습니다. 두 달의 실적만으로는 무료배송이 주문을 얼마나 늘렸는지 알 수 없습니다.</p>
 <template>배송비를 받으면 주문 한 건마다 더 남지만 구매를 포기하는 사람도 생길 수 있습니다. 결제하지 않은 방문자까지 포함해 비교하는 소규모 실험부터 제안합니다.</template>
 </section>
@@ -216,6 +316,7 @@ const format = n=>n.toLocaleString("ko-KR");
 for (const button of document.querySelectorAll("[data-n]")) {
   button.onclick = ()=>{
     const n = Number(button.dataset.n);
+    document.querySelectorAll("[data-edge]").forEach(pt=>pt.classList.toggle("selected",Number(pt.dataset.edge)===n));
     const amount = n*9000 - 28000000;
     const delta = amount - 30000000;
     one("output").textContent=format(amount)+"원";
@@ -224,9 +325,37 @@ for (const button of document.querySelectorAll("[data-n]")) {
     document.querySelectorAll("[data-n]").forEach(b=>b.setAttribute("aria-pressed",String(button===b)));
   };
 }
-function show(n) {
+// data-pose = pitch, yaw, roll. The camera travels to the active dock, even in reverse.
+const stage = one("#stage"), mesh = one(".mesh");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+function frame(animate) {
+  const dock = pages[index].querySelector("[data-pose]");
+  const r = dock?.getBoundingClientRect();
+  const visible = r && r.width && r.height;
+  const duration = animate && !reduced.matches ? 840 : 0;
+  const ease = duration+"ms cubic-bezier(.22,.72,.12,1)";
+  stage.style.transition = "transform "+ease+",opacity "+Math.min(duration,210)+"ms,visibility "+Math.min(duration,210)+"ms";
+  mesh.style.transition = "transform "+ease;
+  stage.style.opacity = visible ? 1 : 0;
+  stage.style.visibility = visible ? "visible" : "hidden";
+  if (!visible) return;
+  const origin = one("main").getBoundingClientRect();
+  const x = r.left - origin.left + r.width / 2;
+  const y = r.top - origin.top + r.height / 2;
+  const scale = Math.min(r.width/365,r.height/420);
+  const [pitch,yaw,roll] = dock.dataset.pose.split(" ").map(Number);
+  stage.style.transform = "translate("+x+"px,"+y+"px) scale("+scale+")";
+  mesh.style.transform = "rotateZ("+roll+"deg) rotateX("+pitch+"deg) rotateY("+yaw+"deg)";
+}
+new ResizeObserver(()=>frame(false)).observe(one("main"));
+addEventListener("resize",()=>frame(false));
+document.fonts.ready.then(()=>frame(false));
+reduced.addEventListener("change",()=>frame(false));
+
+function show(n,animate=true) {
   index = Math.min(pages.length-1,Math.max(n,0));
   pages.forEach((page,i)=>{ page.hidden = i !== index; });
+  frame(animate);
   one("#prev").disabled = index===0;
   one("#next").disabled = index===pages.length-1;
   one("#count").textContent = (index+1)+" / "+pages.length;
@@ -250,7 +379,7 @@ one("#full").onclick = async ()=>{
 };
 document.onfullscreenchange = ()=>{one("#full").textContent=document.fullscreenElement?"화면 복원":"전체 화면"};
 document.addEventListener("keydown",e=>{
-  if(e.altKey || e.ctrlKey || e.metaKey || e.target===picker) return;
+  if(e.altKey || e.ctrlKey || e.metaKey || e.target.closest("input,select,textarea,[contenteditable]")) return;
   if(e.key.toLowerCase()==="n") return toggleNotes();
   if(notes.open) return;
   if(e.key==="ArrowRight" || (e.key===" " && e.target===document.body)) show(index+1);
@@ -261,11 +390,32 @@ document.addEventListener("keydown",e=>{
 let start;
 one("main").addEventListener("touchstart",e=>{start=e.touches[0]},{passive:true});
 one("main").addEventListener("touchend",e=>{
-  if(!start || e.target.closest("footer")) return;
+  if(!start || e.target.closest("footer,input,button,select,textarea")) return;
   const dx=e.changedTouches[0].clientX-start.clientX;
   if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY)*1.6) show(index-Math.sign(dx));
 },{passive:true});
-show(0);
+// Keep the front illustration on paper even when another slide was open.
+const art = stage.querySelector(".front svg");
+const cover = one(".cover .dock");
+if (art && cover) {
+  const paper = document.createElementNS(art.namespaceURI,"svg");
+  paper.setAttribute("viewBox",art.getAttribute("viewBox"));
+  paper.setAttribute("class","paper");
+  paper.setAttribute("aria-hidden","true");
+  art.id="package-front";
+  paper.innerHTML='<rect width="100%" height="100%" fill="#f5ead2"/><use href="#package-front"/>';
+  cover.append(paper);
+}
+one('[data-n="6445"]')?.click();
+show(0,false);
+if (!reduced.matches && mesh.animate) {
+  const entrance = mesh.animate([{transform:"rotateZ(0deg) rotateX(-28deg) rotateY(-68deg)"},{transform:mesh.style.transform}],{duration:960,easing:"cubic-bezier(.2,.68,.15,1)"});
+  const cancel = ()=>entrance.cancel();
+  picker.addEventListener("change",cancel,{once:true});
+  document.addEventListener("keydown",cancel,{once:true});
+  document.addEventListener("pointerdown",cancel,{once:true});
+  reduced.addEventListener("change",cancel,{once:true});
+}
 </script>
 </body>
 </html>

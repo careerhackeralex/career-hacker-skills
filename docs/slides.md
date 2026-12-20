@@ -1,6 +1,6 @@
 # 무료배송을 계속할까요?
 
-[발표용 HTML 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.3.0/slides.html)
+[발표용 HTML 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.4.0/slides.html)
 
 ![주문 증가와 남는 금액](images/slides-1.png)
 

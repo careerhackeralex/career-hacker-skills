@@ -39,7 +39,10 @@ def files():
         design = name == "apply-hacker-design"
         expected = {"SKILL.md", "cases.md"}
         if name == "create-work-slides":
-            expected.add("visuals.md")
+            expected.update(("visuals.md", "scripts"))
+            scripts = folder / "scripts"
+            require(not scripts.is_symlink() and {s.name for s in scripts.iterdir()} == {"check_slides.cjs"}, name)
+            out[name + "/scripts/check_slides.cjs"] = read(scripts / "check_slides.cjs").encode()
             out[name + "/visuals.md"] = read(folder / "visuals.md").encode()
         if name == "write-one-page-report":
             expected.add("scripts")
@@ -114,7 +117,8 @@ def examples(data):
 
 
 if __name__ == "__main__":
-    require(len(sys.argv) <= 2, "Usage: python3 scripts/check.py [NEW_FOLDER]")
+    compact = len(sys.argv) == 3 and sys.argv[2] == "--compact"
+    require((len(sys.argv) <= 2 or compact) and not any(x.startswith("-") for x in sys.argv[1:2]), "Usage: python3 scripts/check.py [NEW_FOLDER [--compact]]")
     data = files()
     examples(data)
     builds = {page + ".html": module["bundle"](page) for page in module["PAGES"]}
@@ -134,8 +138,11 @@ if __name__ == "__main__":
         text = entry.get("customPrompt", "")
         require("{{DESIGN}}" in text and not any(word in text for word in ("라임색", "올리브색"))
                 and "6,500건" in text and "HTML" in text, entry["file"] + " custom prompt")
+    if compact:
+        builds["slides-lite.html"] = module["bundle"]("slides", compact=True)
+        require(len(builds["slides-lite.html"]) < len(builds["slides.html"]), "subset size")
     for link in re.findall(r"/releases/download/[^/]+/([a-z-]+[.]html)", read(ROOT / "README.md")):
-        require(link in builds, link)
+        require(link in builds or (not compact and link == "slides-lite.html"), link)
     for name, content in builds.items():
         module["check_offline"](content.decode())
         require(content.count(b"data:font/woff2;base64,") == 3, name)
@@ -149,7 +156,7 @@ if __name__ == "__main__":
         print(host, sha256(binary).hexdigest())
     builds["SHA256SUMS"] = "".join(f"{sha256(body).hexdigest()}  {name}\n"
                                     for name, body in sorted(builds.items())).encode()
-    if len(sys.argv) == 2:
+    if len(sys.argv) >= 2:
         dest = Path(sys.argv[1])
         dest.mkdir(exist_ok=False)
         for filename, body in builds.items():

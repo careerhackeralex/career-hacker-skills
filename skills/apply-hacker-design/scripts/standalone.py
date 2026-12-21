@@ -81,15 +81,58 @@ def embed_scene(html):
     return html.replace(tag, f'<style id="ambient">{css}</style>')
 
 
-def bundle(page):
+def compact_font(source, characters, index):
+    """Keep fixed demonstration text and font notices. Never subset editable user input."""
+    from io import BytesIO
+    try:
+        from fontTools import subset
+        from fontTools.ttLib import TTFont
+    except ImportError as error:
+        raise SystemExit("Compact builds require fonttools[woff]") from error
+    font = TTFont(BytesIO(source), recalcTimestamp=False)
+    required = set(font.getBestCmap()).intersection(map(ord, characters))
+    options = subset.Options()
+    options.name_IDs = ["*"]
+    options.name_languages = ["*"]
+    options.name_legacy = True
+    subsetter = subset.Subsetter(options=options)
+    subsetter.populate(unicodes=required)
+    subsetter.subset(font)
+    # Give each modified face a distinct family and PostScript name.
+    family = "WorkshopSample" + str(index)
+    for record in font["name"].names:
+        if record.nameID in (1,3,4,6,16,18,20,21,25):
+            record.string = family.encode(record.getEncoding())
+    if "fvar" in font:
+        for instance in font["fvar"].instances:
+            instance.postscriptNameID = 0xffff
+    if not required.issubset(font.getBestCmap()):
+        raise ValueError("Missing a character from the slide text")
+    output = BytesIO()
+    font.save(output)
+    return output.getvalue()
+
+
+def bundle(page, *, compact=False):
+    if compact and page != "slides":
+        raise ValueError("Compact mode is only for the fixed slides example")
     path = ASSETS / (page + ".html") if page in PAGES else Path(page)
     if path.suffix.lower() not in ('.html', '.htm') or not path.is_file():
         raise ValueError("Choose slides, report, design, market or an existing HTML file")
     html = embed_scene(path.read_text(encoding="utf-8"))
     css = (ASSETS / "fonts.css").read_text(encoding="utf-8")
-    for name in FONTS:
+    if compact:
+        from html import unescape
+        # Include embedded scripts (runtime labels), styles and printable numeric formats.
+        text = re.sub(r"data:image/[^;]+;base64,[A-Za-z0-9+/=]+", "", html)
+        characters = set(unescape(text) + (ASSETS / "tokens.css").read_text(encoding="utf-8")
+                         + css + "".join(map(chr, range(32, 127))))
+    for index, name in enumerate(FONTS):
         path = f"fonts/{name}.woff2"
-        payload = b64encode((ASSETS / path).read_bytes()).decode("ascii")
+        source = (ASSETS / path).read_bytes()
+        if compact:
+            source = compact_font(source, characters, index)
+        payload = b64encode(source).decode("ascii")
         css = css.replace(path, "data:font/woff2;base64," + payload)
     notices = "\n\n".join((ASSETS / "fonts" / n).read_text(encoding="utf-8") for n in NOTICES)
     if "*/" in notices:
@@ -105,8 +148,9 @@ def bundle(page):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        raise SystemExit("Usage: python3 standalone.py slides|report|design|market|draft.html new.html")
-    body = bundle(sys.argv[1])
+    compact = len(sys.argv) == 4 and sys.argv[3] == "--compact"
+    if len(sys.argv) != 3 and not compact:
+        raise SystemExit("Usage: python3 standalone.py slides|report|design|market|draft.html new.html [--compact]")
+    body = bundle(sys.argv[1], compact=compact)
     with Path(sys.argv[2]).open("xb") as output:
         output.write(body)

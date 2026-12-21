@@ -19,6 +19,12 @@ header span{margin-left:auto}
 section{margin-inline:5.5%;min-height:42cqw;display:grid;align-content:center;gap:3.6cqw}
 [hidden]{display:none!important}
 h1,p,h2{margin:0}
+h1,p{text-wrap:balance}
+[data-cost]{position:relative;display:inline-block;white-space:nowrap;color:var(--accent-text);font-weight:600}
+[data-cost]::after{content:"";display:block;height:3px;background:currentColor;position:absolute;bottom:-.2em;width:100%;border-radius:2px}
+[data-cost][data-moving]::after{visibility:hidden}
+section[data-direct],section[data-direct] *,#setting[data-direct] *{animation:none!important;transition:none!important}
+@media print{[data-cost]::after{display:none}}
 h1{font-size:clamp(28px,4.8cqw,110px);line-height:1.14;letter-spacing:var(--ls-tight-xl);font-weight:600}
 strong,b,h2{font-weight:600}em{font-style:normal;color:var(--accent-text)}
 p{font-size:clamp(16px,1.68cqw,36px);color:var(--fg-2)}
@@ -268,7 +274,7 @@ footer nav button{color:var(--fg-2)}
 <tr><th>주문 수</th><td>5,000건</td><td>6,500건</td></tr>
 <tr><th>상품 매출</th><td>1억 2,500만 원</td><td>1억 6,250만 원</td></tr>
 <tr><th>상품·포장비</th><td>7,500만 원</td><td>9,750만 원</td></tr>
-<tr><th>회사 부담 배송비</th><td>0원</td><td>1,300만 원</td></tr>
+<tr><th>회사 부담 배송비</th><td>0원</td><td><span data-cost>1,300만 원</span></td></tr>
 <tr><th>광고비</th><td>2,000만 원</td><td>2,800만 원</td></tr>
 </tbody><tfoot><tr><th>남는 금액</th><td>3,000만 원</td><td>2,400만 원</td></tr></tfoot></table></div>
 <p>건당 매출 25,000원, 상품·포장비 15,000원. 고정비 제외</p>
@@ -286,15 +292,15 @@ footer nav button{color:var(--fg-2)}
 <div class="step" style="--height:53.3333%;--bottom:0%;--delay:.4s"><b></b><strong><em>2,400</em></strong><span>4월</span></div>
 </div>
 </figure>
-<p>추가 주문 1,500건 × 건당 1만 원 (차트 단위 만 원)</p>
-<template>늘어난 주문에서 얻은 1,500만 원 중 배송비로 1,300만 원을 쓰면 200만 원이 남습니다. 광고비가 800만 원 더 들어서 결국 600만 원이 줄었습니다.</template>
+<p>6,500건 × 2,000원 = <span data-cost>1,300만 원</span> (단위 만 원)</p>
+<template>추가 주문 1,500건에 건당 1만 원씩 남아 1,500만 원이 늘었습니다. 이 중 배송비로 1,300만 원을 쓰면 200만 원이 남습니다. 광고비가 800만 원 더 들어서 결국 600만 원이 줄었습니다.</template>
 </section>
 <section hidden class="trial" aria-label="배송비 시나리오">
 <div class="split">
 <div class="left">
 <div class="dock" data-object="balance" data-zoom aria-label="배송비 부담에 따라 기울기가 달라지는 양팔저울 확대" data-pose="0"></div>
-<h1>배송비를 반씩 내면<br>주문이 <em>55건</em> 줄어도 됩니다</h1>
-<p>4월 광고비를 유지하고 3월만큼 남기는 조건입니다.</p>
+<h1>주문이 <em>55건</em> 줄어도<br>3월보다 더 남습니다</h1>
+<p>고객이 배송비 1,000원을 내고 광고비는 4월과 같습니다.</p>
 </div>
 <div class="counter">
 <svg class="edge" role="img" viewBox="0 0 460 172" aria-label="3월 실적과의 차액. 주문 6,444건이면 4천 원 부족하고 6,445건이면 5천 원 더 남습니다.">
@@ -360,7 +366,7 @@ const one = selector => document.querySelector(selector);
 // Each step is a separate render. The pans remain vertical as the beam turns.
 const pans = Array.from(document.querySelectorAll("[data-frame]"));
 let current = 12, turn = 0, goal = current;
-function weigh(to) {
+function weigh(to,instant=false) {
   if(!pans[to]) return;
   cancelAnimationFrame(turn);
   goal = to;
@@ -369,7 +375,7 @@ function weigh(to) {
   function step(now) {
     start ??= now;
     const offset = Math.min(Math.abs(to-from),Math.round((now-start)/32));
-    const next = reduced.matches ? to : from + Math.sign(to-from)*offset;
+    const next = instant || reduced.matches ? to : from + Math.sign(to-from)*offset;
     pans[current].hidden = true;
     current = next;
     pans[current].hidden = false;
@@ -427,12 +433,54 @@ function frame(animate) {
 new ResizeObserver(()=>frame(false)).observe(one("main"));
 addEventListener("resize",()=>frame(false));
 document.fonts.ready.then(()=>frame(false));
-reduced.addEventListener("change",()=>{frame(false);if(reduced.matches)weigh(goal)});
-
+// The underline follows one expense from its ledger entry to its calculation.
+let cue;
+function carryCost(origin,destination) {
+  if(!origin || !destination || !destination.animate) return;
+  const end=destination.getBoundingClientRect();
+  if(!end.width || !origin.width) return;
+  const line=document.createElement("div");
+  destination.setAttribute("data-moving","");
+  line.setAttribute("aria-hidden","true");
+  line.style.cssText="position:fixed;pointer-events:none;z-index:3;height:3px;background:var(--accent-text);transform-origin:left;border-radius:2px";
+  Object.assign(line.style,{left:end.left+"px",top:end.bottom+"px",width:end.width+"px"});
+  document.body.append(line);
+  cue=line.animate([
+    {transform:"translate("+(origin.left-end.left)+"px,"+(origin.bottom-end.bottom)+"px) scaleX("+(origin.width/end.width)+")"},
+    {transform:"translate(0,0) scaleX(1)"}
+  ],{id:"delivery-cost",duration:680,easing:"cubic-bezier(.28,.72,.18,1)"});
+  const active=cue;
+  cue.onfinish=cue.oncancel=()=>{
+    line.remove();
+    if(cue===active){destination.removeAttribute("data-moving");cue=null}
+  };
+}
+function stopCue(){
+  document.querySelector("[data-moving]")?.removeAttribute("data-moving");
+  cue?.effect.target?.remove();
+  cue?.cancel();
+  cue=null;
+}
+addEventListener("resize",stopCue);
+addEventListener("beforeprint",stopCue);
+function address() {
+  const n=Number(location.hash.slice(1));
+  return Number.isInteger(n)&&n>=1&&n<=pages.length ? n-1 : 0;
+}
 function show(n,animate=true) {
-  index = Math.min(pages.length-1,Math.max(n,0));
-  pages.forEach((page,i)=>{ page.hidden = i !== index; });
+  const next=Math.min(pages.length-1,Math.max(n,0));
+  if(animate && index===next)return;
+  const move=animate && !reduced.matches && Math.abs(next-index)===1;
+  stopCue();
+  const origin=move && pages[index].querySelector("[data-cost]")?.getBoundingClientRect();
+  if(current!==goal)weigh(goal,true);
+  index=next;
+  pages.forEach((page,i)=>{
+    page.hidden=i!==index;
+    page.toggleAttribute("data-direct",!move);
+  });
   const scene = one("#setting");
+  scene?.toggleAttribute("data-direct",!move);
   if (scene) {
     scene.style.setProperty("--shift", (2-index)*1.9+"%");
     scene.style.setProperty("--lift", [0,5,7,4,-2][index % 5]+"%");
@@ -440,8 +488,13 @@ function show(n,animate=true) {
     const strength = pages[index].hasAttribute("data-chart-only") ? .48 : index===0 ? .94 : .68;
     scene.style.setProperty("--strength",strength);
   }
-  window.setBackdrop?.(index,["opening","dial","vault","trace","fork"][index]);
-  frame(animate);
+  window.setBackdrop?.(index,["opening","dial","vault","trace","fork"][index],!move);
+  frame(move);
+  if(move)carryCost(origin,pages[index].querySelector("[data-cost]"));
+  const hash="#"+(index+1);
+  if(self===top && location.protocol!=="about:" && location.hash!==hash){
+    try{history.replaceState(history.state,"",hash)}catch{location.replace(hash)}
+  }
   one("#prev").disabled = index===0;
   one("#next").disabled = index===pages.length-1;
   one("#count").textContent = (index+1)+" / "+pages.length;
@@ -452,7 +505,12 @@ function toggleNotes() {
   if(notes.open) notes.close();
   else notes.showModal();
 }
-picker.onchange = ()=>show(picker.selectedIndex);
+addEventListener("hashchange",()=>{
+  for(const el of document.querySelectorAll("dialog[open]"))el.close();
+  show(address(),false);
+});
+reduced.addEventListener("change",()=>{if(reduced.matches)show(index,false)});
+picker.onchange = ()=>show(picker.selectedIndex,false);
 one("#prev").onclick = ()=>show(index-1);
 one("#next").onclick = ()=>show(index+1);
 one("#notes").onclick = toggleNotes;
@@ -465,10 +523,12 @@ one("#full").onclick = async ()=>{
 };
 document.onfullscreenchange = ()=>{one("#full").textContent=document.fullscreenElement?"화면 복원":"전체 화면"};
 document.addEventListener("keydown",e=>{
-  if(e.altKey || e.ctrlKey || e.metaKey || e.target.closest("input,select,textarea,[contenteditable]")) return;
-  if(e.key.toLowerCase()==="n") return toggleNotes();
-  if(notes.open) return;
-  if(e.key==="ArrowRight" || (e.key===" " && e.target===document.body)) show(index+1);
+  if(e.isComposing || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.target.closest("input,select,textarea,[contenteditable]")) return;
+  if(e.key.toLowerCase()==="n" && (notes.open || !document.querySelector("dialog[open]"))) return toggleNotes();
+  if(document.querySelector("dialog[open]")) return;
+  if(e.key==="Home") show(0,false);
+  else if(e.key==="End") show(pages.length-1,false);
+  else if(e.key==="ArrowRight" || (e.key===" " && e.target===document.body)) show(index+1);
   else if(e.key==="ArrowLeft") show(index-1);
   else return;
   e.preventDefault();
@@ -489,9 +549,9 @@ if (art && cover) {
   cover.append(paper);
 }
 one('[data-n="6445"]')?.click();
-show(0,false);
+show(address(),false);
 // Use the same CSS transition for entry and navigation. Retarget in flight.
-if (!reduced.matches) {
+if (!reduced.matches && index===0) {
   mesh.style.transform = "rotateZ(-22deg) scale(.82)";
   void mesh.offsetWidth;
   frame(true);

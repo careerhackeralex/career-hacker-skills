@@ -16,7 +16,7 @@
 <details>
 <summary><strong>예시 답안 보기</strong></summary>
 
-[세 테마를 직접 바꿔 보고 지침 복사하기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.5.0/design.html)
+[세 테마를 직접 바꿔 보고 지침 복사하기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.6.0/design.html)
 
 **+30%**가 먼저 읽히고, 비교할 기준과 두 달의 원자료를 한 화면에서 확인할 수 있습니다.
 
@@ -44,3 +44,7 @@
 - 기존 고객사 로고를 새로 그려 줘.
 - 숫자의 출처를 확인해 줘.
 - 미팅을 예약해 줘.
+
+## 발표 예제 경량본
+
+원본과 경량본을 각각 열고 P로 세 가지 배색을 비교합니다. 제목 줄바꿈, 2장 배송비, 4장 주문 수, 노트와 확대 그림이 같아야 합니다. 경량 옵션에 편집용 문서를 넣으면 원본을 건드리지 않고 거절해야 합니다.

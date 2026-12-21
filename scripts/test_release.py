@@ -12,6 +12,46 @@ SOURCE = '<!doctype html><link rel="stylesheet" href="fonts.css"><link rel="styl
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_compact_requires_a_destination(self):
+        with tempfile.TemporaryDirectory() as root:
+            cmd = [sys.executable, str(ROOT.parent / "scripts/check.py"), "--compact"]
+            result = subprocess.run(cmd,cwd=root,capture_output=True)
+            self.assertNotEqual(result.returncode,0)
+            self.assertIn(b"Usage:",result.stderr)
+            self.assertEqual(list(Path(root).iterdir()),[])
+
+    def test_compact_is_for_fixed_slides_only(self):
+        bundle = runpy.run_path(str(SCRIPT))['bundle']
+        for name in ('report','design','market','draft.html'):
+            with self.assertRaisesRegex(ValueError, 'fixed slides'):
+                bundle(name,compact=True)
+
+    def test_compact_glyphs_and_notices(self):
+        import base64
+        import io
+        import re
+        try:
+            import brotli
+            from fontTools.ttLib import TTFont
+        except ImportError:
+            self.skipTest("optional fonttools[woff] dependencies")
+        source = runpy.run_path(str(SCRIPT))
+        full = source['bundle']('slides')
+        small = source['bundle']('slides',compact=True)
+        self.assertLess(len(small), len(full))
+        self.assertEqual(source['bundle']('slides'),full)
+        for name in source['NOTICES']:
+            self.assertIn((source['ASSETS']/'fonts'/name).read_bytes(),small)
+        blobs = re.compile(rb'data:font/woff2;base64,([a-zA-Z0-9+/=]+)')
+        self.assertEqual(blobs.sub(b'',full),blobs.sub(b'',small))
+        expected = set(map(ord,'배송비주문감소베이지실버잉크발표자노트전체화면이전다음0123456789,−×'))
+        covered = set()
+        for index, blob in enumerate(blobs.findall(small)):
+            font = TTFont(io.BytesIO(base64.b64decode(blob)))
+            self.assertEqual(font['name'].getDebugName(1),'WorkshopSample'+str(index))
+            covered.update(font.getBestCmap())
+        self.assertFalse(expected-covered, list(map(chr,expected-covered)))
+
     def test_R1_custom_build_and_no_overwrite(self):
         with tempfile.TemporaryDirectory() as folder:
             draft = Path(folder) / '새 보고서.html'

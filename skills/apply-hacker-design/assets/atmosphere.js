@@ -217,6 +217,7 @@
  function sync(){
    cancelAnimationFrame(raf);raf=0;
    const stop=paused||reduce.matches;
+   if(stop)old=null;
    host.dataset.still=String(stop);
    if(button){button.disabled=reduce.matches;button.setAttribute("aria-pressed",String(stop));button.title=stop?"배경 움직임 켜기":"배경 움직임 멈추기";button.setAttribute("aria-label",button.title)}
    if(!document.hidden&&plot){paint();if(!stop)raf=requestAnimationFrame(tick)}
@@ -225,9 +226,9 @@
    canvas.width=Math.min(1600,Math.max(820,Math.floor(innerWidth*1.1)));canvas.height=Math.round(canvas.width*.625);
    ctx.setTransform(canvas.width/1600,0,0,canvas.height/1000,0,0);paint()
  }
- window.setBackdrop=(n,name)=>{
+ window.setBackdrop=(n,name,direct=false)=>{
    const next=order.includes(name)?name:order[n%order.length];
-   if(next!==plot){old=plot;plot=next;since=now;host.dataset.plot=plot;sync()}
+   if(direct||next!==plot){old=direct?null:plot;plot=next;since=now;host.dataset.plot=plot;sync()}
  };
  if(button)button.addEventListener('click',()=>{paused=!paused;sync()});
  window.addEventListener("palettechange",sync);

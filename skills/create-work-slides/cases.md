@@ -31,7 +31,7 @@
 <details>
 <summary><strong>예시 답안 보기</strong></summary>
 
-[완성된 HTML 발표 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.5.0/slides.html)
+[완성된 HTML 발표 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.6.0/slides.html)
 
 1. 매출은 30% 늘었는데 왜 600만 원이 덜 남았을까요?
 2. 4월에는 늘어난 주문을 포함한 6,500건 전부에 회사가 배송비를 냈습니다.
@@ -74,3 +74,7 @@
 - 보고서를 한 장으로 써 줘.
 - 발표 참석자에게 메일을 보내 줘.
 - 기존 표의 합계만 검산해 줘.
+
+## 중간 장부터 발표하기
+
+인터넷을 끄고 주소 끝에 `#4`를 붙여 엽니다. 56건 감소를 고른 뒤 2장으로 돌아갑니다. 2장과 3장을 빠르게 왕복해도 밑줄은 배송비에 하나만 남아야 합니다. 다시 4장에 오면 4,000원 부족한 상태가 유지됩니다. 동작 줄이기를 켜고 같은 결과가 나오는지 확인합니다.

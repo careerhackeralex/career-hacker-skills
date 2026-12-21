@@ -1,6 +1,8 @@
 # 무료배송을 계속할까요?
 
-[발표용 HTML 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.5.0/slides.html)
+[발표용 HTML 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.6.0/slides.html)
+
+2장에서 3장으로 넘기면 표의 배송비 1,300만 원이 어떻게 계산됐는지 밑줄을 따라갈 수 있습니다. 파일을 연 뒤 주소 끝에 `#4`를 붙이면 주문 수를 바꿔 보는 장으로 바로 갑니다. **Home**과 **End**로 처음과 끝으로 이동합니다.
 
 **P**로 커리어해커 베이지, 실버와 잉크 블루, 잉크와 라임을 비교하세요. **N**은 발표자 노트를 엽니다.
 

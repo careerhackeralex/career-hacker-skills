@@ -2,7 +2,7 @@
 
 아래 가상 자료를 새 대화에 넣어 보세요. 실제 계정을 연결하지 않고도 연습할 수 있습니다.
 
-[AI 비서 설정 도구 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.5.0/assistant.html)
+[AI 비서 설정 도구 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.6.0/assistant.html)
 
 ```text
 너는 내 업무 비서야. 이미 설정한 아래 내용만 사용해 오늘 할 일을 보고해 줘.

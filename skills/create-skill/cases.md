@@ -2,7 +2,7 @@
 
 아래 요청을 복사해서 ChatGPT 새 대화에 넣어 보세요. 예시에서 바꾸고 싶은 말이 있으면 먼저 고쳐도 됩니다.
 
-[내 스킬 만들기 도구 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.5.0/builder.html)
+[내 스킬 만들기 도구 받기](https://github.com/careerhackeralex/career-hacker-skills/releases/download/v0.6.0/builder.html)
 
 ```text
 내가 반복해서 설명하는 일을 다음에도 쓸 수 있는 스킬로 만들어 줘.
